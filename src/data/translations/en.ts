@@ -380,6 +380,16 @@ export const en: Translations = {
     plannedItems: [],
     versions: [
       {
+        version: 'v1.2.2',
+        date: 'December 4, 2026',
+        title: 'A smoother walk-recording experience',
+        items: [
+          'Save rest spots more smoothly',
+          'Improved record syncing when your connection is unstable',
+          'Improved app startup after updates and Google sign-in',
+        ],
+      },
+      {
         version: 'v1.2.1',
         date: 'November 22, 2026',
         title: "See how close you are to finding your dog's Walking Type",
