@@ -3,7 +3,7 @@ import type { Translations } from './ja';
 export const en: Translations = {
   site: {
     name: 'Tikareta',
-    tagline: "Do you know your dog's walking style?",
+    tagline: 'Even stopping is part of who they are',
     description: 'Track your daily walks and discover your dog\'s unique "Walking Type"',
   },
   nav: {
@@ -19,7 +19,7 @@ export const en: Translations = {
     login: 'Log In',
   },
   hero: {
-    title: "Do you know\nyour dog's\nwalking style?",
+    title: 'Even stopping\nis part of\nwho they are',
     subtitle:
       "Just keep walking together. Your dog's unique walking personality will reveal itself naturally.",
     cta: 'Log Walks for Free',
@@ -134,7 +134,7 @@ export const en: Translations = {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
     copyright: '© 2026 Tikareta',
-    tagline: "Do you know your dog's walking style? Daily walks reveal their unique personality.",
+    tagline: 'Even stopping is part of who they are. Daily walks reveal their unique personality.',
     serviceTitle: 'Services',
     appTitle: 'App',
     legalTitle: 'Legal',
@@ -434,22 +434,22 @@ export const en: Translations = {
   },
   pages: {
     home: {
-      title: "Tikareta - Do you know your dog's walking style?",
+      title: 'Tikareta | Dog Walk Tracker and Walking Type Analysis',
       description:
         'Track your daily walks and discover your dog\'s unique "Walking Type". Free walk logging, favourite spot saving, and basic type diagnosis.',
     },
     features: {
-      title: 'Features | Tikareta',
+      title: 'Dog Walk Tracking and Rest Stop Features | Tikareta',
       description:
         'Walk logging, favourite spot saving, type diagnosis, community, and more — everything Tikareta has to offer.',
     },
     pricing: {
-      title: 'Pricing | Tikareta',
+      title: 'Free and Paid Plans | Tikareta',
       description:
         'From Free to Standard at ¥300/month or Pro at ¥500/month. Walk logging is free; go Standard or Pro for deeper insights into your dog.',
     },
     faq: {
-      title: 'FAQ | Tikareta',
+      title: 'Dog Walk Tracker FAQ | Tikareta',
       description:
         'Answers to common questions about getting started, type diagnosis, pricing, and privacy.',
     },

@@ -1,0 +1,25 @@
+# Tikareta（ちかれた）
+
+> 立ち止まるのも、うちの子らしさ。Tikareta は犬の散歩ルートや休憩を記録し、愛犬の「おさんぽタイプ」を振り返るための Web アプリです。
+
+散歩データに基づくタイプ診断は、獣医学的な診断を行うものではありません。アプリの利用にはログインが必要です。
+
+## サービス案内
+
+- [公式サイト](https://tikareta-home.luckyretriever.app/): サービスの概要と使い方
+- [機能紹介](https://tikareta-home.luckyretriever.app/features/): 散歩記録、休憩スポット、タイプ診断
+- [料金プラン](https://tikareta-home.luckyretriever.app/pricing/): 無料・有料プランの違い
+- [よくある質問](https://tikareta-home.luckyretriever.app/faq/): 利用開始、記録、プライバシー
+- [利用開始](https://tikareta.luckyretriever.app/welcome): アプリへのログイン
+
+## English
+
+- [Overview](https://tikareta-home.luckyretriever.app/en/): Track walks and discover your dog's walking type.
+- [Features](https://tikareta-home.luckyretriever.app/en/features/)
+- [Pricing](https://tikareta-home.luckyretriever.app/en/pricing/)
+- [FAQ](https://tikareta-home.luckyretriever.app/en/faq/)
+
+## 利用条件
+
+- [利用規約](https://tikareta.luckyretriever.app/legal/terms)
+- [プライバシーポリシー](https://tikareta.luckyretriever.app/privacy)

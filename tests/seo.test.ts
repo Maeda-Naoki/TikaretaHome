@@ -265,8 +265,8 @@ describe('createItemListLD', () => {
 
 describe('getOGImageUrl', () => {
   it('returns the locale-specific OGP image path', () => {
-    expect(getOGImageUrl('ja')).toBe('/og/default-ja.png');
-    expect(getOGImageUrl('en')).toBe('/og/default-en.png');
+    expect(getOGImageUrl('ja')).toBe('/og/default-ja-v2.png');
+    expect(getOGImageUrl('en')).toBe('/og/default-en-v2.png');
   });
 
   // Regression: social platforms (X, Facebook, LINE, Slack, ...) do not render

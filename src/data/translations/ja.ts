@@ -1,7 +1,7 @@
 export const ja = {
   site: {
     name: 'Tikareta',
-    tagline: 'うちの子のおさんぽスタイル、知ってる？',
+    tagline: '立ち止まるのも、うちの子らしさ',
     description: '毎日のおさんぽを記録して、愛犬だけの「おさんぽタイプ」を発見しよう',
   },
   nav: {
@@ -17,7 +17,7 @@ export const ja = {
     login: 'ログイン',
   },
   hero: {
-    title: 'うちの子の\nおさんぽスタイル、\n知ってる？',
+    title: '立ち止まるのも、\nうちの子らしさ',
     subtitle: 'おさんぽを続けるだけ。愛犬のおさんぽの個性が、じわじわ見えてきます',
     cta: '無料で散歩を記録する',
     subCta: 'アカウント登録は30秒',
@@ -130,7 +130,7 @@ export const ja = {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     copyright: '© 2026 Tikareta',
-    tagline: 'うちの子のおさんぽスタイル、知ってる？毎日の記録から愛犬の個性が見えてきます。',
+    tagline: '立ち止まるのも、うちの子らしさ。毎日の記録から愛犬の個性が見えてきます。',
     serviceTitle: 'サービス',
     appTitle: 'アプリ',
     legalTitle: '法的情報',
@@ -432,22 +432,22 @@ export const ja = {
   // ページメタデータ
   pages: {
     home: {
-      title: 'Tikareta - うちの子のおさんぽスタイル、知ってる？',
+      title: '犬の散歩記録・管理アプリ Tikareta（ちかれた）｜立ち止まるのも、うちの子らしさ',
       description:
         '毎日のおさんぽを記録して、愛犬だけの「おさんぽタイプ」を発見しよう。お散歩記録、お気に入りスポット保存、タイプ診断が無料で使えます。',
     },
     features: {
-      title: '機能紹介 | Tikareta',
+      title: '犬の散歩ルート・休憩スポットの記録と分析 | Tikareta',
       description:
         'おさんぽ記録、お気に入りスポット登録、タイプ診断、仲間との交流など、Tikaretaでできることをご紹介します。',
     },
     pricing: {
-      title: '料金プラン | Tikareta',
+      title: '料金プランと無料で使える機能 | Tikareta',
       description:
         'Freeプランから月額300円のStandardプラン、月額500円のProプランまで。おさんぽ記録は全て無料、もっと深く知りたい方にはStandardプラン・Proプランを。',
     },
     faq: {
-      title: 'よくある質問 | Tikareta',
+      title: '犬の散歩記録アプリのよくある質問 | Tikareta',
       description:
         'Tikaretaの始め方、タイプ診断、料金、プライバシーなど、よくある質問にお答えします。',
     },

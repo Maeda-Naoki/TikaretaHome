@@ -97,15 +97,15 @@ function buildSvg({ tagline, subtitle }) {
 const LOCALES = {
   ja: {
     tagline: [
-      { t: 'うちの子のおさんぽスタイル、', c: C.ink },
-      { t: '知ってる？', c: C.accent },
+      { t: '立ち止まるのも、', c: C.ink },
+      { t: 'うちの子らしさ', c: C.accent },
     ],
     subtitle: ['毎日のおさんぽを記録して、愛犬だけの', '「おさんぽタイプ」を発見しよう'],
   },
   en: {
     tagline: [
-      { t: "Do you know your dog's ", c: C.ink },
-      { t: 'walking style?', c: C.accent },
+      { t: 'Even stopping is part of ', c: C.ink },
+      { t: 'who they are', c: C.accent },
     ],
     subtitle: ['Track your daily walks and discover', 'your dog’s unique “Walking Type”'],
   },
@@ -126,7 +126,7 @@ for (const [locale, data] of Object.entries(LOCALES)) {
     },
   });
   const png = resvg.render().asPng();
-  const out = join(outDir, `default-${locale}.png`);
+  const out = join(outDir, `default-${locale}-v2.png`);
   writeFileSync(out, png);
   console.log(`generated ${out} (${png.length} bytes)`);
 }

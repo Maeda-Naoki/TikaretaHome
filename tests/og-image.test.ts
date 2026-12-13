@@ -21,10 +21,10 @@ function readPngSize(buf: Buffer): { signature: Buffer; width: number; height: n
 const LOCALES = ['ja', 'en'] as const;
 
 describe('OGP image assets', () => {
-  it.each(LOCALES)('default-%s.png exists and is a 1200x630 PNG', (locale) => {
+  it.each(LOCALES)('default-%s-v2.png exists and is a 1200x630 PNG', (locale) => {
     // The path getOGImageUrl returns must resolve to a real committed file.
     const url = getOGImageUrl(locale);
-    expect(url).toBe(`/og/default-${locale}.png`);
+    expect(url).toBe(`/og/default-${locale}-v2.png`);
 
     const file = r(`../public${url}`);
     expect(existsSync(file)).toBe(true);
