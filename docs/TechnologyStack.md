@@ -87,7 +87,7 @@ JSONではなくTypeScriptで翻訳データを管理し、型安全性を確保
 export const ja = {
   site: {
     name: 'おさんぽタイプ',
-    tagline: 'うちの子のおさんぽスタイル、知ってる？',
+    tagline: '立ち止まるのも、うちの子らしさ',
     description: '犬の散歩パターンを記録・分析し、愛犬の「おさんぽタイプ」を診断するWebアプリ',
   },
   nav: {
@@ -97,7 +97,7 @@ export const ja = {
     startFree: '無料で始める',
   },
   hero: {
-    title: 'うちの子の\nおさんぽスタイル、\n知ってる？',
+    title: '立ち止まるのも、\nうちの子らしさ',
     subtitle: '犬の散歩パターンを記録・分析して、愛犬の「おさんぽタイプ」を発見しよう',
     cta: '無料で始める',
     subCta: 'アカウント登録は30秒',
@@ -115,7 +115,7 @@ import type { TranslationKeys } from './ja';
 export const en: TranslationKeys = {
   site: {
     name: 'Osanpo Type',
-    tagline: "Do you know your dog's walking style?",
+    tagline: "Even stopping is part of who they are",
     description: 'A web app that records and analyzes dog walking patterns to diagnose their "walking type"',
   },
   // ...
@@ -208,8 +208,8 @@ TikaretaHome/
 │   ├── robots.txt
 │   ├── _headers
 │   ├── og/
-│   │   ├── default-ja.png
-│   │   └── default-en.png
+│   │   ├── default-ja-v2.png
+│   │   └── default-en-v2.png
 │   └── images/
 └── src/
     ├── assets/images/

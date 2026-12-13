@@ -28,8 +28,8 @@ const titleLines = t.hero.title.split('\n');
       </span>
       <h1 class="hero-headline">
         <PhraseText text={titleLines[0]} /><br />
-        <span class="accent"><PhraseText text={titleLines[1]} /></span><br />
-        <PhraseText text={titleLines[2]} />
+        <span class="accent"><PhraseText text={titleLines[1]} /></span>
+        {titleLines[2] && <><br /><PhraseText text={titleLines[2]} /></>}
       </h1>
       <p class="hero-lead"><PhraseText text={t.hero.subtitle} /></p>
       <div class="hero-cta">
