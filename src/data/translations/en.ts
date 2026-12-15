@@ -380,6 +380,17 @@ export const en: Translations = {
     plannedItems: [],
     versions: [
       {
+        version: 'v1.2.3',
+        date: 'December 15, 2026',
+        title: 'Review the places you stopped more easily',
+        items: [
+          'Places where you stopped during a walk are recorded automatically for you to review afterward',
+          'See visit counts, time spent, and past trends for places you stopped',
+          'Edit the reason for a saved rest spot afterward',
+          'End a walk by sliding instead of pressing and holding',
+        ],
+      },
+      {
         version: 'v1.2.2',
         date: 'December 4, 2026',
         title: 'A smoother walk-recording experience',
