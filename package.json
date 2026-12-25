@@ -29,7 +29,7 @@
     "@lucide/astro": "1.88.0",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.1",
-    "budoux": "0.10.5",
+    "budoux": "0.11.0",
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
