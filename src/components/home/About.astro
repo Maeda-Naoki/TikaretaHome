@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import type { IconName } from '@data/icons';
 import { useTranslations } from '@utils/i18n';
 
@@ -13,20 +13,31 @@ const items = t.about.items.map((item, i) => ({
   icon: icons[i],
 }));
 ---
+
 <section id="about" class="section-pad" aria-labelledby="about-title">
   <div class="container-narrow">
     <div class="about-card reveal">
       <span class="eyebrow">{t.about.eyebrow}</span>
-      <h2 id="about-title"><PhraseText text={t.about.title} /></h2>
-      <p class="about-lead"><PhraseText text={t.about.lead} /></p>
+      <h2 id="about-title">
+        <PhraseText text={t.about.title} />
+      </h2>
+      <p class="about-lead">
+        <PhraseText text={t.about.lead} />
+      </p>
 
       <ul class="about-list">
         {items.map((item) => (
           <li>
-            <span class="about-ico"><Ic name={item.icon} size={20} /></span>
+            <span class="about-ico">
+              <Ic name={item.icon} size={20} />
+            </span>
             <div>
-              <strong><PhraseText text={item.title} /></strong>
-              <span><PhraseText text={item.description} /></span>
+              <strong>
+                <PhraseText text={item.title} />
+              </strong>
+              <span>
+                <PhraseText text={item.description} />
+              </span>
             </div>
           </li>
         ))}
@@ -44,7 +55,9 @@ const items = t.about.items.map((item, i) => ({
     box-shadow: var(--shadow-1);
   }
   @media (max-width: 600px) {
-    .about-card { padding: 2rem 1.5rem; }
+    .about-card {
+      padding: 2rem 1.5rem;
+    }
   }
   .about-card h2 {
     font-size: clamp(1.7rem, 3.5vw, 2.4rem);
@@ -65,7 +78,10 @@ const items = t.about.items.map((item, i) => ({
     gap: 1.25rem;
   }
   @media (max-width: 760px) {
-    .about-list { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .about-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
   }
   .about-list li {
     display: flex;

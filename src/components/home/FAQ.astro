@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import { useTranslations } from '@utils/i18n';
 
 const locale = Astro.currentLocale ?? 'ja';
@@ -27,7 +27,8 @@ const faqs: FaqItem[] = [
   { categoryLabel: t.faq.categories.privacy, ...t.faq.privacy.dataHandling },
 ];
 ---
-<section id="faq" class="section-pad" style="background:var(--bg);">
+
+<section id="faq" class="section-pad" style="background: var(--bg)">
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">FAQ</span>
@@ -44,7 +45,9 @@ const faqs: FaqItem[] = [
             </span>
             <Ic name="plus" size={18} />
           </summary>
-          <div class="answer"><PhraseText text={item.answer} /></div>
+          <div class="answer">
+            <PhraseText text={item.answer} />
+          </div>
         </details>
       ))}
     </div>
@@ -52,5 +55,11 @@ const faqs: FaqItem[] = [
 </section>
 
 <style>
-  .faq-list { display: flex; flex-direction: column; gap: .65rem; max-width: 47.5rem; margin: 0 auto; }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 47.5rem;
+    margin: 0 auto;
+  }
 </style>

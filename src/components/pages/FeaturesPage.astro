@@ -1,18 +1,13 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
 import CTAButton from '@components/common/CTAButton.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import FeatureCard from '@components/features/FeatureCard.astro';
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { freeFeatures, premiumFeatures } from '@data/features';
 import Layout from '@layouts/Layout.astro';
 import { useTranslations } from '@utils/i18n';
-import {
-  type Locale,
-  createBreadcrumbListLD,
-  createItemListLD,
-  createWebPageLD,
-} from '@utils/seo';
+import { type Locale, createBreadcrumbListLD, createItemListLD, createWebPageLD } from '@utils/seo';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : 'ja';
@@ -44,11 +39,7 @@ const featureListJsonLd = createItemListLD({
 const jsonLd = [webPageJsonLd, breadcrumbJsonLd, featureListJsonLd];
 ---
 
-<Layout
-  title={t.pages.features.title}
-  description={t.pages.features.description}
-  jsonLd={jsonLd}
->
+<Layout title={t.pages.features.title} description={t.pages.features.description} jsonLd={jsonLd}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <Breadcrumbs items={[{ name: t.nav.features, url: Astro.url.pathname }]} />
 
@@ -58,7 +49,11 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd, featureListJsonLd];
       </h1>
       <div class="w-14 h-1 bg-primary-400 rounded-full mb-4 hero-slide-in-left"></div>
       <p class="text-lg text-warm-gray-600 max-w-2xl hero-slide-in-left">
-        {locale === 'ja' ? <PhraseText text={t.pages.features.description} /> : t.pages.features.description}
+        {locale === 'ja' ? (
+          <PhraseText text={t.pages.features.description} />
+        ) : (
+          t.pages.features.description
+        )}
       </p>
     </div>
 
@@ -106,11 +101,12 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd, featureListJsonLd];
 
     <!-- CTA -->
     <div class="relative py-12 px-8 bg-cream-50 rounded-card border border-warm-gray-100 overflow-hidden fade-in-up">
-      <div class="absolute top-[-20px] right-[-30px] w-[120px] h-[120px] bg-primary-100/40 blob-shape" aria-hidden="true"></div>
+      <div
+        class="absolute top-[-20px] right-[-30px] w-[120px] h-[120px] bg-primary-100/40 blob-shape"
+        aria-hidden="true"
+      ></div>
       <div class="relative z-10 text-center">
-        <h2 class="text-2xl font-bold text-warm-gray-900 mb-4">
-          {t.finalCTA.title}
-        </h2>
+        <h2 class="text-2xl font-bold text-warm-gray-900 mb-4">{t.finalCTA.title}</h2>
         <CTAButton text={t.nav.startFree} size="lg" />
       </div>
     </div>

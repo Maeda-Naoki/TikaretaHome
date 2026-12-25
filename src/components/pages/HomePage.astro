@@ -9,7 +9,6 @@ import PricingSummary from '@components/home/PricingSummary.astro';
 import Showcase from '@components/home/Showcase.astro';
 import TypeDiagnosis from '@components/home/TypeDiagnosis.astro';
 import ValueProposition from '@components/home/ValueProposition.astro';
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { faqByCategory } from '@data/faq';
 import Layout from '@layouts/Layout.astro';
 import { useTranslations } from '@utils/i18n';
@@ -21,6 +20,7 @@ import {
   createWebSiteLD,
 } from '@utils/seo';
 import { mapFAQItems } from '@utils/translationTypes';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : 'ja';
@@ -39,27 +39,30 @@ const jsonLd = [
   createFAQPageLD(homeFAQItems, locale),
 ];
 
-const keywords = locale === 'en' ? [
-  'dog',
-  'walking',
-  'dog walking',
-  'walk tracker',
-  'walking type',
-  'dog app',
-  'pet tracker',
-  'Tikareta',
-] : [
-  '犬',
-  '散歩',
-  'おさんぽ',
-  'おさんぽタイプ',
-  '愛犬',
-  '散歩記録',
-  '散歩アプリ',
-  '犬種',
-  'タイプ診断',
-  'Tikareta',
-];
+const keywords =
+  locale === 'en'
+    ? [
+        'dog',
+        'walking',
+        'dog walking',
+        'walk tracker',
+        'walking type',
+        'dog app',
+        'pet tracker',
+        'Tikareta',
+      ]
+    : [
+        '犬',
+        '散歩',
+        'おさんぽ',
+        'おさんぽタイプ',
+        '愛犬',
+        '散歩記録',
+        '散歩アプリ',
+        '犬種',
+        'タイプ診断',
+        'Tikareta',
+      ];
 ---
 
 <Layout

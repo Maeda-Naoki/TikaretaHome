@@ -1,6 +1,7 @@
 ---
-import Ic from './Ic.astro';
 import { useTranslations } from '@utils/i18n';
+
+import Ic from './Ic.astro';
 const locale = Astro.currentLocale ?? 'ja';
 const t = useTranslations(locale);
 const isEn = locale === 'en';
@@ -76,15 +77,19 @@ const activeTab: Record<string, string> = {
   community: 'community',
 };
 ---
+
 <div class={frameClass} style={styleAttr}>
   <div class="phone-notch" aria-hidden="true"></div>
   <div class={screenClass}>
     <div class={`tk-screen tk-${variant}${variant === 'record' ? ' tk-dark' : ''}`}>
-
       <!-- ===== Status bar ===== -->
       <div class="tk-status">
         <span>9:41</span>
-        <span class="tk-status-icons"><Ic name="signal" size={11} /><Ic name="wifi" size={11} /><Ic name="battery-full" size={15} /></span>
+        <span class="tk-status-icons">
+          <Ic name="signal" size={11} />
+          <Ic name="wifi" size={11} />
+          <Ic name="battery-full" size={15} />
+        </span>
       </div>
 
       {variant === 'home' && (
@@ -92,14 +97,25 @@ const activeTab: Record<string, string> = {
           <header class="tk-top">
             <div class="tk-brand">
               <span class="tk-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="#2a1f00"><path d="M12 13.5c-3 0-5.5 2.2-5.5 4.7 0 1.6 1.3 2.8 3 2.8.9 0 1.7-.3 2.5-.6.8.3 1.6.6 2.5.6 1.7 0 3-1.2 3-2.8 0-2.5-2.5-4.7-5.5-4.7zM6.5 11c1.1 0 2-1.3 2-2.8s-.9-2.8-2-2.8-2 1.3-2 2.8.9 2.8 2 2.8zm11 0c1.1 0 2-1.3 2-2.8s-.9-2.8-2-2.8-2 1.3-2 2.8.9 2.8 2 2.8zM9 7c.8 0 1.5-1.1 1.5-2.5S9.8 2 9 2s-1.5 1.1-1.5 2.5S8.2 7 9 7zm6 0c.8 0 1.5-1.1 1.5-2.5S15.8 2 15 2s-1.5 1.1-1.5 2.5S14.2 7 15 7z"/></svg>
+                <svg viewBox="0 0 24 24" fill="#2a1f00">
+                  <path d="M12 13.5c-3 0-5.5 2.2-5.5 4.7 0 1.6 1.3 2.8 3 2.8.9 0 1.7-.3 2.5-.6.8.3 1.6.6 2.5.6 1.7 0 3-1.2 3-2.8 0-2.5-2.5-4.7-5.5-4.7zM6.5 11c1.1 0 2-1.3 2-2.8s-.9-2.8-2-2.8-2 1.3-2 2.8.9 2.8 2 2.8zm11 0c1.1 0 2-1.3 2-2.8s-.9-2.8-2-2.8-2 1.3-2 2.8.9 2.8 2 2.8zM9 7c.8 0 1.5-1.1 1.5-2.5S9.8 2 9 2s-1.5 1.1-1.5 2.5S8.2 7 9 7zm6 0c.8 0 1.5-1.1 1.5-2.5S15.8 2 15 2s-1.5 1.1-1.5 2.5S14.2 7 15 7z" />
+                </svg>
               </span>
               <strong>Tikareta</strong>
             </div>
             <div class="tk-top-r">
-              <span class="tk-iconbtn"><Ic name="bell" size={15} /><span class="tk-dot"></span></span>
+              <span class="tk-iconbtn">
+                <Ic name="bell" size={15} />
+                <span class="tk-dot"></span>
+              </span>
               <span class="tk-dog" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)"><ellipse cx="7" cy="9" rx="1.4" ry="1.8"/><ellipse cx="11" cy="6" rx="1.4" ry="1.8"/><ellipse cx="15" cy="6" rx="1.4" ry="1.8"/><ellipse cx="19" cy="9" rx="1.4" ry="1.8"/><path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z"/></svg>
+                <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)">
+                  <ellipse cx="7" cy="9" rx="1.4" ry="1.8" />
+                  <ellipse cx="11" cy="6" rx="1.4" ry="1.8" />
+                  <ellipse cx="15" cy="6" rx="1.4" ry="1.8" />
+                  <ellipse cx="19" cy="9" rx="1.4" ry="1.8" />
+                  <path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z" />
+                </svg>
               </span>
             </div>
           </header>
@@ -110,11 +126,15 @@ const activeTab: Record<string, string> = {
                 <span class="tk-hero-kicker">TAP TO START</span>
                 <span class="tk-hero-title">さんぽを始める</span>
               </div>
-              <span class="tk-hero-circle"><Ic name="footprints" size={20} /></span>
+              <span class="tk-hero-circle">
+                <Ic name="footprints" size={20} />
+              </span>
             </button>
 
             <button class="tk-typecard" type="button">
-              <span class="tk-type-emoji"><Ic name="thermometer" size={22} /></span>
+              <span class="tk-type-emoji">
+                <Ic name="thermometer" size={22} />
+              </span>
               <span class="tk-type-mid">
                 <em>愛犬タイプ</em>
                 <strong>{t.walkingTypes.shadeHunter.name}</strong>
@@ -125,13 +145,19 @@ const activeTab: Record<string, string> = {
             <p class="tk-h3">連続記録</p>
             <div class="tk-card">
               <div class="tk-streak-head">
-                <span class="tk-streak-num"><Ic name="flame" size={20} /><b>3</b><i>日連続</i></span>
+                <span class="tk-streak-num">
+                  <Ic name="flame" size={20} />
+                  <b>3</b>
+                  <i>日連続</i>
+                </span>
                 <span class="tk-mut">今週の記録</span>
               </div>
               <div class="tk-week">
                 {weekDays.map((w) => (
                   <span class="tk-wd">
-                    <span class={`tk-wd-dot${w.done ? ' done' : ''}${w.today ? ' today' : ''}${w.future ? ' future' : ''}`}>
+                    <span
+                      class={`tk-wd-dot${w.done ? ' done' : ''}${w.today ? ' today' : ''}${w.future ? ' future' : ''}`}
+                    >
                       {w.done && <Ic name="check" size={11} />}
                     </span>
                     <em class={w.today ? 'on' : ''}>{w.d}</em>
@@ -143,16 +169,49 @@ const activeTab: Record<string, string> = {
             <p class="tk-h3">今日のサマリー</p>
             <div class="tk-card">
               <div class="tk-sum">
-                <span class="tk-sum-col"><b>1.5<i>km</i></b><em>距離</em></span>
+                <span class="tk-sum-col">
+                  <b>
+                    1.5<i>km</i>
+                  </b>
+                  <em>距離</em>
+                </span>
                 <span class="tk-vline"></span>
-                <span class="tk-sum-col"><b>30<i>分</i></b><em>時間</em></span>
+                <span class="tk-sum-col">
+                  <b>
+                    30<i>分</i>
+                  </b>
+                  <em>時間</em>
+                </span>
                 <span class="tk-vline"></span>
-                <span class="tk-sum-col"><b>2<i>回</i></b><em>休憩</em></span>
+                <span class="tk-sum-col">
+                  <b>
+                    2<i>回</i>
+                  </b>
+                  <em>休憩</em>
+                </span>
               </div>
               <div class="tk-divider"></div>
               <p class="tk-sub-label">休憩の理由</p>
-              <div class="tk-trend"><span class="l"><Ic name="thermometer" size={13} />暑い</span><span class="t"><i style="width:60%"></i></span><span class="v">1回 · 60%</span></div>
-              <div class="tk-trend"><span class="l"><Ic name="flower" size={13} />匂い</span><span class="t"><i style="width:40%"></i></span><span class="v">1回 · 40%</span></div>
+              <div class="tk-trend">
+                <span class="l">
+                  <Ic name="thermometer" size={13} />
+                  暑い
+                </span>
+                <span class="t">
+                  <i style="width: 60%"></i>
+                </span>
+                <span class="v">1回 · 60%</span>
+              </div>
+              <div class="tk-trend">
+                <span class="l">
+                  <Ic name="flower" size={13} />
+                  匂い
+                </span>
+                <span class="t">
+                  <i style="width: 40%"></i>
+                </span>
+                <span class="v">1回 · 40%</span>
+              </div>
             </div>
           </div>
         </>
@@ -161,19 +220,32 @@ const activeTab: Record<string, string> = {
       {variant === 'record' && (
         <>
           <header class="tk-top tk-top-dark">
-            <span class="tk-iconbtn ghost"><Ic name="menu" size={18} /></span>
-            <span class="tk-iconbtn ghost"><Ic name="map-pin" size={16} /></span>
+            <span class="tk-iconbtn ghost">
+              <Ic name="menu" size={18} />
+            </span>
+            <span class="tk-iconbtn ghost">
+              <Ic name="map-pin" size={16} />
+            </span>
           </header>
 
           <div class="tk-rec-timer">
             <span class="tk-rec-kicker">経過時間</span>
             <span class="tk-rec-time">12:45</span>
             <div class="tk-rec-stats">
-              <span><b>1.24</b><em>km</em></span>
+              <span>
+                <b>1.24</b>
+                <em>km</em>
+              </span>
               <span class="tk-vline dark"></span>
-              <span><b>1</b><em>休憩</em></span>
+              <span>
+                <b>1</b>
+                <em>休憩</em>
+              </span>
               <span class="tk-vline dark"></span>
-              <span><b>5.8</b><em>km/h</em></span>
+              <span>
+                <b>5.8</b>
+                <em>km/h</em>
+              </span>
             </div>
           </div>
 
@@ -181,14 +253,34 @@ const activeTab: Record<string, string> = {
             <svg viewBox="0 0 240 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
                 <pattern id="tk-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                  <path d="M28 0 L0 0 0 28" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+                  <path
+                    d="M28 0 L0 0 0 28"
+                    fill="none"
+                    stroke="rgba(255,255,255,.06)"
+                    stroke-width="1"
+                  />
                 </pattern>
               </defs>
-              <rect width="240" height="280" fill="url(#tk-grid)"/>
-              <path d="M-10 150 Q60 120 110 160 T260 130" stroke="rgba(255,255,255,.10)" stroke-width="14" fill="none"/>
-              <path d="M40 300 C70 220 120 220 120 150 S180 60 210 -10" stroke="var(--app-accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/>
+              <rect width="240" height="280" fill="url(#tk-grid)" />
+              <path
+                d="M-10 150 Q60 120 110 160 T260 130"
+                stroke="rgba(255,255,255,.10)"
+                stroke-width="14"
+                fill="none"
+              />
+              <path
+                d="M40 300 C70 220 120 220 120 150 S180 60 210 -10"
+                stroke="var(--app-accent)"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="2 7"
+              />
             </svg>
-            <span class="tk-rec-weather"><Ic name="sun" size={12} />28°C · 渋谷</span>
+            <span class="tk-rec-weather">
+              <Ic name="sun" size={12} />
+              28°C · 渋谷
+            </span>
             <span class="tk-rec-loc" aria-hidden="true"></span>
           </div>
 
@@ -199,9 +291,13 @@ const activeTab: Record<string, string> = {
                 <span class="tk-hero-title">いま休憩した</span>
                 <span class="tk-hero-note">位置と時刻は自動取得</span>
               </div>
-              <span class="tk-hero-circle sq"><Ic name="plus" size={24} /></span>
+              <span class="tk-hero-circle sq">
+                <Ic name="plus" size={24} />
+              </span>
             </button>
-            <button class="tk-rec-stop" type="button">長押しで終了</button>
+            <button class="tk-rec-stop" type="button">
+              長押しで終了
+            </button>
             <p class="tk-rec-foot">屋外でも見やすいダークUI</p>
           </div>
         </>
@@ -210,25 +306,44 @@ const activeTab: Record<string, string> = {
       {variant === 'result' && (
         <>
           <header class="tk-top">
-            <span class="tk-iconbtn ghost"><Ic name="chevron-left" size={18} /></span>
-            <strong class="tk-top-title">{isEn ? "Walking Type" : "愛犬タイプ診断"}</strong>
-            <span class="tk-iconbtn ghost"><Ic name="share-2" size={16} /></span>
+            <span class="tk-iconbtn ghost">
+              <Ic name="chevron-left" size={18} />
+            </span>
+            <strong class="tk-top-title">{isEn ? 'Walking Type' : '愛犬タイプ診断'}</strong>
+            <span class="tk-iconbtn ghost">
+              <Ic name="share-2" size={16} />
+            </span>
           </header>
 
           <div class="tk-body">
             <div class="tk-diag-card">
               <span class="tk-diag-glow" aria-hidden="true"></span>
-              <span class="tk-diag-emoji"><Ic name="thermometer" size={48} /></span>
+              <span class="tk-diag-emoji">
+                <Ic name="thermometer" size={48} />
+              </span>
               <div class="tk-diag-title">{t.walkingTypes.shadeHunter.name}</div>
-              <p class="tk-diag-desc">{isEn ? "Seeks cool places and takes more breaks on hot days." : "暑い日は休憩が増え、涼しい場所を探します。"}</p>
+              <p class="tk-diag-desc">
+                {isEn
+                  ? 'Seeks cool places and takes more breaks on hot days.'
+                  : '暑い日は休憩が増え、涼しい場所を探します。'}
+              </p>
             </div>
 
             <div class="tk-card tk-feat">
-              <p class="tk-feat-label">{isEn ? "Traits" : "特徴"}</p>
+              <p class="tk-feat-label">{isEn ? 'Traits' : '特徴'}</p>
               <ul>
-                <li><span>•</span>{isEn ? "More breaks above 25°C" : "25℃以上で休憩率が約2倍に増加"}</li>
-                <li><span>•</span>{isEn ? "Seeks shade and cool breezes" : "日陰や風通しの良い場所を選ぶ"}</li>
-                <li><span>•</span>{isEn ? "More energetic in cooler hours" : "涼しい時間帯は比較的元気"}</li>
+                <li>
+                  <span>•</span>
+                  {isEn ? 'More breaks above 25°C' : '25℃以上で休憩率が約2倍に増加'}
+                </li>
+                <li>
+                  <span>•</span>
+                  {isEn ? 'Seeks shade and cool breezes' : '日陰や風通しの良い場所を選ぶ'}
+                </li>
+                <li>
+                  <span>•</span>
+                  {isEn ? 'More energetic in cooler hours' : '涼しい時間帯は比較的元気'}
+                </li>
               </ul>
             </div>
           </div>
@@ -239,29 +354,45 @@ const activeTab: Record<string, string> = {
         <>
           <header class="tk-top">
             <strong class="tk-page-title">統計</strong>
-            <span class="tk-iconbtn ghost"><Ic name="share-2" size={16} /></span>
+            <span class="tk-iconbtn ghost">
+              <Ic name="share-2" size={16} />
+            </span>
           </header>
 
           <div class="tk-body">
             <div class="tk-seg">
               <span class="on">週間</span>
-              <span>月間<Ic name="lock" size={10} /></span>
-              <span>全期間<Ic name="lock" size={10} /></span>
+              <span>
+                月間
+                <Ic name="lock" size={10} />
+              </span>
+              <span>
+                全期間
+                <Ic name="lock" size={10} />
+              </span>
             </div>
 
             <div class="tk-card tk-stat-hero">
               <div class="tk-stat-hero-top">
                 <div>
                   <span class="tk-mut up">今週の散歩</span>
-                  <p class="tk-stat-big">5.2<i>km</i></p>
+                  <p class="tk-stat-big">
+                    5.2<i>km</i>
+                  </p>
                   <span class="tk-mut">1月8日 〜 14日</span>
                 </div>
-                <span class="tk-pill-pos"><Ic name="trending-up" size={11} />+12%</span>
+                <span class="tk-pill-pos">
+                  <Ic name="trending-up" size={11} />
+                  +12%
+                </span>
               </div>
               <div class="tk-bars">
                 {statBars.map((b) => (
                   <span class="tk-bar">
-                    <i class={b.hot ? 'hot' : ''} style={`height:${Math.max(8, Math.round((b.v / statMax) * 56))}px`}></i>
+                    <i
+                      class={b.hot ? 'hot' : ''}
+                      style={`height:${Math.max(8, Math.round((b.v / statMax) * 56))}px`}
+                    ></i>
                     <em>{b.d}</em>
                   </span>
                 ))}
@@ -269,10 +400,46 @@ const activeTab: Record<string, string> = {
             </div>
 
             <div class="tk-mini-grid">
-              <div class="tk-card tk-mini"><span class="r"><Ic name="clock" size={13} /><i class="pos">+3</i></span><b>28<em>分</em></b><span class="tk-mut">平均時間</span></div>
-              <div class="tk-card tk-mini"><span class="r"><Ic name="footprints" size={13} /><i class="neg">−2</i></span><b>12<em>回</em></b><span class="tk-mut">休憩数</span></div>
-              <div class="tk-card tk-mini"><span class="r"><Ic name="flame" size={13} /><i class="pos">+1</i></span><b>3<em>日</em></b><span class="tk-mut">連続</span></div>
-              <div class="tk-card tk-mini"><span class="r"><Ic name="trending-up" size={13} /><i>±0</i></span><b>4.6<em>km/h</em></b><span class="tk-mut">ペース</span></div>
+              <div class="tk-card tk-mini">
+                <span class="r">
+                  <Ic name="clock" size={13} />
+                  <i class="pos">+3</i>
+                </span>
+                <b>
+                  28<em>分</em>
+                </b>
+                <span class="tk-mut">平均時間</span>
+              </div>
+              <div class="tk-card tk-mini">
+                <span class="r">
+                  <Ic name="footprints" size={13} />
+                  <i class="neg">−2</i>
+                </span>
+                <b>
+                  12<em>回</em>
+                </b>
+                <span class="tk-mut">休憩数</span>
+              </div>
+              <div class="tk-card tk-mini">
+                <span class="r">
+                  <Ic name="flame" size={13} />
+                  <i class="pos">+1</i>
+                </span>
+                <b>
+                  3<em>日</em>
+                </b>
+                <span class="tk-mut">連続</span>
+              </div>
+              <div class="tk-card tk-mini">
+                <span class="r">
+                  <Ic name="trending-up" size={13} />
+                  <i>±0</i>
+                </span>
+                <b>
+                  4.6<em>km/h</em>
+                </b>
+                <span class="tk-mut">ペース</span>
+              </div>
             </div>
           </div>
         </>
@@ -287,35 +454,96 @@ const activeTab: Record<string, string> = {
           <div class="tk-body">
             <p class="tk-h3">今日の休憩トレンド</p>
             <div class="tk-card tk-trend-card">
-              <div class="tk-trow"><span class="l"><Ic name="flame" size={16} />暑い</span><span class="d">↑42%</span></div>
+              <div class="tk-trow">
+                <span class="l">
+                  <Ic name="flame" size={16} />
+                  暑い
+                </span>
+                <span class="d">↑42%</span>
+              </div>
               <div class="tk-divider"></div>
-              <div class="tk-trow"><span class="l"><Ic name="moon" size={16} />疲れた</span><span class="d">18%</span></div>
+              <div class="tk-trow">
+                <span class="l">
+                  <Ic name="moon" size={16} />
+                  疲れた
+                </span>
+                <span class="d">18%</span>
+              </div>
               <div class="tk-divider"></div>
-              <div class="tk-trow"><span class="l"><Ic name="flower" size={16} />匂い</span><span class="d">12%</span></div>
+              <div class="tk-trow">
+                <span class="l">
+                  <Ic name="flower" size={16} />
+                  匂い
+                </span>
+                <span class="d">12%</span>
+              </div>
             </div>
 
             <p class="tk-h3">タイムライン</p>
             <div class="tk-card tk-post">
               <div class="tk-post-head">
-                <span class="tk-dog sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)"><ellipse cx="7" cy="9" rx="1.4" ry="1.8"/><ellipse cx="11" cy="6" rx="1.4" ry="1.8"/><ellipse cx="15" cy="6" rx="1.4" ry="1.8"/><ellipse cx="19" cy="9" rx="1.4" ry="1.8"/><path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z"/></svg></span>
-                <span class="tk-post-id"><b>もも太郎</b><em>柴犬 3歳 · 晴れ 28℃ · 5分前</em></span>
+                <span class="tk-dog sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)">
+                    <ellipse cx="7" cy="9" rx="1.4" ry="1.8" />
+                    <ellipse cx="11" cy="6" rx="1.4" ry="1.8" />
+                    <ellipse cx="15" cy="6" rx="1.4" ry="1.8" />
+                    <ellipse cx="19" cy="9" rx="1.4" ry="1.8" />
+                    <path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z" />
+                  </svg>
+                </span>
+                <span class="tk-post-id">
+                  <b>もも太郎</b>
+                  <em>柴犬 3歳 · 晴れ 28℃ · 5分前</em>
+                </span>
               </div>
               <div class="tk-reacts">
-                <span class="r"><Ic name="footprints" size={13} />うちも！<i>12</i></span>
-                <span class="r"><Ic name="lightbulb" size={13} /><i>5</i></span>
-                <span class="r"><Ic name="dumbbell" size={13} /><i>3</i></span>
-                <span class="r"><Ic name="heart" size={13} /><i>8</i></span>
+                <span class="r">
+                  <Ic name="footprints" size={13} />
+                  うちも！<i>12</i>
+                </span>
+                <span class="r">
+                  <Ic name="lightbulb" size={13} />
+                  <i>5</i>
+                </span>
+                <span class="r">
+                  <Ic name="dumbbell" size={13} />
+                  <i>3</i>
+                </span>
+                <span class="r">
+                  <Ic name="heart" size={13} />
+                  <i>8</i>
+                </span>
               </div>
             </div>
             <div class="tk-card tk-post">
               <div class="tk-post-head">
-                <span class="tk-dog sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)"><ellipse cx="7" cy="9" rx="1.4" ry="1.8"/><ellipse cx="11" cy="6" rx="1.4" ry="1.8"/><ellipse cx="15" cy="6" rx="1.4" ry="1.8"/><ellipse cx="19" cy="9" rx="1.4" ry="1.8"/><path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z"/></svg></span>
-                <span class="tk-post-id"><b>まる子ママ</b><em>トイプードル 5歳 · 曇り 22℃ · 15分前</em></span>
+                <span class="tk-dog sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.95)">
+                    <ellipse cx="7" cy="9" rx="1.4" ry="1.8" />
+                    <ellipse cx="11" cy="6" rx="1.4" ry="1.8" />
+                    <ellipse cx="15" cy="6" rx="1.4" ry="1.8" />
+                    <ellipse cx="19" cy="9" rx="1.4" ry="1.8" />
+                    <path d="M8 17c0-3 2-5 5-5s5 2 5 5c0 2-2 3-5 3s-5-1-5-3z" />
+                  </svg>
+                </span>
+                <span class="tk-post-id">
+                  <b>まる子ママ</b>
+                  <em>トイプードル 5歳 · 曇り 22℃ · 15分前</em>
+                </span>
               </div>
               <div class="tk-reacts">
-                <span class="r"><Ic name="footprints" size={13} />うちも！<i>24</i></span>
-                <span class="r"><Ic name="lightbulb" size={13} /><i>8</i></span>
-                <span class="r"><Ic name="dumbbell" size={13} /><i>15</i></span>
+                <span class="r">
+                  <Ic name="footprints" size={13} />
+                  うちも！<i>24</i>
+                </span>
+                <span class="r">
+                  <Ic name="lightbulb" size={13} />
+                  <i>8</i>
+                </span>
+                <span class="r">
+                  <Ic name="dumbbell" size={13} />
+                  <i>15</i>
+                </span>
               </div>
             </div>
           </div>
@@ -332,7 +560,6 @@ const activeTab: Record<string, string> = {
           ))}
         </nav>
       )}
-
     </div>
   </div>
 </div>

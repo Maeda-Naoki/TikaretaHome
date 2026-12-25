@@ -2,14 +2,10 @@
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
 import PhraseText from '@components/common/PhraseText.astro';
 import Layout from '@layouts/Layout.astro';
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { Check, Circle } from '@lucide/astro';
 import { useTranslations } from '@utils/i18n';
-import {
-  type Locale,
-  createBreadcrumbListLD,
-  createWebPageLD,
-} from '@utils/seo';
+import { type Locale, createBreadcrumbListLD, createWebPageLD } from '@utils/seo';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : 'ja';
@@ -30,11 +26,7 @@ const webPageJsonLd = createWebPageLD({
 const jsonLd = [webPageJsonLd, breadcrumbJsonLd];
 ---
 
-<Layout
-  title={t.pages.roadmap.title}
-  description={t.pages.roadmap.description}
-  jsonLd={jsonLd}
->
+<Layout title={t.pages.roadmap.title} description={t.pages.roadmap.description} jsonLd={jsonLd}>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <Breadcrumbs items={[{ name: t.nav.roadmap, url: Astro.url.pathname }]} />
 
@@ -50,29 +42,33 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd];
 
     <div class="max-w-3xl mx-auto">
       <!-- Coming Soon -->
-      {t.roadmap.plannedItems.length > 0 && <div class="relative pl-8 pb-12 border-l-2 border-dashed border-warm-gray-300 scale-in">
-        <div class="absolute left-0 top-0 w-4 h-4 -translate-x-[9px] rounded-full bg-warm-gray-200 border-2 border-warm-gray-400"></div>
-        <div class="mb-2">
-          <span class="inline-flex items-center px-3 py-1 rounded-soft text-sm font-medium bg-warm-gray-200 text-warm-gray-600">
-            {t.roadmap.comingSoon}
-          </span>
+      {t.roadmap.plannedItems.length > 0 && (
+        <div class="relative pl-8 pb-12 border-l-2 border-dashed border-warm-gray-300 scale-in">
+          <div class="absolute left-0 top-0 w-4 h-4 -translate-x-[9px] rounded-full bg-warm-gray-200 border-2 border-warm-gray-400"></div>
+          <div class="mb-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-soft text-sm font-medium bg-warm-gray-200 text-warm-gray-600">
+              {t.roadmap.comingSoon}
+            </span>
+          </div>
+          <h2 class="text-xl font-bold text-warm-gray-900 mt-4 mb-3">
+            {locale === 'ja' ? (
+              <PhraseText text={t.roadmap.plannedTitle} />
+            ) : (
+              t.roadmap.plannedTitle
+            )}
+          </h2>
+          <ul class="space-y-2 text-warm-gray-600">
+            {t.roadmap.plannedItems.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="mt-1 w-4 h-4 shrink-0 text-warm-gray-400">
+                  <Circle size={16} />
+                </span>
+                <PhraseText text={item} />
+              </li>
+            ))}
+          </ul>
         </div>
-        <h2 class="text-xl font-bold text-warm-gray-900 mt-4 mb-3">
-          {locale === 'ja' ? <PhraseText text={t.roadmap.plannedTitle} /> : t.roadmap.plannedTitle}
-        </h2>
-        <ul class="space-y-2 text-warm-gray-600">
-          {t.roadmap.plannedItems.map((item) => (
-            <li class="flex items-start gap-2">
-              <span class="mt-1 w-4 h-4 shrink-0 text-warm-gray-400">
-                <Circle size={16} />
-              </span>
-              <PhraseText text={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      }
+      )}
 
       <!-- Released Versions -->
       {t.roadmap.versions.map((version, index) => (

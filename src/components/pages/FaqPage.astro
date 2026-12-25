@@ -1,17 +1,12 @@
 ---
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
 import FAQItem from '@components/faq/FAQItem.astro';
-import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { faqByCategory } from '@data/faq';
 import Layout from '@layouts/Layout.astro';
 import { useTranslations } from '@utils/i18n';
-import {
-  type Locale,
-  createBreadcrumbListLD,
-  createFAQPageLD,
-  createWebPageLD,
-} from '@utils/seo';
+import { type Locale, createBreadcrumbListLD, createFAQPageLD, createWebPageLD } from '@utils/seo';
 import { resolveFAQItem } from '@utils/translationTypes';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : 'ja';

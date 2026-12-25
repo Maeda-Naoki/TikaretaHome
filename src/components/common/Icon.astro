@@ -76,5 +76,7 @@ const sizeStyle = `width:${size}px;height:${size}px;`;
 ) : type === 'lucide' && LucideIcon ? (
   <LucideIcon size={size} class={className} />
 ) : (
-  <span class={className} style={`font-size: ${size}px`}>{name}</span>
+  <span class={className} style={`font-size: ${size}px`}>
+    {name}
+  </span>
 )}
