@@ -1,7 +1,7 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
 import PhoneMock from '@components/common/PhoneMock.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
 import { useTranslations } from '@utils/i18n';
 
@@ -10,45 +10,81 @@ const t = useTranslations(locale);
 
 const titleLines = t.hero.title.split('\n');
 ---
-<section class="hero-bg grain section-pad" id="hero" style="padding-top:5rem; position:relative;">
+
+<section class="hero-bg grain section-pad" id="hero" style="padding-top: 5rem; position: relative">
   <!-- Decorative paw trail -->
   <div class="paws" aria-hidden="true">
-    <span class="paw" style="top:18%; left:6%; --rot:-12deg; --d:.1s">🐾</span>
-    <span class="paw" style="top:62%; left:10%; --rot:8deg; --d:.6s">🐾</span>
-    <span class="paw" style="top:78%; left:48%; --rot:-4deg; --d:1.1s">🐾</span>
-    <span class="paw" style="top:30%; right:8%; --rot:14deg; --d:1.6s">🐾</span>
-    <span class="paw" style="top:72%; right:14%; --rot:-10deg; --d:2.1s">🐾</span>
+    <span class="paw" style="top: 18%; left: 6%; --rot: -12deg; --d: 0.1s">
+      🐾
+    </span>
+    <span class="paw" style="top: 62%; left: 10%; --rot: 8deg; --d: 0.6s">
+      🐾
+    </span>
+    <span class="paw" style="top: 78%; left: 48%; --rot: -4deg; --d: 1.1s">
+      🐾
+    </span>
+    <span class="paw" style="top: 30%; right: 8%; --rot: 14deg; --d: 1.6s">
+      🐾
+    </span>
+    <span class="paw" style="top: 72%; right: 14%; --rot: -10deg; --d: 2.1s">
+      🐾
+    </span>
   </div>
 
   <div class="container-page hero-grid">
     <!-- Copy -->
     <div class="hero-copy">
       <span class="badge-new">
-        <span class="dot"></span>{APP_COMING_SOON ? t.common.comingSoon : t.hero.badge}
+        <span class="dot"></span>
+        {APP_COMING_SOON ? t.common.comingSoon : t.hero.badge}
       </span>
       <h1 class="hero-headline">
-        <PhraseText text={titleLines[0]} /><br />
-        <span class="accent"><PhraseText text={titleLines[1]} /></span>
-        {titleLines[2] && <><br /><PhraseText text={titleLines[2]} /></>}
+        <PhraseText text={titleLines[0]} />
+        <br />
+        <span class="accent">
+          <PhraseText text={titleLines[1]} />
+        </span>
+        {titleLines[2] && (
+          <>
+            <br />
+            <PhraseText text={titleLines[2]} />
+          </>
+        )}
       </h1>
-      <p class="hero-lead"><PhraseText text={t.hero.subtitle} /></p>
+      <p class="hero-lead">
+        <PhraseText text={t.hero.subtitle} />
+      </p>
       <div class="hero-cta">
         {APP_COMING_SOON ? (
-          <span class="btn btn-primary btn-lg" style="cursor:default; opacity:.6; pointer-events:none;">
-            <Ic name="footprints" size={18} />{t.common.comingSoon}
+          <span
+            class="btn btn-primary btn-lg"
+            style="cursor: default; opacity: 0.6; pointer-events: none"
+          >
+            <Ic name="footprints" size={18} />
+            {t.common.comingSoon}
           </span>
         ) : (
-          <a class="btn btn-primary btn-lg" href={welcomeUrl} target="_blank" rel="noopener noreferrer">
-            <Ic name="footprints" size={18} />{t.hero.cta}
+          <a
+            class="btn btn-primary btn-lg"
+            href={welcomeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Ic name="footprints" size={18} />
+            {t.hero.cta}
           </a>
         )}
         <a class="btn btn-ghost btn-lg" href="#how">
-          <Ic name="play" size={14} />{t.hero.secondaryCta}
+          <Ic name="play" size={14} />
+          {t.hero.secondaryCta}
         </a>
       </div>
       <ul class="hero-meta">
         {t.hero.meta.map((item) => (
-          <li><Ic name="check" size={14} />{item}</li>
+          <li>
+            <Ic name="check" size={14} />
+            {item}
+          </li>
         ))}
       </ul>
     </div>
@@ -68,21 +104,21 @@ const titleLines = t.hero.title.split('\n');
           <PhoneMock variant="home" size="lg" />
         </div>
 
-        <div class="float-card" style="top:6%; right:-4%; animation-delay:.2s;">
+        <div class="float-card" style="top: 6%; right: -4%; animation-delay: 0.2s">
           <span class="ico">🔥</span>
           <div>
             <p class="lbl">{t.hero.floatCards.streak.label}</p>
             <p class="val">{t.hero.floatCards.streak.value}</p>
           </div>
         </div>
-        <div class="float-card" style="top:46%; right:-10%; animation-delay:1.1s;">
+        <div class="float-card" style="top: 46%; right: -10%; animation-delay: 1.1s">
           <span class="ico">🌳</span>
           <div>
             <p class="lbl">{t.hero.floatCards.myDog.label}</p>
             <p class="val">{t.walkingTypes.shadeHunter.name}</p>
           </div>
         </div>
-        <div class="float-card" style="bottom:6%; left:-6%; animation-delay:2s;">
+        <div class="float-card" style="bottom: 6%; left: -6%; animation-delay: 2s">
           <span class="ico">📍</span>
           <div>
             <p class="lbl">{t.hero.floatCards.todayWalk.label}</p>
@@ -96,59 +132,146 @@ const titleLines = t.hero.title.split('\n');
 
 <style>
   .hero-grid {
-    display: grid; gap: 3rem;
+    display: grid;
+    gap: 3rem;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    padding-top: 3rem; padding-bottom: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
   }
   @media (min-width: 980px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
   }
 
   .badge-new {
-    display: inline-flex; align-items: center; gap: .5rem;
-    padding: .35rem .9rem .35rem .7rem; border-radius: var(--r-pill);
-    background: var(--surface); border: 1px solid var(--line);
-    font-size: .78rem; font-weight: 600; color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
     margin-bottom: 1.5rem;
   }
   .badge-new .dot {
-    width: 0.4375rem; height: 0.4375rem; border-radius: 50%;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
     background: var(--s500);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--s500) 25%, transparent);
     animation: pulse 2s ease-in-out infinite;
   }
-  @keyframes pulse { 50% { opacity: .55; } }
+  @keyframes pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
 
   .hero-lead {
-    margin-top: 1.5rem; font-size: 1.05rem; color: var(--ink-soft);
-    max-width: 33.75rem; line-height: 1.75; text-wrap: pretty;
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 33.75rem;
+    line-height: 1.75;
+    text-wrap: pretty;
   }
-  .hero-lead strong { color: var(--ink); font-weight: 700; }
-  .hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
-  .btn-lg { padding: 1rem 1.6rem; font-size: 1rem; }
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .btn-lg {
+    padding: 1rem 1.6rem;
+    font-size: 1rem;
+  }
   .hero-meta {
-    list-style: none; padding: 0; margin: 1.6rem 0 0;
-    display: flex; gap: 1.4rem; flex-wrap: wrap;
-    font-size: .82rem; color: var(--ink-mute);
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 0;
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--ink-mute);
   }
-  .hero-meta li { display: inline-flex; align-items: center; gap: .35rem; }
-  .hero-meta .ic { color: var(--s600); }
+  .hero-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .hero-meta .ic {
+    color: var(--s600);
+  }
 
-  .hero-visual { position: relative; min-height: 36.25rem; min-width: 0; }
-  .hero-stack { position: relative; display: grid; place-items: center; padding: 2rem 0; width: 100%; min-width: 0; }
-  .hp-mobile-result { display: none; }
-  .mock-label { text-align: center; font-size: .8rem; color: var(--ink-soft); margin-bottom: .5rem; }
-  .hp-back { position: absolute; left: 8%; top: 12%; opacity: .9; }
-  .hp-front { position: relative; z-index: 2; animation: floaty 7s ease-in-out infinite; width: min(20rem, 100%); }
+  .hero-visual {
+    position: relative;
+    min-height: 36.25rem;
+    min-width: 0;
+  }
+  .hero-stack {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 2rem 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .hp-mobile-result {
+    display: none;
+  }
+  .mock-label {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+  .hp-back {
+    position: absolute;
+    left: 8%;
+    top: 12%;
+    opacity: 0.9;
+  }
+  .hp-front {
+    position: relative;
+    z-index: 2;
+    animation: floaty 7s ease-in-out infinite;
+    width: min(20rem, 100%);
+  }
 
-  .hide-sm { display: none; }
-  @media (min-width: 768px) { .hide-sm { display: inline; } }
+  .hide-sm {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .hide-sm {
+      display: inline;
+    }
+  }
 
   @media (max-width: 980px) {
-    .hero-visual { min-height: auto; }
-    .hp-back, .hp-front { display: none; }
-    .hp-mobile-result { display: block; width: min(20rem, 100%); }
-    .float-card { display: none; }
+    .hero-visual {
+      min-height: auto;
+    }
+    .hp-back,
+    .hp-front {
+      display: none;
+    }
+    .hp-mobile-result {
+      display: block;
+      width: min(20rem, 100%);
+    }
+    .float-card {
+      display: none;
+    }
   }
 </style>

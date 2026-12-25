@@ -10,9 +10,14 @@ const isJapanese = (Astro.currentLocale ?? 'ja') === 'ja';
 const phrases = isJapanese ? japanesePhrases(text) : [text];
 ---
 
-<span class:list={{ 'phrase-text': isJapanese }}>{phrases.map((phrase, index) => (
-  <>{index > 0 && <wbr />}{phrase}</>
-))}</span>
+<span class:list={{ 'phrase-text': isJapanese }}>
+  {phrases.map((phrase, index) => (
+    <>
+      {index > 0 && <wbr />}
+      {phrase}
+    </>
+  ))}
+</span>
 
 <style>
   .phrase-text {

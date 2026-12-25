@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import type { IconName } from '@data/icons';
 import { useTranslations } from '@utils/i18n';
 
@@ -15,21 +15,32 @@ const items = t.valueProposition.items.map((item, i) => ({
   num: nums[i],
 }));
 ---
+
 <section id="value" class="section-pad">
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">Why Tikareta</span>
-      <h2><PhraseText text={t.valueProposition.title} /></h2>
-      <p><PhraseText text={t.valueProposition.subtitle} /></p>
+      <h2>
+        <PhraseText text={t.valueProposition.title} />
+      </h2>
+      <p>
+        <PhraseText text={t.valueProposition.subtitle} />
+      </p>
     </div>
 
     <div class="value-grid">
       {items.map((c, i) => (
         <article class="card-base reveal" style={`transition-delay:${i * 80}ms;`}>
           <span class="num-bg">{c.num}</span>
-          <span class="icon-wrap"><Ic name={c.icon} size={22} /></span>
-          <h3 style="font-size:1.25rem; margin-bottom:.65rem;"><PhraseText text={c.title} /></h3>
-          <p style="color:var(--ink-soft); font-size:.92rem; line-height:1.7;"><PhraseText text={c.description} /></p>
+          <span class="icon-wrap">
+            <Ic name={c.icon} size={22} />
+          </span>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.65rem">
+            <PhraseText text={c.title} />
+          </h3>
+          <p style="color: var(--ink-soft); font-size: 0.92rem; line-height: 1.7">
+            <PhraseText text={c.description} />
+          </p>
         </article>
       ))}
     </div>
@@ -38,7 +49,13 @@ const items = t.valueProposition.items.map((item, i) => ({
 
 <style>
   .value-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
-  @media (min-width: 720px) { .value-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 720px) {
+    .value-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>

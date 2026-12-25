@@ -1,23 +1,26 @@
 ---
 import Icon from '@components/common/Icon.astro';
 import Layout from '@layouts/Layout.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import { useTranslations } from '@utils/i18n';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale = Astro.currentLocale === 'en' ? 'en' : 'ja';
 const homeUrl = getRelativeLocaleUrl(locale, '/');
 ---
 
-<Layout
-  title={t.pages.notFound.title}
-  description={t.pages.notFound.description}
-  noindex={true}
->
+<Layout title={t.pages.notFound.title} description={t.pages.notFound.description} noindex={true}>
   <div class="min-h-[60vh] flex items-center justify-center px-4 relative overflow-hidden">
     <!-- 装飾背景 -->
-    <div class="absolute top-[10%] right-[5%] w-[200px] h-[200px] bg-primary-100/30 blob-shape" aria-hidden="true"></div>
-    <div class="absolute bottom-[10%] left-[8%] w-[150px] h-[150px] bg-secondary-100/20 blob-shape" aria-hidden="true" style="border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%;"></div>
+    <div
+      class="absolute top-[10%] right-[5%] w-[200px] h-[200px] bg-primary-100/30 blob-shape"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute bottom-[10%] left-[8%] w-[150px] h-[150px] bg-secondary-100/20 blob-shape"
+      aria-hidden="true"
+      style="border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%"
+    ></div>
 
     <div class="relative z-10 max-w-md mx-auto">
       <div class="bg-white rounded-card border border-warm-gray-100 shadow-card p-10 text-center">
@@ -29,9 +32,7 @@ const homeUrl = getRelativeLocaleUrl(locale, '/');
         <h1 class="text-3xl md:text-4xl font-display font-bold text-warm-gray-900 mb-3">
           {t.pages.notFound.heading}
         </h1>
-        <p class="text-warm-gray-600 mb-8">
-          {t.pages.notFound.message}
-        </p>
+        <p class="text-warm-gray-600 mb-8">{t.pages.notFound.message}</p>
         <a
           href={homeUrl}
           class="inline-flex items-center gap-2 bg-primary-700 hover:bg-primary-800 text-white font-bold py-3 px-8 rounded-button shadow-soft hover:shadow-hover transition-all duration-300"

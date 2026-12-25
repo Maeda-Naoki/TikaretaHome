@@ -450,6 +450,8 @@ export const en: Translations = {
         'Track your daily walks and discover your dog\'s unique "Walking Type". Free walk logging, favourite spot saving, and basic type diagnosis.',
     },
     features: {
+      freeTitle: 'Free Features',
+      premiumTitle: 'Premium Features',
       title: 'Dog Walk Tracking and Rest Stop Features | Tikareta',
       description:
         'Walk logging, favourite spot saving, type diagnosis, community, and more — everything Tikareta has to offer.',

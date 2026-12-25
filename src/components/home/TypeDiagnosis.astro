@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import type { IconName } from '@data/icons';
 import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
 import { walkingTypes } from '@data/walkingTypes';
@@ -28,34 +28,59 @@ const dogTypes = typeKeys.map((key) => ({
   body: t.walkingTypes[key].description,
 }));
 ---
-<section id="types" class="section-pad" style="background:var(--bg);">
+
+<section id="types" class="section-pad" style="background: var(--bg)">
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">Walking Types</span>
-      <h2><PhraseText text={t.typeDiagnosis.title} /></h2>
-      <p><PhraseText text={t.typeDiagnosis.subtitle} /></p>
-      <p><PhraseText text={t.typeDiagnosis.requirement} /></p>
+      <h2>
+        <PhraseText text={t.typeDiagnosis.title} />
+      </h2>
+      <p>
+        <PhraseText text={t.typeDiagnosis.subtitle} />
+      </p>
+      <p>
+        <PhraseText text={t.typeDiagnosis.requirement} />
+      </p>
     </div>
 
     <div class="types-grid">
       {dogTypes.map((d, i) => (
         <article class="type-card reveal" style={`transition-delay:${i * 60}ms;`}>
-          <span class="arrow"><Ic name="arrow-up-right" size={14} /></span>
-          <div class="type-emoji"><Ic name={d.icon} size={24} /></div>
-          <h3 style="font-size:1rem; margin-bottom:.35rem;"><PhraseText text={d.name} /></h3>
-          <p style="font-size:.82rem; color:var(--ink-soft); line-height:1.55;"><PhraseText text={d.body} /></p>
+          <span class="arrow">
+            <Ic name="arrow-up-right" size={14} />
+          </span>
+          <div class="type-emoji">
+            <Ic name={d.icon} size={24} />
+          </div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.35rem">
+            <PhraseText text={d.name} />
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--ink-soft); line-height: 1.55">
+            <PhraseText text={d.body} />
+          </p>
         </article>
       ))}
     </div>
 
-    <div style="text-align:center; margin-top:3rem;">
+    <div style="text-align: center; margin-top: 3rem">
       {APP_COMING_SOON ? (
-        <span class="btn btn-soft" style="cursor:default; background:var(--surface-2); color:var(--ink-soft); pointer-events:none;">
-          <Ic name="sparkles" size={16} />{t.common.comingSoon}
+        <span
+          class="btn btn-soft"
+          style="
+            cursor: default;
+            background: var(--surface-2);
+            color: var(--ink-soft);
+            pointer-events: none;
+          "
+        >
+          <Ic name="sparkles" size={16} />
+          {t.common.comingSoon}
         </span>
       ) : (
         <a class="btn btn-soft" href={welcomeUrl} target="_blank" rel="noopener noreferrer">
-          <Ic name="sparkles" size={16} />{t.typeDiagnosis.cta}
+          <Ic name="sparkles" size={16} />
+          {t.typeDiagnosis.cta}
         </a>
       )}
     </div>
@@ -64,8 +89,18 @@ const dogTypes = typeKeys.map((key) => ({
 
 <style>
   .types-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
-  @media (min-width: 640px)  { .types-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .types-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 640px) {
+    .types-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .types-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 </style>
