@@ -1,7 +1,7 @@
 ---
-import { getAbsoluteLocaleUrlList } from 'astro:i18n';
 import { useTranslations } from '@utils/i18n';
 import { type Locale, getOGImageUrl } from '@utils/seo';
+import { getAbsoluteLocaleUrlList } from 'astro:i18n';
 
 interface Props {
   title: string;
@@ -36,7 +36,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 // Strip the current locale prefix so we can ask Astro for both alternate URLs.
 const basePath =
-  locale === 'en' ? (Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/') : Astro.url.pathname;
+  locale === 'en' ? Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/' : Astro.url.pathname;
 const [jaUrl, enUrl] = getAbsoluteLocaleUrlList(basePath);
 
 const MIME_BY_EXT: Record<string, string> = {
@@ -115,12 +115,4 @@ const keywordsContent = keywords && keywords.length > 0 ? keywords.join(', ') : 
 <meta name="twitter:image" content={ogImageFullUrl} />
 <meta name="twitter:image:alt" content={finalOgImageAlt} />
 
-{
-  jsonLd && (
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(jsonLd)}
-    />
-  )
-}
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

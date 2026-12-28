@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import type { IconName } from '@data/icons';
 import { useTranslations } from '@utils/i18n';
 
@@ -26,21 +26,32 @@ const ITEMS: Array<{ key: FeatureKey; tier: FeatureTier; icon: IconName }> = [
   { key: 'trendAnalysis', tier: 'pro', icon: 'trending-up' },
 ];
 ---
-<section id="features" class="section-pad" style="background:var(--bg);">
+
+<section id="features" class="section-pad" style="background: var(--bg)">
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">Features</span>
-      <h2><PhraseText text={t.featureHighlights.title} /></h2>
-      <p><PhraseText text={t.featureHighlights.subtitle} /></p>
+      <h2>
+        <PhraseText text={t.featureHighlights.title} />
+      </h2>
+      <p>
+        <PhraseText text={t.featureHighlights.subtitle} />
+      </p>
     </div>
 
     <div class="feat-grid">
       {ITEMS.map((f, i) => (
         <article class={`feat ${f.tier} reveal`} style={`transition-delay:${i * 60}ms;`}>
           <span class="tag">{tierLabel[f.tier]}</span>
-          <div class="ico"><Ic name={f.icon} size={20} /></div>
-          <h3 style="font-size:1.05rem; margin-bottom:.35rem;"><PhraseText text={t.features[f.key].title} /></h3>
-          <p style="font-size:.9rem; color:var(--ink-soft); line-height:1.55;"><PhraseText text={t.features[f.key].description} /></p>
+          <div class="ico">
+            <Ic name={f.icon} size={20} />
+          </div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem">
+            <PhraseText text={t.features[f.key].title} />
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55">
+            <PhraseText text={t.features[f.key].description} />
+          </p>
         </article>
       ))}
     </div>
@@ -49,8 +60,18 @@ const ITEMS: Array<{ key: FeatureKey; tier: FeatureTier; icon: IconName }> = [
 
 <style>
   .feat-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
-  @media (min-width: 640px)  { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .feat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 640px) {
+    .feat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .feat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>

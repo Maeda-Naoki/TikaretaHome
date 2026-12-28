@@ -20,10 +20,17 @@ const { question, answer } = Astro.props;
       viewBox="0 0 24 24"
       aria-hidden="true"
     >
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7"
+      ></path>
     </svg>
   </summary>
   <div class="px-6 pb-6 text-warm-gray-600 border-t border-warm-gray-100 pt-4 mx-6">
-    <p><PhraseText text={answer} /></p>
+    <p>
+      <PhraseText text={answer} />
+    </p>
   </div>
 </details>

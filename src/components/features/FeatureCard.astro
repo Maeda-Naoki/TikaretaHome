@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Icon from '@components/common/Icon.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 
 interface Props {
   icon: string;
@@ -16,6 +16,10 @@ const { icon, iconType, title, description } = Astro.props;
   <div class="mb-3 w-11 h-11 bg-primary-50 rounded-soft flex items-center justify-center">
     <Icon name={icon} type={iconType} size={24} class="text-primary-600" />
   </div>
-  <h3 class="text-lg font-bold text-warm-gray-900 mb-2"><PhraseText text={title} /></h3>
-  <p class="text-sm text-warm-gray-600"><PhraseText text={description} /></p>
+  <h3 class="text-lg font-bold text-warm-gray-900 mb-2">
+    <PhraseText text={title} />
+  </h3>
+  <p class="text-sm text-warm-gray-600">
+    <PhraseText text={description} />
+  </p>
 </div>

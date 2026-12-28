@@ -24,15 +24,18 @@ const isFree = monthly === 0 && yearly === 0;
 const yearlyPerMonth = yearly > 0 ? Math.round(yearly / 12) : 0;
 const months = savingsMonths(monthly, yearly);
 const savingsText = months > 0 ? format(t.pricing.savingsMonthsTemplate, { months }) : '';
-const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() }) : '';
+const monthlyEquivText =
+  yearlyPerMonth > 0
+    ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() })
+    : '';
 ---
 
 <div
   class:list={[
-    "pricing-card rounded-card transition-all scale-in flex flex-col h-full",
+    'pricing-card rounded-card transition-all scale-in flex flex-col h-full',
     recommended
-      ? "bg-primary-50 border-2 border-primary-700 shadow-lifted p-8 md:-mt-4 md:mb-4"
-      : "bg-white border border-warm-gray-100 shadow-soft hover:shadow-card p-7"
+      ? 'bg-primary-50 border-2 border-primary-700 shadow-lifted p-8 md:-mt-4 md:mb-4'
+      : 'bg-white border border-warm-gray-100 shadow-soft hover:shadow-card p-7',
   ]}
   data-plan={planKey}
 >
@@ -45,15 +48,15 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
   <h2 class="text-2xl font-bold text-warm-gray-900 mb-4">{name}</h2>
   <div class="mb-5 flex items-baseline gap-1">
     {isFree ? (
-      <span class:list={["font-bold text-warm-gray-900", recommended ? "text-5xl" : "text-4xl"]}>
+      <span class:list={['font-bold text-warm-gray-900', recommended ? 'text-5xl' : 'text-4xl']}>
         {t.pricing.freeLabel}
       </span>
     ) : (
       <>
         <span
           class:list={[
-            "billing-monthly font-bold text-warm-gray-900",
-            recommended ? "text-5xl" : "text-4xl",
+            'billing-monthly font-bold text-warm-gray-900',
+            recommended ? 'text-5xl' : 'text-4xl',
           ]}
         >
           ¥{monthly.toLocaleString()}
@@ -61,8 +64,8 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
         <span class="billing-monthly text-warm-gray-500 text-sm">{t.pricing.perMonth}</span>
         <span
           class:list={[
-            "billing-yearly font-bold text-warm-gray-900",
-            recommended ? "text-5xl" : "text-4xl",
+            'billing-yearly font-bold text-warm-gray-900',
+            recommended ? 'text-5xl' : 'text-4xl',
           ]}
         >
           ¥{yearly.toLocaleString()}
@@ -73,7 +76,8 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
   </div>
   {!isFree && (
     <div class="billing-yearly mb-4 text-secondary-700 font-bold text-sm">
-      {monthlyEquivText}{savingsText && ` — ${savingsText}`}
+      {monthlyEquivText}
+      {savingsText && ` — ${savingsText}`}
     </div>
   )}
   <ul class="space-y-2.5 mb-8 flex-1">
@@ -81,8 +85,19 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
       <li class="flex items-start gap-2 text-sm text-warm-gray-700">
         {/* WCAG 1.1.1: 情報SVGに代替テキスト、WCAG 1.4.11: secondary-600(#16a34a) on white = 3.06:1 ✓ */}
         <span class="sr-only">{srYes}</span>
-        <svg class="w-4 h-4 text-secondary-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        <svg
+          class="w-4 h-4 text-secondary-600 flex-shrink-0 mt-0.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M5 13l4 4L19 7"
+          ></path>
         </svg>
         <PhraseText text={feature} />
       </li>
@@ -91,10 +106,10 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
   {APP_COMING_SOON ? (
     <span
       class:list={[
-        "block text-center font-bold py-3 px-6 rounded-button cursor-default opacity-60",
+        'block text-center font-bold py-3 px-6 rounded-button cursor-default opacity-60',
         recommended
-          ? "bg-primary-700 text-white"
-          : "bg-warm-gray-50 text-warm-gray-800 border border-warm-gray-200"
+          ? 'bg-primary-700 text-white'
+          : 'bg-warm-gray-50 text-warm-gray-800 border border-warm-gray-200',
       ]}
     >
       {t.common.comingSoon}
@@ -103,10 +118,10 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
     <a
       href={welcomeUrl}
       class:list={[
-        "block text-center font-bold py-3 px-6 rounded-button transition-all duration-300",
+        'block text-center font-bold py-3 px-6 rounded-button transition-all duration-300',
         recommended
-          ? "bg-primary-700 hover:bg-primary-800 text-white shadow-soft hover:shadow-hover"
-          : "bg-warm-gray-50 hover:bg-warm-gray-100 text-warm-gray-800 border border-warm-gray-200"
+          ? 'bg-primary-700 hover:bg-primary-800 text-white shadow-soft hover:shadow-hover'
+          : 'bg-warm-gray-50 hover:bg-warm-gray-100 text-warm-gray-800 border border-warm-gray-200',
       ]}
       target="_blank"
       rel="noopener noreferrer"
@@ -121,8 +136,16 @@ const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTempl
 <style>
   /* `[data-billing]` is set on a parent wrapper by BillingToggle.
      `:global(...)` opts out of Astro's component scoping so the wrapper match works. */
-  .pricing-card .billing-yearly { display: none; }
-  :global([data-billing="yearly"]) .pricing-card .billing-monthly { display: none; }
-  :global([data-billing="yearly"]) .pricing-card .billing-yearly { display: inline; }
-  :global([data-billing="yearly"]) .pricing-card div.billing-yearly { display: block; }
+  .pricing-card .billing-yearly {
+    display: none;
+  }
+  :global([data-billing='yearly']) .pricing-card .billing-monthly {
+    display: none;
+  }
+  :global([data-billing='yearly']) .pricing-card .billing-yearly {
+    display: inline;
+  }
+  :global([data-billing='yearly']) .pricing-card div.billing-yearly {
+    display: block;
+  }
 </style>

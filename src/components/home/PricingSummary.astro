@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import BillingToggle from '@components/pricing/BillingToggle.astro';
 import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
 import { plans } from '@data/pricing';
@@ -9,12 +9,17 @@ import { format, planFeature, savingsMonths, useTranslations } from '@utils/i18n
 const locale = Astro.currentLocale ?? 'ja';
 const t = useTranslations(locale);
 ---
-<section id="pricing" class="section-pad" style="background:var(--surface-2);">
+
+<section id="pricing" class="section-pad" style="background: var(--surface-2)">
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">Pricing</span>
-      <h2><PhraseText text={t.pricingSummary.title} /></h2>
-      <p><PhraseText text={t.pricingSummary.subtitle} /></p>
+      <h2>
+        <PhraseText text={t.pricingSummary.title} />
+      </h2>
+      <p>
+        <PhraseText text={t.pricingSummary.subtitle} />
+      </p>
     </div>
 
     <BillingToggle />
@@ -26,13 +31,18 @@ const t = useTranslations(locale);
         const isFree = plan.monthly === 0 && plan.yearly === 0;
         const months = savingsMonths(plan.monthly, plan.yearly);
         const savingsText = months > 0 ? format(t.pricing.savingsMonthsTemplate, { months }) : '';
-        const monthlyEquivText = yearlyPerMonth > 0 ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() }) : '';
+        const monthlyEquivText =
+          yearlyPerMonth > 0
+            ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() })
+            : '';
         return (
           <div class={`plan plan-${plan.key} reveal ${plan.featured ? 'featured' : ''}`}>
             {plan.featured && <span class="badge">{t.pricing.recommended}</span>}
             <div>
               <p class="plan-name">{planTexts.name}</p>
-              <p class="plan-tagline"><PhraseText text={planTexts.tagline} /></p>
+              <p class="plan-tagline">
+                <PhraseText text={planTexts.tagline} />
+              </p>
             </div>
             <div class="plan-price">
               {isFree ? (
@@ -54,23 +64,34 @@ const t = useTranslations(locale);
             </div>
             {!isFree && (
               <p class="plan-yearly-note billing-yearly">
-                {monthlyEquivText}{savingsText && ` — ${savingsText}`}
+                {monthlyEquivText}
+                {savingsText && ` — ${savingsText}`}
               </p>
             )}
             <ul>
               {plan.featureKeys.map((f) => (
                 <li>
                   <Ic name="check" size={14} />
-                  <span style={f.emphasized ? 'font-weight:600; color:var(--ink);' : ''}><PhraseText text={planFeature(planTexts.features, f.key)} /></span>
+                  <span style={f.emphasized ? 'font-weight:600; color:var(--ink);' : ''}>
+                    <PhraseText text={planFeature(planTexts.features, f.key)} />
+                  </span>
                 </li>
               ))}
             </ul>
             {APP_COMING_SOON ? (
-              <span class={`btn ${plan.ctaStyle}`} style="cursor:default; opacity:.6; pointer-events:none;">
+              <span
+                class={`btn ${plan.ctaStyle}`}
+                style="cursor: default; opacity: 0.6; pointer-events: none"
+              >
                 {t.common.comingSoon}
               </span>
             ) : (
-              <a class={`btn ${plan.ctaStyle}`} href={welcomeUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                class={`btn ${plan.ctaStyle}`}
+                href={welcomeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {planTexts.cta}
               </a>
             )}
@@ -83,15 +104,35 @@ const t = useTranslations(locale);
 
 <style>
   .plans-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
-    max-width: 68.75rem; margin: 0 auto; align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 68.75rem;
+    margin: 0 auto;
+    align-items: stretch;
   }
-  @media (min-width: 640px) { .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 640px) {
+    .plans-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 
-  .free-amount { font-size: 2rem; font-weight: 800; color: var(--ink); }
+  .free-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
 
-  .billing-yearly { display: none; }
-  .plans-grid[data-billing="yearly"] .billing-monthly { display: none; }
-  .plans-grid[data-billing="yearly"] .billing-yearly { display: inline; }
-  .plans-grid[data-billing="yearly"] p.plan-yearly-note.billing-yearly { display: block; }
+  .billing-yearly {
+    display: none;
+  }
+  .plans-grid[data-billing='yearly'] .billing-monthly {
+    display: none;
+  }
+  .plans-grid[data-billing='yearly'] .billing-yearly {
+    display: inline;
+  }
+  .plans-grid[data-billing='yearly'] p.plan-yearly-note.billing-yearly {
+    display: block;
+  }
 </style>

@@ -27,7 +27,9 @@ const sizeClasses = {
 ---
 
 {APP_COMING_SOON ? (
-  <span class={`inline-block font-bold rounded-button cursor-default opacity-60 ${variantClasses[variant]} ${sizeClasses[size]}`}>
+  <span
+    class={`inline-block font-bold rounded-button cursor-default opacity-60 ${variantClasses[variant]} ${sizeClasses[size]}`}
+  >
     {t.common.comingSoon}
   </span>
 ) : (

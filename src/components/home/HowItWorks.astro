@@ -1,6 +1,6 @@
 ---
-import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
+import PhraseText from '@components/common/PhraseText.astro';
 import type { IconName } from '@data/icons';
 import { useTranslations } from '@utils/i18n';
 
@@ -13,21 +13,36 @@ const steps = t.howItWorks.steps.map((s, i) => ({
   icon: icons[i],
 }));
 ---
-<section id="how" class="section-pad" style="background: linear-gradient(180deg, transparent, var(--surface-2));">
+
+<section
+  id="how"
+  class="section-pad"
+  style="background: linear-gradient(180deg, transparent, var(--surface-2))"
+>
   <div class="container-page">
     <div class="section-head reveal">
       <span class="eyebrow">How it works</span>
-      <h2><PhraseText text={t.howItWorks.title} /></h2>
-      <p><PhraseText text={t.howItWorks.subtitle} /></p>
+      <h2>
+        <PhraseText text={t.howItWorks.title} />
+      </h2>
+      <p>
+        <PhraseText text={t.howItWorks.subtitle} />
+      </p>
     </div>
 
     <div class="how-grid">
       {steps.map((s, i) => (
         <article class="card-base reveal" style={`transition-delay:${i * 100}ms;`}>
           <span class="step-num">{s.number}</span>
-          <h3 style="font-size:1.2rem; margin-bottom:.65rem;"><PhraseText text={s.title} /></h3>
-          <p style="color:var(--ink-soft); font-size:.92rem; line-height:1.7;"><PhraseText text={s.description} /></p>
-          <div class="step-art"><Ic name={s.icon} size={42} /></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.65rem">
+            <PhraseText text={s.title} />
+          </h3>
+          <p style="color: var(--ink-soft); font-size: 0.92rem; line-height: 1.7">
+            <PhraseText text={s.description} />
+          </p>
+          <div class="step-art">
+            <Ic name={s.icon} size={42} />
+          </div>
         </article>
       ))}
     </div>
@@ -35,8 +50,21 @@ const steps = t.howItWorks.steps.map((s, i) => ({
 </section>
 
 <style>
-  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  @media (min-width: 820px) { .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .how-grid article { display: flex; flex-direction: column; }
-  .how-grid article p { flex: 1; }
+  .how-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  @media (min-width: 820px) {
+    .how-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .how-grid article {
+    display: flex;
+    flex-direction: column;
+  }
+  .how-grid article p {
+    flex: 1;
+  }
 </style>
