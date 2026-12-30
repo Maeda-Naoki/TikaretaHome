@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@lucide/astro':
-        specifier: 1.94.0
-        version: 1.94.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 1.96.0
+        version: 1.96.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1072,8 +1072,8 @@ packages:
     resolution: {integrity: sha512-ULFybW8p7UlTrihY7/sLKveJiVoSeyYPBqwn7JlwHyq2z/BJfm53MZXj5zNPsZHH6Rwbe4wFSdRXU507iRJPwg==}
     engines: {node: '>=22.19.0'}
 
-  '@lucide/astro@1.94.0':
-    resolution: {integrity: sha512-IxPpJb8+VLsVE4QSdopw4l7LEI33bswumRWDDArpnrJhfriVt86OsQSSU0Mv5qTBiNOt5rVGNgPHLM0K05PiUw==}
+  '@lucide/astro@1.96.0':
+    resolution: {integrity: sha512-mY9kn0rCleaZFQgTI0PAY2oN4KqVHrDbFjCxP0GvxipcU8y5EE/5XJrUm/M+EDoiShCgJpkJxWPpFWfY0EjH3A==}
     peerDependencies:
       astro: ^4 || ^5 || ^6 || ^7
 
@@ -4692,7 +4692,7 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@lucide/astro@1.94.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@lucide/astro@1.96.0(astro@7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
