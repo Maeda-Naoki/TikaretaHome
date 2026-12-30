@@ -4,7 +4,7 @@ import PhraseText from '@components/common/PhraseText.astro';
 import BillingToggle from '@components/pricing/BillingToggle.astro';
 import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
 import { plans } from '@data/pricing';
-import { format, planFeature, savingsMonths, useTranslations } from '@utils/i18n';
+import { format, planFeature, annualSavings, useTranslations } from '@utils/i18n';
 
 const locale = Astro.currentLocale ?? 'ja';
 const t = useTranslations(locale);
@@ -29,8 +29,7 @@ const t = useTranslations(locale);
         const planTexts = t.pricing.plans[plan.key];
         const yearlyPerMonth = plan.yearly > 0 ? Math.round(plan.yearly / 12) : 0;
         const isFree = plan.monthly === 0 && plan.yearly === 0;
-        const months = savingsMonths(plan.monthly, plan.yearly);
-        const savingsText = months > 0 ? format(t.pricing.savingsMonthsTemplate, { months }) : '';
+        const savingsText = annualSavings(t.pricing.savingsTemplate, plan.monthly, plan.yearly);
         const monthlyEquivText =
           yearlyPerMonth > 0
             ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() })

@@ -8,6 +8,7 @@ const jaQuestions = [
   'スマホのバッテリーは減りやすい？',
   'タイプ診断はいつ結果が出る？',
   'タイプは変わる？',
+  '単発商品はもう購入できますか？',
   '無料で何ができますか？',
   '有料にしないと記録が見られなくなる？',
   '解約はいつでもできますか？',
@@ -25,6 +26,7 @@ const enQuestions = [
   'Will it drain my phone battery?',
   'When will my dog get a type?',
   'Can the type change?',
+  'Are one-time purchases available yet?',
   'What can I do for free?',
   'Will I lose my walk records without premium?',
   'Can I cancel anytime?',
@@ -75,7 +77,7 @@ test.describe('FAQ page (Japanese)', () => {
   test('all FAQ items have non-empty question and answer', async ({ page }) => {
     const details = page.locator('details');
     const count = await details.count();
-    expect(count).toBe(14);
+    expect(count).toBe(jaQuestions.length);
 
     for (let i = 0; i < count; i++) {
       const item = details.nth(i);
@@ -117,7 +119,7 @@ test.describe('FAQ page (English)', () => {
   test('all FAQ items have non-empty question and answer', async ({ page }) => {
     const details = page.locator('details');
     const count = await details.count();
-    expect(count).toBe(14);
+    expect(count).toBe(enQuestions.length);
 
     for (let i = 0; i < count; i++) {
       const item = details.nth(i);

@@ -13,9 +13,14 @@ export function format(template: string, vars: Record<string, string | number>):
   return template.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
 }
 
-export function savingsMonths(monthly: number, yearly: number): number {
-  if (monthly <= 0 || yearly <= 0) return 0;
-  return Math.floor((monthly * 12 - yearly) / monthly);
+export function annualSavings(template: string, monthly: number, yearly: number): string {
+  const total = monthly * 12;
+  const saved = total - yearly;
+  if (yearly <= 0 || saved <= 0) return '';
+  return format(template, {
+    amount: saved.toLocaleString('en-US'),
+    percent: Math.round((saved * 100) / total),
+  });
 }
 
 // Each plan in the translations exposes its own structured `features` shape

@@ -52,6 +52,12 @@ export const faqItems: FAQItem[] = [
   },
   // 料金・課金について
   {
+    id: 'store',
+    questionKey: 'faq.pricing.store.question',
+    answerKey: 'faq.pricing.store.answer',
+    category: 'pricing',
+  },
+  {
     id: 'free-features',
     questionKey: 'faq.pricing.freeFeatures.question',
     answerKey: 'faq.pricing.freeFeatures.answer',
