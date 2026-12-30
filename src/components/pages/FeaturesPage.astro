@@ -4,6 +4,7 @@ import CTAButton from '@components/common/CTAButton.astro';
 import PhraseText from '@components/common/PhraseText.astro';
 import FeatureCard from '@components/features/FeatureCard.astro';
 import { freeFeatures, premiumFeatures } from '@data/features';
+import { comparisonFeatures, plans } from '@data/pricing';
 import Layout from '@layouts/Layout.astro';
 import { useTranslations } from '@utils/i18n';
 import { type Locale, createBreadcrumbListLD, createItemListLD, createWebPageLD } from '@utils/seo';
@@ -11,6 +12,15 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n';
 
 const t = useTranslations(Astro.currentLocale);
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : 'ja';
+function planLabel(key: string) {
+  const row = comparisonFeatures.find((item) => item.nameKey === key);
+  if (!row) throw new Error(`Missing plan comparison for ${key}`);
+  return plans
+    .filter(({ key }) => row[key])
+    .map(({ key }) => t.pricing.plans[key].name)
+    .join(' / ');
+}
+
 const pageUrl = getAbsoluteLocaleUrl(locale, '/features');
 
 const breadcrumbJsonLd = createBreadcrumbListLD([
@@ -68,6 +78,7 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd, featureListJsonLd];
           const featureKey = feature.titleKey.split('.')[1] as keyof typeof t.features;
           return (
             <FeatureCard
+              plans={planLabel(featureKey)}
               icon={feature.icon}
               iconType={feature.iconType}
               title={t.features[featureKey].title}
@@ -89,6 +100,7 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd, featureListJsonLd];
           const featureKey = feature.titleKey.split('.')[1] as keyof typeof t.features;
           return (
             <FeatureCard
+              plans={planLabel(featureKey)}
               icon={feature.icon}
               iconType={feature.iconType}
               title={t.features[featureKey].title}

@@ -157,8 +157,8 @@ export const ja = {
       description: '登録したスポットや過去のおさんぽを、ホームのマップと一緒に見返せます',
     },
     basicStats: {
-      title: 'おさんぽのふりかえり（直近3日間）',
-      description: '直近3日間のおさんぽのようすをふりかえれます',
+      title: '今週の統計',
+      description: '今週のおさんぽの回数や距離を確認できます',
     },
     basicType: {
       title: '基本タイプ診断',
@@ -169,7 +169,7 @@ export const ja = {
       description: '同じ飼い主同士でタイムラインやリアクションで交流',
     },
     fullStats: {
-      title: 'おさんぽのふりかえり（全期間）',
+      title: 'おさんぽ統計（全期間）',
       description: 'これまでの全おさんぽをじっくり振り返れます',
     },
     detailedType: {
@@ -188,10 +188,12 @@ export const ja = {
       title: 'みんなのお気に入りスポット',
       description: '他の飼い主さんがよく立ち寄る人気スポットが地図でわかります',
     },
-    dataExport: {
-      title: 'おさんぽ記録の保存',
-      description: 'これまでの記録をファイルに保存・管理できます',
+    shareCard: { title: '診断シェアカード', description: '緑のカードで診断結果をシェアできます' },
+    shareColors: {
+      title: 'シェアカードの背景色（5色）',
+      description: 'StandardとProでは背景色を5色から選べます',
     },
+    patterns: { title: 'パターン分析', description: 'Proでおさんぽの傾向を分析できます' },
     trendAnalysis: {
       title: 'トレンド分析',
       description: '先月比・季節別の変化を可視化。傾向の変化も発見。',
@@ -209,9 +211,10 @@ export const ja = {
           restSpots: 'お気に入りスポット登録',
           weatherTracking: '天気・気温の自動記録',
           allDataAccess: '過去のおさんぽをマップで見返し',
-          basicStats: 'おさんぽのふりかえり（直近3日間）',
+          basicStats: '今週の統計',
           basicType: '基本タイプ診断',
           community: 'コミュニティ',
+          shareCard: '診断シェアカード',
         },
       },
       standard: {
@@ -220,8 +223,9 @@ export const ja = {
         cta: 'Standardを始める',
         features: {
           allFree: 'Freeプランの全て',
-          fullStats: 'おさんぽのふりかえり（全期間）',
+          fullStats: 'おさんぽ統計（全期間）',
           detailedType: '詳細タイプ分析',
+          shareColors: 'シェアカードの背景色（5色）',
         },
       },
       pro: {
@@ -231,6 +235,8 @@ export const ja = {
         features: {
           allStandard: 'Standardの全機能',
           breedComparison: '同犬種の子と比べてみる',
+          patterns: 'パターン分析',
+          trendAnalysis: 'トレンド分析',
           routeSuggestion: '苦手スポット回避ルート',
           heatmap: 'みんなのお気に入りスポット',
         },
@@ -240,7 +246,7 @@ export const ja = {
     perMonth: '/ 月',
     perYear: '/ 年',
     recommended: 'おすすめ',
-    savingsMonthsTemplate: '{months}ヶ月分お得',
+    savingsTemplate: '年間¥{amount}お得（{percent}%割引）',
     yearlyParenTemplate: '（{label}）',
     monthlyEquivTemplate: '月額¥{amount}相当',
     comparison: {
@@ -301,7 +307,7 @@ export const ja = {
       howToStart: {
         question: 'どうやって始めるの？',
         answer:
-          'トップページの「無料で始める」ボタンからアカウント登録（Googleアカウント）を行い、愛犬のプロフィールを登録するだけです。30秒で始められます。',
+          '「無料で始める」からGoogle、またはLINE（ボタンが表示される場合）で登録し、愛犬のプロフィールを入力してください。',
       },
       supportedDevices: {
         question: '対応しているスマホは？',
@@ -332,10 +338,15 @@ export const ja = {
       },
     },
     pricing: {
+      store: {
+        question: '単発商品はもう購入できますか？',
+        answer:
+          '追加わんこ枠、Standardタイムパス、おさんぽ年鑑、データエクスポート解除は準備中です。現在の月額・年額プランにはデータの書き出し機能は含まれません。',
+      },
       freeFeatures: {
         question: '無料で何ができますか？',
         answer:
-          'おさんぽの記録、お気に入りスポットの保存、過去のおさんぽをマップで見返すこと、直近3日間のふりかえり、基本のタイプ診断が、すべて無料で使えます。',
+          'おさんぽの記録、お気に入りスポットの保存、過去のおさんぽをマップで見返すこと、今週の統計、基本のタイプ診断が、すべて無料で使えます。診断結果のシェアカードも無料で作成できます。Freeは緑のみ、StandardとProは背景色を5色から選べます。',
       },
       dataAfterDowngrade: {
         question: '有料にしないと記録が見られなくなる？',
@@ -348,7 +359,8 @@ export const ja = {
       },
       paymentMethods: {
         question: '支払い方法は？',
-        answer: 'クレジットカード（Stripe経由）でのお支払いに対応しています。',
+        answer:
+          'クレジットカード（Stripe経由）でお支払いいただけます。Standard・Proともに月払いは最初の7日間が無料で、期間中に解約しなければ自動で課金されます。年払いに無料期間はありません。',
       },
     },
     privacy: {
@@ -467,7 +479,7 @@ export const ja = {
     privacy: {
       title: 'プライバシーポリシー | Tikareta',
       description:
-        'Tikaretaのプライバシーポリシー。収集する個人情報、利用目的、Google OAuthで取得・利用するデータ、第三者サービスへの提供などについて説明します。',
+        'Tikaretaのプライバシーポリシー。収集する個人情報、利用目的、Google・LINEで取得・利用するデータ、第三者サービスへの提供などについて説明します。',
     },
     terms: {
       title: '利用規約 | Tikareta',

@@ -160,8 +160,8 @@ export const en: Translations = {
       description: 'Look back on your saved spots and past walks together with the home map',
     },
     basicStats: {
-      title: 'Walk Recap (Last 3 Days)',
-      description: 'Look back at the last 3 days of walks',
+      title: 'This Week’s Stats',
+      description: 'Review walk counts and distance for the current week',
     },
     basicType: {
       title: 'Basic Type Diagnosis',
@@ -172,8 +172,8 @@ export const en: Translations = {
       description: 'Connect with fellow dog owners via timeline and reactions',
     },
     fullStats: {
-      title: 'Full Walk History',
-      description: "Look back on every walk you've taken together",
+      title: 'All-time Walk Stats',
+      description: 'Review statistics for all your walks',
     },
     detailedType: {
       title: 'Detailed Type Analysis',
@@ -191,10 +191,12 @@ export const en: Translations = {
       title: 'Where Others Like to Stop',
       description: 'See popular spots where other owners and their dogs love to pause',
     },
-    dataExport: {
-      title: 'Save Your Walk Records',
-      description: 'Export and keep your walk records as files',
+    shareCard: { title: 'Diagnosis share card', description: 'Share your result on a green card.' },
+    shareColors: {
+      title: 'Five share card colors',
+      description: 'Choose from five backgrounds with Standard or Pro.',
     },
+    patterns: { title: 'Pattern analysis', description: 'Explore walk patterns with Pro.' },
     trendAnalysis: {
       title: 'Trend Analysis',
       description:
@@ -212,9 +214,10 @@ export const en: Translations = {
           restSpots: 'Favourite Spot Saving',
           weatherTracking: 'Auto Weather Logging',
           allDataAccess: 'Revisit Walks on the Map',
-          basicStats: 'Walk Recap (Last 3 Days)',
+          basicStats: 'This Week’s Stats',
           basicType: 'Basic Type Diagnosis',
           community: 'Community',
+          shareCard: 'Diagnosis share card',
         },
       },
       standard: {
@@ -223,8 +226,9 @@ export const en: Translations = {
         cta: 'Start Standard',
         features: {
           allFree: 'Everything in Free',
-          fullStats: 'Full Walk History',
+          fullStats: 'All-time Walk Stats',
           detailedType: 'Detailed Type Analysis',
+          shareColors: 'Five share card colors',
         },
       },
       pro: {
@@ -234,6 +238,8 @@ export const en: Translations = {
         features: {
           allStandard: 'Everything in Standard',
           breedComparison: 'Compare with Same Breed',
+          patterns: 'Pattern analysis',
+          trendAnalysis: 'Trend analysis',
           routeSuggestion: 'Avoid Stressful Spots',
           heatmap: 'Where Others Like to Stop',
         },
@@ -243,7 +249,7 @@ export const en: Translations = {
     perMonth: '/ month',
     perYear: '/ year',
     recommended: 'Recommended',
-    savingsMonthsTemplate: 'Save {months} months',
+    savingsTemplate: 'Save ¥{amount} per year ({percent}%)',
     yearlyParenTemplate: ' ({label})',
     monthlyEquivTemplate: '≈ ¥{amount} / month',
     comparison: {
@@ -302,7 +308,7 @@ export const en: Translations = {
       howToStart: {
         question: 'How do I get started?',
         answer:
-          'Click "Start Free" on the homepage to register an account (Google account), then register your dog\'s profile. Takes just 30 seconds.',
+          'Select "Start Free", sign up with Google or LINE (when shown), then add your dog’s profile.',
       },
       supportedDevices: {
         question: 'Which devices are supported?',
@@ -333,10 +339,15 @@ export const en: Translations = {
       },
     },
     pricing: {
+      store: {
+        question: 'Are one-time purchases available yet?',
+        answer:
+          'Extra dog slots, Standard passes, walk yearbooks and data export unlocks are not yet available. Monthly and annual subscriptions do not currently include data export.',
+      },
       freeFeatures: {
         question: 'What can I do for free?',
         answer:
-          'Logging walks, saving favourite spots, revisiting past walks on the map, a 3-day look-back, and basic type diagnosis — all free.',
+          'Logging walks, saving favourite spots, revisiting past walks on the map, this week’s stats, and basic type diagnosis — all free. You can also share your diagnosis as a card. Free uses a green background. Standard and Pro offer five colors.',
       },
       dataAfterDowngrade: {
         question: 'Will I lose my walk records without premium?',
@@ -350,7 +361,8 @@ export const en: Translations = {
       },
       paymentMethods: {
         question: 'What payment methods are available?',
-        answer: 'Credit card payments via Stripe are supported.',
+        answer:
+          'We accept credit cards via Stripe. Both Standard and Pro include a 7-day free trial with monthly billing. You’ll be charged automatically unless you cancel during the trial. Annual plans have no free trial.',
       },
     },
     privacy: {
@@ -469,7 +481,7 @@ export const en: Translations = {
     privacy: {
       title: 'Privacy Policy | Tikareta',
       description:
-        "Tikareta's Privacy Policy — how we collect, use, and protect your personal data, including data obtained via Google OAuth sign-in and third-party services.",
+        "Tikareta's Privacy Policy — how we collect, use, and protect your personal data, including data obtained via Google or LINE sign-in and third-party services.",
     },
     terms: {
       title: 'Terms of Service | Tikareta',

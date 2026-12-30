@@ -1,7 +1,7 @@
 ---
 import PhraseText from '@components/common/PhraseText.astro';
 import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
-import { format, savingsMonths, useTranslations } from '@utils/i18n';
+import { format, annualSavings, useTranslations } from '@utils/i18n';
 
 interface Props {
   planKey: 'free' | 'standard' | 'pro';
@@ -22,8 +22,7 @@ const srYes = locale === 'ja' ? '○' : 'Yes';
 
 const isFree = monthly === 0 && yearly === 0;
 const yearlyPerMonth = yearly > 0 ? Math.round(yearly / 12) : 0;
-const months = savingsMonths(monthly, yearly);
-const savingsText = months > 0 ? format(t.pricing.savingsMonthsTemplate, { months }) : '';
+const savingsText = annualSavings(t.pricing.savingsTemplate, monthly, yearly);
 const monthlyEquivText =
   yearlyPerMonth > 0
     ? format(t.pricing.monthlyEquivTemplate, { amount: yearlyPerMonth.toLocaleString() })
