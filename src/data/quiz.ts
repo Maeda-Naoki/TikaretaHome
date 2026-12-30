@@ -101,7 +101,7 @@ export const questions = [
       option('鳥や虫の動き', 'A bird or a bug', 'wildlife-watcher', 'explorer'),
       option('マーキングしたい電柱', 'A post to mark', 'marking-king', 'routine-keeper'),
       option('優しそうな人', 'A friendly face', 'cuddle-seeker', 'evening-relaxer'),
-      option('小さな音や風の変化', 'A faint sound or a breeze', 'delicate-care', 'cautious'),
+      option('急に吹いた冷たい風', 'A sudden chilly breeze', 'delicate-care', 'cold-sensitive'),
       option('ひと休みできるベンチ', 'A bench for a break', 'stamina-saver', 'shade-hunter'),
     ],
   },
@@ -109,7 +109,12 @@ export const questions = [
     ja: '分かれ道で選びそうなのは？',
     en: 'Which path would your dog pick?',
     choices: [
-      option('通い慣れた道', 'The familiar route', 'routine-keeper', 'marking-king'),
+      option(
+        '顔なじみの人に会えるいつもの道',
+        'The usual route with familiar faces',
+        'routine-keeper',
+        'cuddle-seeker'
+      ),
       option('知らないにおいがする小道', 'A trail with new scents', 'explorer', 'wildlife-watcher'),
       option('木陰が続く並木道', 'A shady avenue', 'shade-hunter', 'my-pace'),
       option('人が集まる広場', 'A plaza full of people', 'cuddle-seeker', 'morning-enjoyer'),
@@ -120,9 +125,9 @@ export const questions = [
     ja: '帰り道でもしたいことは？',
     en: 'What is worth one last stop on the way home?',
     choices: [
-      option('もうひと走り', 'Another sprint', 'toughness', 'morning-enjoyer'),
+      option('飼い主さんのもとへダッシュ', 'A sprint back to you', 'toughness', 'cuddle-seeker'),
       option('ゆっくり景色を楽しむ', 'Taking in the view', 'evening-relaxer', 'my-pace'),
-      option('座ってひと休み', 'A sit-down break', 'stamina-saver', 'cold-sensitive'),
+      option('木陰に座ってひと休み', 'A break in the shade', 'stamina-saver', 'shade-hunter'),
       option('いつもの場所に印を残す', 'Marking a favorite spot', 'marking-king', 'routine-keeper'),
       option(
         '草むらの生き物を観察',
@@ -134,15 +139,25 @@ export const questions = [
   },
 ];
 
+// 主タイプとして選べる機会が少ないタイプは、同点の場合だけ優先する。
+const opportunities = new Map<TypeId, number>();
+for (const { choices } of questions) {
+  for (const { primary } of choices) {
+    opportunities.set(primary, (opportunities.get(primary) ?? 0) + 1);
+  }
+}
+
 export function predict(answers: number[]): TypeId {
   if (answers.length !== questions.length) throw new Error('Incomplete quiz');
   const scores = new Map<TypeId, number>();
-  // 同点なら後半の具体的な行動を優先し、同じ設問では主タイプを優先。
+  // 得点も選択機会も同じなら後半の具体的な行動を優先し、同じ設問では主タイプを優先。
   for (const [index, question] of [...questions.entries()].reverse()) {
     const choice = question.choices[answers[index]];
     if (!choice) throw new Error('Invalid answer');
     scores.set(choice.primary, (scores.get(choice.primary) ?? 0) + 2);
     scores.set(choice.secondary, (scores.get(choice.secondary) ?? 0) + 1);
   }
-  return [...scores].sort((a, b) => b[1] - a[1])[0][0];
+  return [...scores].sort(
+    ([a, scoreA], [b, scoreB]) => scoreB - scoreA || opportunities.get(a)! - opportunities.get(b)!
+  )[0][0];
 }

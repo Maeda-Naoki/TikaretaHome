@@ -78,8 +78,11 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
     title.focus();
   }
   function start() {
-    if (shared && Object.hasOwn(results, shared)) {
-      history.replaceState(history.state, '', location.pathname + '#quiz');
+    if (new URLSearchParams(location.search).has('type')) {
+      const url = new URL(location.href);
+      url.searchParams.delete('type');
+      url.hash = 'quiz';
+      history.replaceState(history.state, '', url);
     }
     answers.length = 0;
     question();
@@ -93,18 +96,38 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
   get('a').onclick = () => {
     track('quiz_signup_click');
   };
-  function showResult(id: TypeId) {
+  function showResult(id: TypeId, fromShare = false) {
     const { name, tagline } = results[id][lang];
-    render(label('5問の回答に基づく予想', 'Prediction based on 5 answers'), name, true);
+    render(
+      fromShare
+        ? label(
+            '共有された予想結果（5問の回答に基づく予想）',
+            'Shared prediction based on 5 answers'
+          )
+        : label(
+            'うちの子の予想結果（5問の回答に基づく予想）',
+            'Your dog’s prediction based on 5 answers'
+          ),
+      name,
+      true
+    );
+    get('#retry').textContent = fromShare
+      ? label('うちの子も診断する', 'Take the quiz for my dog')
+      : label('もう一度診断する', 'Try again');
     get('#tagline').textContent = tagline;
     get('#share').onclick = async () => {
       const link = new URL(location.pathname, location.origin);
       link.searchParams.set('type', id);
       link.hash = 'quiz';
-      const text = label(
-        'うちの子のおさんぽタイプ予想は「' + name + '」！',
-        'My dog’s predicted walking type is ' + name + '!'
-      );
+      const text = fromShare
+        ? label(
+            '共有されたおさんぽタイプ予想は「' + name + '」です',
+            'Shared walking type prediction: ' + name
+          )
+        : label(
+            'うちの子のおさんぽタイプ予想は「' + name + '」！',
+            'My dog’s predicted walking type is ' + name + '!'
+          );
       track('quiz_share_click');
       status.textContent = '';
       if (navigator.share) {
@@ -126,7 +149,7 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
   root.hidden = false;
   const shared = new URLSearchParams(location.search).get('type');
   if (shared && Object.hasOwn(results, shared)) {
-    showResult(shared as TypeId);
+    showResult(shared as TypeId, true);
     root.scrollIntoView();
     track('quiz_shared_view');
   } else {
