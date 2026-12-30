@@ -1,0 +1,352 @@
+[
+  {
+    "id": "shade-hunter",
+    "nameJa": "日陰ハンター",
+    "nameEn": "Shade Hunter",
+    "quote": "日なたは小走り、木陰はのんびり。",
+    "image": "shade-hunter.svg",
+    "alt": "木陰で目を細める茶色の犬",
+    "postAlt": "Tikareta おさんぽ図鑑 1「日陰ハンター」。木陰で目を細める茶色の犬。日なたは小走り、木陰はのんびり。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "shade-hunter-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "03b5c110da1438ec9da6a24c7039e0306a80880cebec3e158319c2a5b865a87b",
+        "utm_content": "shade-hunter_feed"
+      },
+      "story": {
+        "filename": "shade-hunter-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "5a982cfb47b0105023e2911e434dc1760ac2f92f7d8300faf4389bbf84d6f5d4",
+        "utm_content": "shade-hunter_story"
+      }
+    }
+  },
+  {
+    "id": "cold-sensitive",
+    "nameJa": "ぬくぬく布団番長",
+    "nameEn": "Warm Blanket Boss",
+    "quote": "リードを見ても、布団から鼻だけ。",
+    "image": "cold-sensitive.svg",
+    "alt": "赤いチェックの布団にくるまって眠る犬",
+    "postAlt": "Tikareta おさんぽ図鑑 2「ぬくぬく布団番長」。赤いチェックの布団にくるまって眠る犬。リードを見ても、布団から鼻だけ。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "cold-sensitive-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "13285e1a4c5aa13f3985af798e8775292cebaabc506cfa3c8e4ec084621cc578",
+        "utm_content": "cold-sensitive_feed"
+      },
+      "story": {
+        "filename": "cold-sensitive-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "e7321e31232f32d08c2342fca083eb491b75c0cb46bf3769aa6f42113eae98e7",
+        "utm_content": "cold-sensitive_story"
+      }
+    }
+  },
+  {
+    "id": "morning-enjoyer",
+    "nameJa": "朝日ダッシャー",
+    "nameEn": "Sunrise Sprinter",
+    "quote": "目覚ましより早く、玄関で待機。",
+    "image": "morning-enjoyer.svg",
+    "alt": "朝日を背に赤いはちまきを巻く犬",
+    "postAlt": "Tikareta おさんぽ図鑑 3「朝日ダッシャー」。朝日を背に赤いはちまきを巻く犬。目覚ましより早く、玄関で待機。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "morning-enjoyer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "6cc5a10dbef75214991f7978ca821b6f8ea97817e7fc9b64ef92eccd5344b1e6",
+        "utm_content": "morning-enjoyer_feed"
+      },
+      "story": {
+        "filename": "morning-enjoyer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "3a7c49ddb44166081306af5f9db70cbb939d752086585a5234274a577e7dbcaf",
+        "utm_content": "morning-enjoyer_story"
+      }
+    }
+  },
+  {
+    "id": "evening-relaxer",
+    "nameJa": "黄昏ロマンチスト",
+    "nameEn": "Twilight Romanticist",
+    "quote": "夕焼けが消えるまで、あと少し。",
+    "image": "evening-relaxer.svg",
+    "alt": "三日月と夕焼けの空の下で目を閉じる犬",
+    "postAlt": "Tikareta おさんぽ図鑑 4「黄昏ロマンチスト」。三日月と夕焼けの空の下で目を閉じる犬。夕焼けが消えるまで、あと少し。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "evening-relaxer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "3916f21f23165b28292b17d7b13682c1d414f514e89e6ad7a4ddd7cfdea65456",
+        "utm_content": "evening-relaxer_feed"
+      },
+      "story": {
+        "filename": "evening-relaxer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "29ba99fc659abdbefbfafbfbf00147d8edff3e346b901d40db2b1a2ce6382d1d",
+        "utm_content": "evening-relaxer_story"
+      }
+    }
+  },
+  {
+    "id": "toughness",
+    "nameJa": "無限スタミナモンスター",
+    "nameEn": "Infinite Stamina Monster",
+    "quote": "家が見えたら、もう一周！",
+    "image": "toughness.svg",
+    "alt": "稲妻に囲まれた元気な犬",
+    "postAlt": "Tikareta おさんぽ図鑑 5「無限スタミナモンスター」。稲妻に囲まれた元気な犬。家が見えたら、もう一周！ うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "toughness-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "a860649825c7baac8b9502a61b4e1a5eaa8710f2019cdd5e481835a0c16d7d2f",
+        "utm_content": "toughness_feed"
+      },
+      "story": {
+        "filename": "toughness-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "b06de1afd2efeb58dce6c0051ef41f32c2fb6c36a84ca82ee37563275631ee6e",
+        "utm_content": "toughness_story"
+      }
+    }
+  },
+  {
+    "id": "my-pace",
+    "nameJa": "スローライフ賢者",
+    "nameEn": "Slow Life Sage",
+    "quote": "急ぐ理由？ ぼくにはないよ。",
+    "image": "my-pace.svg",
+    "alt": "丸眼鏡をかけ、頭に葉っぱを乗せた犬",
+    "postAlt": "Tikareta おさんぽ図鑑 6「スローライフ賢者」。丸眼鏡をかけ、頭に葉っぱを乗せた犬。急ぐ理由？ ぼくにはないよ。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "my-pace-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "18d22b6e02d31a6c69ab16e405dfb5fe6cd42ad71eaefeef7098afc6024ea805",
+        "utm_content": "my-pace_feed"
+      },
+      "story": {
+        "filename": "my-pace-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "5921f7ce2b3b4e65a3b3feb4ac953409fe193dfd6852c3bcef74894f58587219",
+        "utm_content": "my-pace_story"
+      }
+    }
+  },
+  {
+    "id": "explorer",
+    "nameJa": "お鼻の名探偵",
+    "nameEn": "Super Sniffer",
+    "quote": "昨日と同じ電柱、今日も念入りに。",
+    "image": "explorer.svg",
+    "alt": "虫眼鏡で足あとを調べる犬",
+    "postAlt": "Tikareta おさんぽ図鑑 7「お鼻の名探偵」。虫眼鏡で足あとを調べる犬。昨日と同じ電柱、今日も念入りに。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "explorer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "530ff5d51ae74f946a8f1199390dfafc1161b34f580eeae8cf5fcaae4ebc8ace",
+        "utm_content": "explorer_feed"
+      },
+      "story": {
+        "filename": "explorer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "578dedb07ca1127143612108a159a242800d17b0d4bbb8e689371533b8ef639f",
+        "utm_content": "explorer_story"
+      }
+    }
+  },
+  {
+    "id": "cautious",
+    "nameJa": "ビビり騎士(ナイト)",
+    "nameEn": "Timid Knight",
+    "quote": "初めての道は、半歩うしろから。",
+    "image": "cautious.svg",
+    "alt": "盾の後ろから顔をのぞかせる犬",
+    "postAlt": "Tikareta おさんぽ図鑑 8「ビビり騎士(ナイト)」。盾の後ろから顔をのぞかせる犬。初めての道は、半歩うしろから。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "cautious-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "19dcdf4a7573a76c2e97e708937975127a90812da8ccc26e56598a571ca504a0",
+        "utm_content": "cautious_feed"
+      },
+      "story": {
+        "filename": "cautious-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "05333a5cdff4ce76792ee1011ee36491bf9817bc6c585a7a458945eb527b64bb",
+        "utm_content": "cautious_story"
+      }
+    }
+  },
+  {
+    "id": "stamina-saver",
+    "nameJa": "休憩プロフェッショナル",
+    "nameEn": "Break Pro",
+    "quote": "次のベンチも、寄っていこう。",
+    "image": "stamina-saver.svg",
+    "alt": "ベンチでひと休みする犬と水筒",
+    "postAlt": "Tikareta おさんぽ図鑑 9「休憩プロフェッショナル」。ベンチでひと休みする犬と水筒。次のベンチも、寄っていこう。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "stamina-saver-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "7271c3331eeeab2f593c872981e84468480c70a6fa70cd2ed6e12156ca831f86",
+        "utm_content": "stamina-saver_feed"
+      },
+      "story": {
+        "filename": "stamina-saver-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "0bcaea535e0fc779a79c6cb01e55d3c9e7e77d3ead8105f245331ff2766ec277",
+        "utm_content": "stamina-saver_story"
+      }
+    }
+  },
+  {
+    "id": "marking-king",
+    "nameJa": "ご近所マーキング王",
+    "nameEn": "Neighborhood Marking King",
+    "quote": "ご近所へのお手紙、今日も配達。",
+    "image": "marking-king.svg",
+    "alt": "金の王冠をかぶった犬と赤い旗",
+    "postAlt": "Tikareta おさんぽ図鑑 10「ご近所マーキング王」。金の王冠をかぶった犬と赤い旗。ご近所へのお手紙、今日も配達。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "marking-king-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "f0ac0d3fdde9d0c9c420d1a533175885961e3acaecffe556b34a61d360266952",
+        "utm_content": "marking-king_feed"
+      },
+      "story": {
+        "filename": "marking-king-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "422df591d8e51b7d797304d0b2b0c270672dd85b0df565e670dbb0c3d1f9ab2a",
+        "utm_content": "marking-king_story"
+      }
+    }
+  },
+  {
+    "id": "wildlife-watcher",
+    "nameJa": "動物ウォッチャー博士",
+    "nameEn": "Wildlife Watcher",
+    "quote": "鳥が飛ぶたび、散歩が止まる。",
+    "image": "wildlife-watcher.svg",
+    "alt": "双眼鏡を首に下げ、小鳥を見上げる犬",
+    "postAlt": "Tikareta おさんぽ図鑑 11「動物ウォッチャー博士」。双眼鏡を首に下げ、小鳥を見上げる犬。鳥が飛ぶたび、散歩が止まる。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "wildlife-watcher-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "5d06c096040c03249233214913fe6628efa96efa9e68ce818a5195147e7fc8b0",
+        "utm_content": "wildlife-watcher_feed"
+      },
+      "story": {
+        "filename": "wildlife-watcher-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "6b5345b6aba65be030d7fbf53fe0232caa6ad020363c4108efed49e896f5ec47",
+        "utm_content": "wildlife-watcher_story"
+      }
+    }
+  },
+  {
+    "id": "routine-keeper",
+    "nameJa": "いつメン愛好家",
+    "nameEn": "Usual Spot Lover",
+    "quote": "いつもの角で、あの子を待つよ。",
+    "image": "routine-keeper.svg",
+    "alt": "いつもの家とハートの道しるべの前で笑う犬",
+    "postAlt": "Tikareta おさんぽ図鑑 12「いつメン愛好家」。いつもの家とハートの道しるべの前で笑う犬。いつもの角で、あの子を待つよ。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "routine-keeper-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "9ae3105e7a424159fabc36467380bf08e4d117b42a8af23a51256ddca78804a5",
+        "utm_content": "routine-keeper_feed"
+      },
+      "story": {
+        "filename": "routine-keeper-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "d6064db714c9f03b8855731370d775324077b6c79f03f68123a11ec0346120ae",
+        "utm_content": "routine-keeper_story"
+      }
+    }
+  },
+  {
+    "id": "delicate-care",
+    "nameJa": "ガラスのハート繊細さん",
+    "nameEn": "Delicate Heart",
+    "quote": "あれ？ あの植木鉢、昨日と違う。",
+    "image": "delicate-care.svg",
+    "alt": "水色のハートを胸に抱える犬",
+    "postAlt": "Tikareta おさんぽ図鑑 13「ガラスのハート繊細さん」。水色のハートを胸に抱える犬。あれ？ あの植木鉢、昨日と違う。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "delicate-care-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "c33b0f7070800637fbe0d1c3b23f16aff27feb247ad9e941ac7a85c4710a0175",
+        "utm_content": "delicate-care_feed"
+      },
+      "story": {
+        "filename": "delicate-care-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "8fffde75165558c56cb3727bf440654b4588aa24361382039f94615b9395ba44",
+        "utm_content": "delicate-care_story"
+      }
+    }
+  },
+  {
+    "id": "cuddle-seeker",
+    "nameJa": "なでなでコレクター",
+    "nameEn": "Cuddle Collector",
+    "quote": "なでる手が止まると、鼻で催促。",
+    "image": "cuddle-seeker.svg",
+    "alt": "頭をなでられ、うれしそうに目を細める犬",
+    "postAlt": "Tikareta おさんぽ図鑑 14「なでなでコレクター」。頭をなでられ、うれしそうに目を細める犬。なでる手が止まると、鼻で催促。 うちの子は？ おさんぽタイプ診断へ",
+    "posts": {
+      "feed": {
+        "filename": "cuddle-seeker-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "c6a06694957bd26827f881f2e45e85fc3923de7083f062e551284f71789e98b9",
+        "utm_content": "cuddle-seeker_feed"
+      },
+      "story": {
+        "filename": "cuddle-seeker-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "ef6204795eb505081b13c1851d1b443f5b1a04cced09e0fd852ac187ee5ff5fa",
+        "utm_content": "cuddle-seeker_story"
+      }
+    }
+  }
+]

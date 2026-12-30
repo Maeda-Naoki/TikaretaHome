@@ -54,6 +54,12 @@ jobs:
       - name: Run type checking
         run: pnpm run type-check
 
+      - name: Run unit tests
+        run: pnpm test
+
+      - name: Verify walking type assets
+        run: pnpm run social:check
+
   build:
     name: Build
     runs-on: ubuntu-latest

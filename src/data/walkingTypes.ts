@@ -1,10 +1,8 @@
-import type { IconName } from './icons';
 import { results, type TypeId } from './quiz';
 
 export const typeIds = Object.keys(results) as TypeId[];
 
 interface Guide {
-  icon: IconName;
   related: [TypeId, TypeId];
   ja: { example: string; observation: string };
   en: { example: string; observation: string };
@@ -12,7 +10,6 @@ interface Guide {
 
 export const walkingTypes: Record<TypeId, Guide> = {
   'shade-hunter': {
-    icon: 'thermometer',
     related: ['cold-sensitive', 'stamina-saver'],
     ja: {
       example: '公園に入ると、広い芝生を横切らず、木陰が続く小道へ。休むときも木の下を選びます。',
@@ -27,7 +24,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'cold-sensitive': {
-    icon: 'cloud',
     related: ['shade-hunter', 'evening-relaxer'],
     ja: {
       example: '冷たい風が吹く朝は玄関で足踏み。日なたに出ると、少しずつ歩幅が広がります。',
@@ -42,7 +38,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'morning-enjoyer': {
-    icon: 'sunrise',
     related: ['evening-relaxer', 'toughness'],
     ja: {
       example: '朝はリードを見せる前から玄関へ。最初の角でもう、公園へ向かう長い道を選びます。',
@@ -56,7 +51,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'evening-relaxer': {
-    icon: 'moon',
     related: ['morning-enjoyer', 'my-pace'],
     ja: {
       example:
@@ -72,7 +66,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   toughness: {
-    icon: 'zap',
     related: ['morning-enjoyer', 'stamina-saver'],
     ja: {
       example:
@@ -88,7 +81,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'my-pace': {
-    icon: 'clock',
     related: ['stamina-saver', 'routine-keeper'],
     ja: {
       example:
@@ -104,7 +96,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   explorer: {
-    icon: 'search',
     related: ['marking-king', 'wildlife-watcher'],
     ja: {
       example:
@@ -120,7 +111,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   cautious: {
-    icon: 'info',
     related: ['delicate-care', 'routine-keeper'],
     ja: {
       example:
@@ -136,7 +126,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'stamina-saver': {
-    icon: 'battery-full',
     related: ['my-pace', 'shade-hunter'],
     ja: {
       example:
@@ -150,7 +139,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'marking-king': {
-    icon: 'map-pin',
     related: ['explorer', 'routine-keeper'],
     ja: {
       example:
@@ -166,7 +154,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'wildlife-watcher': {
-    icon: 'target',
     related: ['explorer', 'cautious'],
     ja: {
       example: '植え込みから音がすると耳がぴんと立ち、枝を移る小鳥を目で追いかけます。',
@@ -181,7 +168,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'routine-keeper': {
-    icon: 'route',
     related: ['my-pace', 'marking-king'],
     ja: {
       example:
@@ -196,7 +182,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'delicate-care': {
-    icon: 'flower',
     related: ['cautious', 'cuddle-seeker'],
     ja: {
       example:
@@ -212,7 +197,6 @@ export const walkingTypes: Record<TypeId, Guide> = {
     },
   },
   'cuddle-seeker': {
-    icon: 'heart',
     related: ['delicate-care', 'stamina-saver'],
     ja: {
       example: '散歩の途中で飼い主の足元にぴたり。なでる手を止めると、鼻先でそっと手を押します。',

@@ -23,6 +23,8 @@
     "test:vrt": "playwright test --config playwright.vrt.config.ts",
     "test:vrt:update": "playwright test --config playwright.vrt.config.ts --update-snapshots",
     "og": "node scripts/generate-og.mjs",
+    "social:check": "node scripts/walking-types/export.mjs --check",
+    "social": "node scripts/walking-types/export.mjs",
     "fonts": "node scripts/subset-fonts.mjs"
   },
   "dependencies": {
