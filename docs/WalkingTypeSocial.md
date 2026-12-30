@@ -36,5 +36,5 @@ https://tikareta-home.luckyretriever.app/?utm_source=instagram&utm_medium=social
 
 ## 制作と利用範囲
 
-- 犬の絵、小物、背景、投稿の一言、レイアウトは #166 で Codex が Tikareta 向けに新規制作。外部の写真・イラスト・アイコン素材は使用していない。公式 SNS、サイト、アプリでの複製・編集・掲載を想定。名称はプロジェクト既存のもの。第三者への商標利用許諾や素材の再配布ライセンスは設定していない。
+- 犬のデザインは Tikareta アプリの[ウェルカムロゴ](https://github.com/Maeda-Naoki/Tikareta/blob/main/public/images/tikareta-welcome-logo-528.webp)のレトリーバーを参照し、長い垂れ耳、金色の毛並み、茶色の輪郭を共通のSVGとして正面向きに描き起こした。小物、背景、投稿の一言、レイアウトは #166 で Tikareta 向けに制作。公式 SNS、サイト、アプリでの複製・編集・掲載を想定。名称はプロジェクト既存のもの。第三者への商標利用許諾や素材の再配布ライセンスは設定していない。
 - 文字は [Zen Kaku Gothic New Black](https://github.com/google/fonts/tree/main/ofl/zenkakugothicnew) を使用。[SIL Open Font License 1.1](../public/fonts/Zen-Kaku-Gothic-New-OFL.txt) により商用画像にも利用可能。投稿 PNG はラスタライズ済みでフォントファイルを含まない。フォント自体を配布する場合は著作権表示とライセンスを同梱する。

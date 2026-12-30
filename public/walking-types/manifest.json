@@ -5,21 +5,21 @@
     "nameEn": "Shade Hunter",
     "quote": "日なたは小走り、木陰はのんびり。",
     "image": "shade-hunter.svg",
-    "alt": "木陰で目を細める茶色の犬",
-    "postAlt": "Tikareta おさんぽ図鑑 1「日陰ハンター」。木陰で目を細める茶色の犬。日なたは小走り、木陰はのんびり。 うちの子は？ おさんぽタイプ診断へ",
+    "alt": "木陰で目を細める金色のレトリーバー",
+    "postAlt": "Tikareta おさんぽ図鑑 1「日陰ハンター」。木陰で目を細める金色のレトリーバー。日なたは小走り、木陰はのんびり。 うちの子は？ おさんぽタイプ診断へ",
     "posts": {
       "feed": {
         "filename": "shade-hunter-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "75cf4543fe5e4b7e39d87c1dd92951692c85012dd05eda9dd68aad20e6b332d2",
+        "sha256": "00e015d6d9479c4f466441729e3440e4b4567881d1eaef90f985b2f17c691e42",
         "utm_content": "shade-hunter_feed"
       },
       "story": {
         "filename": "shade-hunter-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "60930ab308f300f802e5e73889ac97324cc0b3180239b792a4672da5d4707144",
+        "sha256": "430e66694ad16662afb50025090ed3596e936111d51ae4b0a3ab1e06593509f9",
         "utm_content": "shade-hunter_story"
       }
     }
@@ -37,14 +37,14 @@
         "filename": "cold-sensitive-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "3b7a650baa7a1cf3f036140881750037052eee5b3f7cc992ad94f7339b49c3db",
+        "sha256": "e91241a56ce6f50033b433cfed925bd6f4711ee4f5e7c96ae607ac54fcf28de0",
         "utm_content": "cold-sensitive_feed"
       },
       "story": {
         "filename": "cold-sensitive-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "c2df6f6166601545019ae9be61e9b73b177dadcac99b35e55df0b2a24f871e7e",
+        "sha256": "511cb9996a10b32e604efb9c86d567e2501f906b23857da6cf647951cb7d9f68",
         "utm_content": "cold-sensitive_story"
       }
     }
@@ -62,14 +62,14 @@
         "filename": "morning-enjoyer-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "c6eeae72fa2a47a164ccd1c460797bd6801c09e0924f50b7731631bc6a0cc7b2",
+        "sha256": "c799013b22f8145de677b66cf7374f6784c0219763f7dd4250eabb43d37bb6d6",
         "utm_content": "morning-enjoyer_feed"
       },
       "story": {
         "filename": "morning-enjoyer-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "8a1830c086d8ab8bde5eec951e1896168e84377e40d77ec970a368fe27fc4259",
+        "sha256": "f81243e28500d0f24d45cb35c6346ace218a2cb554939c8dc04ec6d09fd3597c",
         "utm_content": "morning-enjoyer_story"
       }
     }
@@ -87,14 +87,14 @@
         "filename": "evening-relaxer-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "b58e83512947e03467e44e2382d1b333854d9978b128130f72664cd2e0d552eb",
+        "sha256": "62b2cff84d58552849b7e680b1a07a1bad020ffed7a699176797d6c03f36e7c2",
         "utm_content": "evening-relaxer_feed"
       },
       "story": {
         "filename": "evening-relaxer-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "22b2a7154a119fc1de9cb854b2c67565e50072d1deab47525f5690864ebe256c",
+        "sha256": "6b2c3322c828b845bdc2c358b9986dc0c59c08d5ce53a4dd123502845b9411d3",
         "utm_content": "evening-relaxer_story"
       }
     }
@@ -112,14 +112,14 @@
         "filename": "toughness-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "bc19bd51bfca300f87a4cf1de36266644da48bfea3b5c944f90f84f969be359a",
+        "sha256": "e642fa4bca0f13a6b6aff1f91a9909f86d3c0ad758553633bb808957b489d0e3",
         "utm_content": "toughness_feed"
       },
       "story": {
         "filename": "toughness-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "ce7c39d63ace4ef903539ad6819c1b8ec426b15173f9b291941c911a23be7d2c",
+        "sha256": "e9aca0de877dedfb20eeb6a4f0f690259c68f58f0e4b28426c86898c810d46e1",
         "utm_content": "toughness_story"
       }
     }
@@ -137,14 +137,14 @@
         "filename": "my-pace-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "1a61c8fcd5a55d6b0a69be60752b44ff2d9c9f7570b44c54cf834391ebaa438e",
+        "sha256": "13b3973f058bb634b3dff22f5f498170aab21415eff941b31cf6bd761d4e44b1",
         "utm_content": "my-pace_feed"
       },
       "story": {
         "filename": "my-pace-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "808444ef8b63585dae9050994afd03bb60226ff4a60ecb48e8e20788e831bd00",
+        "sha256": "473d8130b11dbdb7e099a39d74366c81bc1439740899ba1d79e83254eac5d492",
         "utm_content": "my-pace_story"
       }
     }
@@ -162,14 +162,14 @@
         "filename": "explorer-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "c45e131019d684410928b10cf2779bc0b3acefaa19491cf2acd43794aafa5853",
+        "sha256": "c93bcb379d293f169b782e1a18ef5c0e29acfb0996d90f0db2bcc2ee32ed4a14",
         "utm_content": "explorer_feed"
       },
       "story": {
         "filename": "explorer-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "5daff8feea7b3274c2fcdc082c184e054b2816c773acb1b773bb0bca4f74be1d",
+        "sha256": "0daf0789bd5e293e380c1430d275eef7306f5bb976c1f528feeddcdf97a7099a",
         "utm_content": "explorer_story"
       }
     }
@@ -187,14 +187,14 @@
         "filename": "cautious-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "dfe4330a9f5b2dd6765ac2b21aa17b4f80991038d0588419d512fc4a62df9f2c",
+        "sha256": "2582e186bc77a6e2b1916db21d33dff963f0449ae963a26f8ddfc43682010ea5",
         "utm_content": "cautious_feed"
       },
       "story": {
         "filename": "cautious-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "f83902d0fc81d6cd1a72d981fd3b31002b4cb2237c894aaac65b27ec371c97d3",
+        "sha256": "90dce5abe29e246924fc5b956daec1e60641fa63683f10c3276003abfca1ee12",
         "utm_content": "cautious_story"
       }
     }
@@ -212,14 +212,14 @@
         "filename": "stamina-saver-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "263bcf1f82a19bb44b6239f515c225c2d8f4fc796c0fdafe2404d50df0211054",
+        "sha256": "67ef422b158abdd8d9d31eec7788b7f9f119c2a75660549f2e670dd6c6d6deb5",
         "utm_content": "stamina-saver_feed"
       },
       "story": {
         "filename": "stamina-saver-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "6fac3fd1ecf101e9506e6a1b450b436610d85640ac19607b0c5ca7403fa602a7",
+        "sha256": "f09c22453cf02d0f38f40ced10ac8ef1312bef558cf66bfad317e92b3b88aa1e",
         "utm_content": "stamina-saver_story"
       }
     }
@@ -237,14 +237,14 @@
         "filename": "marking-king-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "7d275a5f82fa28c5113b61bd55f852d5f42322f5663d575f466b8cd2881f920e",
+        "sha256": "09507e64eb51c0a1a43350427023c4d89490e499eecea6636655e7a75fbf1365",
         "utm_content": "marking-king_feed"
       },
       "story": {
         "filename": "marking-king-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "065da426cebbdfc74f312c52058d341c94445bd903de8d48bd5467963b33475a",
+        "sha256": "791fb0043db404409a4ef718d0ea086dda21533ade76f7dca744b52c6668ce89",
         "utm_content": "marking-king_story"
       }
     }
@@ -262,14 +262,14 @@
         "filename": "wildlife-watcher-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "4a20556e9bbb3bdd695dcfd305516358644b5604ff39f7565bc961ccac88251e",
+        "sha256": "01237d5dd3be4d8c23c2f5e46ca3e3d19f4ecb75c43541fb9a8b022b69a173a7",
         "utm_content": "wildlife-watcher_feed"
       },
       "story": {
         "filename": "wildlife-watcher-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "a8fa2b3f25a751289a1330ffa90fca77b99e71fa22cddb3acf659ffe05668d06",
+        "sha256": "4f346ce4908c00ba2e31150a01a12fc6900fb9b0fe8fc2246849a183f01e0df7",
         "utm_content": "wildlife-watcher_story"
       }
     }
@@ -287,14 +287,14 @@
         "filename": "routine-keeper-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "0d0ca9380c10479e657ea0911a229d6534549c18d3e359982e7144ab09707a8d",
+        "sha256": "45c83db3238f905af9266e16e9ec9529a13cae41c61d822b440e333d80b813fe",
         "utm_content": "routine-keeper_feed"
       },
       "story": {
         "filename": "routine-keeper-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "237dcac485055217e9a14ceb5bbc0520b38ae6787f3bf0155a3e9e5ae8d49046",
+        "sha256": "288555f4e1dee19446d651c6e0f71a7cb4ce8f479a943794feb89daf7feec65a",
         "utm_content": "routine-keeper_story"
       }
     }
@@ -312,14 +312,14 @@
         "filename": "delicate-care-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "c8090d382c4fa5b0ef7778e98e3d783fb26118450683d445e3e81f6484ac6945",
+        "sha256": "0dda388b6572345a77dc77377aa25a0d10b3be70786b1737b305a4b1bdd10e11",
         "utm_content": "delicate-care_feed"
       },
       "story": {
         "filename": "delicate-care-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "1ca628b467bedfd8894b2a5bd0ab9f2dacacf3d59288c35b7ff9d5e5d9ebf684",
+        "sha256": "0cff160076870eb646e12cff41c1f81ffdaa8300bec0c8797157d56b85b115c6",
         "utm_content": "delicate-care_story"
       }
     }
@@ -337,14 +337,14 @@
         "filename": "cuddle-seeker-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "9bde0040489ed6c31833f93056dbeee26b1cbea01fc383249c662687c12e9e8b",
+        "sha256": "e6f16c54cf73f4f7a7f87affc6973ebdbd680f225c526f824cae635b8f18239e",
         "utm_content": "cuddle-seeker_feed"
       },
       "story": {
         "filename": "cuddle-seeker-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "4c284027f10c7623106bb071b8428571199347f595fbb9af6ddcb326ab4cea98",
+        "sha256": "ad8147d7548c0f106f68fa8ead2afc95434a8ce46408a50c98f94de0e12faf8e",
         "utm_content": "cuddle-seeker_story"
       }
     }
