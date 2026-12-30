@@ -23,8 +23,8 @@ export const en: Translations = {
     subtitle:
       "Just keep walking together. Your dog's unique walking personality will reveal itself naturally.",
     cta: 'Log Walks for Free',
-    subCta: 'Sign up in 30 seconds',
-    secondaryCta: 'See How It Works',
+    quizCta: 'Predict My Dog’s Walking Type',
+    quizNote: '5 questions · No signup',
     badge: 'Now Available',
     meta: ['No credit card required', 'iOS & Android', 'Family sharing'],
     floatCards: {

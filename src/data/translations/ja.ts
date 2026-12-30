@@ -20,8 +20,8 @@ export const ja = {
     title: '立ち止まるのも、\nうちの子らしさ',
     subtitle: 'おさんぽを続けるだけ。愛犬のおさんぽの個性が、じわじわ見えてきます',
     cta: '無料で散歩を記録する',
-    subCta: 'アカウント登録は30秒',
-    secondaryCta: '使い方を見る',
+    quizCta: 'おさんぽタイプを予想する',
+    quizNote: '登録不要・全5問',
     badge: '公開中',
     meta: ['クレカ登録不要', 'iOS / Android 対応', '家族と共有OK'],
     floatCards: {

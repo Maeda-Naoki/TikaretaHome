@@ -2,7 +2,7 @@
 import Ic from '@components/common/Ic.astro';
 import PhoneMock from '@components/common/PhoneMock.astro';
 import PhraseText from '@components/common/PhraseText.astro';
-import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
+import { APP_COMING_SOON, campaignWelcomeUrl } from '@data/navigation';
 import { useTranslations } from '@utils/i18n';
 
 const locale = Astro.currentLocale ?? 'ja';
@@ -11,7 +11,7 @@ const t = useTranslations(locale);
 const titleLines = t.hero.title.split('\n');
 ---
 
-<section class="hero-bg grain section-pad" id="hero" style="padding-top: 5rem; position: relative">
+<section class="hero-bg grain section-pad" id="hero">
   <!-- Decorative paw trail -->
   <div class="paws" aria-hidden="true">
     <span class="paw" style="top: 18%; left: 6%; --rot: -12deg; --d: 0.1s">
@@ -55,6 +55,16 @@ const titleLines = t.hero.title.split('\n');
         <PhraseText text={t.hero.subtitle} />
       </p>
       <div class="hero-cta">
+        <button
+          type="button"
+          id="hero-quiz"
+          class="btn btn-primary btn-lg"
+          aria-controls="quiz"
+          disabled
+        >
+          <span>{t.hero.quizCta}</span>
+          <small>{t.hero.quizNote}</small>
+        </button>
         {APP_COMING_SOON ? (
           <span
             class="btn btn-primary btn-lg"
@@ -65,8 +75,8 @@ const titleLines = t.hero.title.split('\n');
           </span>
         ) : (
           <a
-            class="btn btn-primary btn-lg"
-            href={welcomeUrl}
+            class="btn btn-soft btn-lg"
+            href={campaignWelcomeUrl('hero_record')}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -74,10 +84,6 @@ const titleLines = t.hero.title.split('\n');
             {t.hero.cta}
           </a>
         )}
-        <a class="btn btn-ghost btn-lg" href="#how">
-          <Ic name="play" size={14} />
-          {t.hero.secondaryCta}
-        </a>
       </div>
       <ul class="hero-meta">
         {t.hero.meta.map((item) => (
@@ -130,7 +136,19 @@ const titleLines = t.hero.title.split('\n');
   </div>
 </section>
 
+<script>
+  for (const action of document.querySelectorAll('.hero-cta button, .hero-cta a')) {
+    const detail = action.id === 'hero-quiz' ? 'quiz_click' : 'record_click';
+    action.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('tikareta:hero', { detail }));
+    });
+  }
+</script>
+
 <style>
+  #hero {
+    padding-top: 5rem;
+  }
   .hero-grid {
     display: grid;
     gap: 3rem;
@@ -192,8 +210,41 @@ const titleLines = t.hero.title.split('\n');
     margin-top: 2rem;
   }
   .btn-lg {
-    padding: 1rem 1.6rem;
+    padding: 0.75rem 1.25rem;
+    justify-content: center;
+    white-space: normal;
+    min-height: 3.25rem;
     font-size: 1rem;
+  }
+  /* 診断の準備中も記録リンクの位置を保つ。 */
+  #hero-quiz:disabled {
+    visibility: hidden;
+  }
+  #hero-quiz {
+    flex-direction: column;
+    gap: 0;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #hero {
+      padding-top: 1rem;
+    }
+    .hero-grid {
+      padding-top: 1rem;
+    }
+    .hero-headline {
+      font-size: clamp(1.8rem, 9.5vw, 2.6rem);
+    }
+    .badge-new {
+      margin-bottom: 1rem;
+    }
+    .hero-lead,
+    .hero-cta {
+      margin-top: 1rem;
+    }
+    .hero-cta {
+      display: grid;
+    }
   }
   .hero-meta {
     list-style: none;
