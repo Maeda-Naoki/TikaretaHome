@@ -34,9 +34,26 @@ const en = Astro.currentLocale === 'en';
 
 <script>
   import { questions, results, predict, type TypeId } from '@data/quiz';
+  import { isTypePage, reportTypeEvent } from '@utils/typeMetrics';
   const root = document.querySelector<HTMLElement>('#quiz')!;
   const get = (selector: string) => root.querySelector<HTMLElement>(selector)!;
   const lang = root.lang === 'en' ? 'en' : 'ja';
+  const params = new URLSearchParams(location.search);
+  const source = params.get('from');
+  const page =
+    !params.has('type') &&
+    params.getAll('from').length === 1 &&
+    source?.startsWith(lang + '_') &&
+    isTypePage(source)
+      ? source
+      : null;
+  let counted = false;
+  if (page) {
+    const signup = root.querySelector<HTMLAnchorElement>('#prediction a')!;
+    const url = new URL(signup.href);
+    url.searchParams.set('utm_content', page);
+    signup.href = url.href;
+  }
   const label = (ja: string, en: string) => (lang === 'ja' ? ja : en);
   const answers: number[] = [];
   let inProgress = false;
@@ -87,6 +104,10 @@ const en = Astro.currentLocale === 'en';
     answers.length = 0;
     question();
     track('quiz_start');
+    if (page && !counted) {
+      counted = true;
+      reportTypeEvent('quiz_start', page);
+    }
   }
   back.onclick = () => {
     answers.pop();

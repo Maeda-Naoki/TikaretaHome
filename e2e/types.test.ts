@@ -54,16 +54,75 @@ for (const lang of ['ja', 'en'] as const) {
       );
       expect((await request.get(image.pathname)).headers()['content-type']).toContain('image/png');
       images.add(image.href);
-      await expect(page.locator(`main a[href="${home}#quiz"]`)).toBeVisible();
+      const source = lang + '_' + (path.slice(index.length, -1) || 'index');
+      await expect(page.locator('main a[data-type-page]')).toHaveAttribute(
+        'href',
+        home + '?from=' + source + '#quiz'
+      );
       await expect(page.locator('main a[href*="utm_campaign=walking_types"]')).toHaveAttribute(
         'href',
         /^https:\/\/tikareta\.luckyretriever\.app\/welcome\?/
       );
     }
     for (const values of [titles, descriptions, images]) expect(values.size).toBe(15);
-    await page.locator(`main a[href="${home}#quiz"]`).click();
+    await page.locator('main a[data-type-page]').click();
     await expect(page.locator('#quiz')).toBeInViewport();
     await page.locator('#choices button').first().click();
     await expect(page.locator('#step')).toHaveText('Q 1 / 5');
   });
 }
+
+test('type links stay within 320px with 150% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/', '/en/', '/types/', '/en/types/marking-king/']) {
+    await page.goto(path);
+    await page.addStyleTag({ content: 'html {font-size:150%} * {transition:none !important}' });
+    await page.evaluate(() => document.fonts.ready);
+    const buttons = page.locator('.type-actions .btn');
+    await expect(buttons).toHaveCount(2);
+    for (const button of await buttons.all()) {
+      const box = await button.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+      expect(await button.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+  }
+});
+
+test('type attribution survives the quiz, excludes retries and stays out of shares', async ({
+  page,
+}) => {
+  const events: string[] = [];
+  await page.route('**/api/type-events', (route) => {
+    const headers = route.request().headers();
+    events.push(headers['x-type-event'] + ' ' + headers['x-type-page']);
+    return route.fulfill({ status: 204 });
+  });
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'share', {
+      value: async ({ url }: ShareData) => {
+        document.title = url!;
+      },
+    })
+  );
+  await page.goto('/types/explorer/');
+  await expect.poll(() => events).toEqual(['view ja_explorer']);
+  await expect(page.locator('main a[href*="walking_types"]')).toHaveAttribute(
+    'href',
+    /utm_content=ja_explorer$/
+  );
+  await page.locator('[data-type-page]').click();
+  const choice = page.locator('#choices button').first();
+  for (let i = 0; i < 6; i++) await choice.click();
+  await expect(page.locator('#prediction a')).toHaveAttribute(
+    'href',
+    /utm_campaign=walk_quiz&utm_content=ja_explorer$/
+  );
+  await page.locator('#share').click();
+  expect(await page.title()).toMatch(/\/?\?type=toughness#quiz$/);
+  await page.locator('#retry').click();
+  await page.goto('/?from=ja_private#quiz');
+  await choice.click();
+  await expect(page.locator('#prediction a')).not.toHaveAttribute('href', /utm_content/);
+  expect(events).toEqual(['view ja_explorer', 'quiz_start ja_explorer']);
+});
