@@ -4,20 +4,33 @@ const en = Astro.currentLocale === 'en';
 const signup = new URL(welcomeUrl);
 signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_quiz';
 ---
+
 <div id="quiz" lang={en ? 'en' : 'ja'} hidden>
   <span class="eyebrow" id="step"></span>
   <h3 tabindex="-1" id="prompt"></h3>
   <div id="choices"></div>
-  <button id="back" hidden>{en ? 'Back' : '前の質問に戻る'}</button>
+  <button id="back" hidden>
+    {en ? 'Back' : '前の質問に戻る'}
+  </button>
   <div id="prediction" hidden>
     <p id="tagline"></p>
     <div class="actions">
-      <button class="btn btn-soft" id="share">{en ? 'Share result' : '結果を共有'}</button>
-      <button class="btn btn-soft" id="retry">{en ? 'Try again' : 'もう一度診断する'}</button>
+      <button class="btn btn-soft" id="share">
+        {en ? 'Share result' : '結果を共有'}
+      </button>
+      <button class="btn btn-soft" id="retry">
+        {en ? 'Try again' : 'もう一度診断する'}
+      </button>
     </div>
     <p role="status"></p>
-    <p>{en ? 'For a diagnosis based on records, complete 7 walks and save 5 rest spots.' : '記録に基づく診断には、散歩を7回完了し、休憩スポットを5件保存してください。'}</p>
-    <a class="btn btn-primary" href={signup} rel="noreferrer">{en ? 'Sign up free' : '無料登録して記録を始める'}</a>
+    <p>
+      {en
+        ? 'For a diagnosis based on records, complete 7 walks and save 5 rest spots.'
+        : '記録に基づく診断には、散歩を7回完了し、休憩スポットを5件保存してください。'}
+    </p>
+    <a class="btn btn-primary" href={signup} rel="noreferrer">
+      {en ? 'Sign up free' : '無料登録して記録を始める'}
+    </a>
   </div>
 </div>
 
@@ -60,7 +73,7 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
           track('quiz_complete');
         } else question();
         title.focus();
-      }),
+      })
     );
     title.focus();
   }
@@ -90,7 +103,7 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
       link.hash = 'quiz';
       const text = label(
         'うちの子のおさんぽタイプ予想は「' + name + '」！',
-        'My dog’s predicted walking type is ' + name + '!',
+        'My dog’s predicted walking type is ' + name + '!'
       );
       track('quiz_share_click');
       status.textContent = '';
@@ -119,7 +132,7 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
   } else {
     render(
       label('登録不要・全5問', '5 questions · No signup'),
-      label('うちの子はどのタイプ？', 'What’s your dog’s walking type?'),
+      label('うちの子はどのタイプ？', 'What’s your dog’s walking type?')
     );
     button(label('簡易診断を始める', 'Start quiz'), start);
   }

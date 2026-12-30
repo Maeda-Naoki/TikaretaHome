@@ -2,6 +2,7 @@
 import { APP_COMING_SOON, legalUrls, welcomeUrl } from '@data/navigation';
 import { useTranslations } from '@utils/i18n';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+
 import LogoMark from './LogoMark.astro';
 
 const locale = Astro.currentLocale ?? 'ja';
@@ -13,11 +14,16 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
   <div class="container-page">
     <div class="foot-grid">
       <div>
-        <div class="row" style="gap:.55rem; font-weight:800; font-size:1.05rem; margin-bottom:.85rem;">
+        <div
+          class="row"
+          style="gap: 0.55rem; font-weight: 800; font-size: 1.05rem; margin-bottom: 0.85rem"
+        >
           <LogoMark />
           <span>Tikareta</span>
         </div>
-        <p style="font-size:.88rem; color:var(--ink-soft); line-height:1.6; max-width:16.25rem;">
+        <p
+          style="font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; max-width: 16.25rem"
+        >
           {t.footer.tagline}
         </p>
       </div>
@@ -25,10 +31,18 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
       <div>
         <h3>{t.footer.serviceTitle}</h3>
         <ul>
-          <li><a href={p('/features')}>{t.nav.features}</a></li>
-          <li><a href={p('/pricing')}>{t.nav.pricing}</a></li>
-          <li><a href={p('/faq')}>{t.nav.faq}</a></li>
-          <li><a href={p('/roadmap')}>{t.nav.roadmap}</a></li>
+          <li>
+            <a href={p('/features')}>{t.nav.features}</a>
+          </li>
+          <li>
+            <a href={p('/pricing')}>{t.nav.pricing}</a>
+          </li>
+          <li>
+            <a href={p('/faq')}>{t.nav.faq}</a>
+          </li>
+          <li>
+            <a href={p('/roadmap')}>{t.nav.roadmap}</a>
+          </li>
         </ul>
       </div>
 
@@ -37,9 +51,13 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
         <ul>
           <li>
             {APP_COMING_SOON ? (
-              <span style="cursor:default; color:var(--ink-mute);">{t.footer.openWebApp} — {t.common.comingSoon}</span>
+              <span style="cursor: default; color: var(--ink-mute)">
+                {t.footer.openWebApp} — {t.common.comingSoon}
+              </span>
             ) : (
-              <a href={welcomeUrl} target="_blank" rel="noopener noreferrer">{t.footer.openWebApp}</a>
+              <a href={welcomeUrl} target="_blank" rel="noopener noreferrer">
+                {t.footer.openWebApp}
+              </a>
             )}
           </li>
         </ul>
@@ -48,8 +66,16 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
       <div>
         <h3>{t.footer.legalTitle}</h3>
         <ul>
-          <li><a href={legalUrls.privacy} target="_blank" rel="noopener noreferrer">{t.footer.privacy}</a></li>
-          <li><a href={legalUrls.terms} target="_blank" rel="noopener noreferrer">{t.footer.terms}</a></li>
+          <li>
+            <a href={legalUrls.privacy} target="_blank" rel="noopener noreferrer">
+              {t.footer.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={legalUrls.terms} target="_blank" rel="noopener noreferrer">
+              {t.footer.terms}
+            </a>
+          </li>
         </ul>
       </div>
     </div>
@@ -67,6 +93,14 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 3rem;
   }
-  @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .foot-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .foot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
