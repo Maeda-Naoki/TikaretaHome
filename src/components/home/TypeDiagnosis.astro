@@ -1,4 +1,5 @@
 ---
+import WalkQuiz from "./WalkQuiz.astro";
 import PhraseText from '@components/common/PhraseText.astro';
 import Ic from '@components/common/Ic.astro';
 import type { IconName } from '@data/icons';
@@ -37,6 +38,7 @@ const dogTypes = typeKeys.map((key) => ({
       <p><PhraseText text={t.typeDiagnosis.requirement} /></p>
     </div>
 
+    <WalkQuiz />
     <div class="types-grid">
       {dogTypes.map((d, i) => (
         <article class="type-card reveal" style={`transition-delay:${i * 60}ms;`}>
