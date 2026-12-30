@@ -1,0 +1,209 @@
+---
+import { welcomeUrl } from '@data/navigation';
+const en = Astro.currentLocale === 'en';
+const signup = new URL(welcomeUrl);
+signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_quiz';
+---
+
+<div id="quiz" lang={en ? 'en' : 'ja'} hidden>
+  <span class="eyebrow" id="step"></span>
+  <h3 tabindex="-1" id="prompt"></h3>
+  <div id="choices"></div>
+  <button id="back" hidden>
+    {en ? 'Back' : '前の質問に戻る'}
+  </button>
+  <div id="prediction" hidden>
+    <p id="tagline"></p>
+    <div class="actions">
+      <button class="btn btn-soft" id="share">
+        {en ? 'Share result' : '結果を共有'}
+      </button>
+      <button class="btn btn-soft" id="retry">
+        {en ? 'Try again' : 'もう一度診断する'}
+      </button>
+    </div>
+    <p role="status"></p>
+    <p>
+      {en
+        ? 'For a diagnosis based on records, complete 7 walks and save 5 rest spots.'
+        : '記録に基づく診断には、散歩を7回完了し、休憩スポットを5件保存してください。'}
+    </p>
+    <a class="btn btn-primary" href={signup} rel="noreferrer">
+      {en ? 'Sign up free' : '無料登録して記録を始める'}
+    </a>
+  </div>
+</div>
+
+<script>
+  import { questions, results, predict, type TypeId } from '@data/quiz';
+  const root = document.querySelector<HTMLElement>('#quiz')!;
+  const get = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+  const lang = root.lang === 'en' ? 'en' : 'ja';
+  const label = (ja: string, en: string) => (lang === 'ja' ? ja : en);
+  const answers: number[] = [];
+  const choices = get('#choices');
+  const status = get('[role=status]');
+  const back = get('#back');
+  const title = get('#prompt');
+  const track = (event: string) =>
+    window.dispatchEvent(new CustomEvent('tikareta:quiz', { detail: event }));
+  function render(step: string, prompt: string, result = false) {
+    get('#step').textContent = step;
+    title.textContent = prompt;
+    choices.replaceChildren();
+    back.hidden = result || answers.length === 0;
+    get('#prediction').hidden = !result;
+    status.textContent = '';
+  }
+  function button(text: string, action: () => void) {
+    const el = document.createElement('button');
+    el.className = 'btn btn-soft';
+    el.textContent = text;
+    el.onclick = action;
+    choices.append(el);
+  }
+  function question() {
+    const q = questions[answers.length];
+    render('Q ' + (answers.length + 1) + ' / ' + questions.length, q[lang]);
+    q.choices.forEach((choice, i) =>
+      button(choice[lang], () => {
+        answers.push(i);
+        if (answers.length === questions.length) {
+          showResult(predict(answers));
+          track('quiz_complete');
+        } else question();
+        title.focus();
+      })
+    );
+    title.focus();
+  }
+  function start() {
+    if (new URLSearchParams(location.search).has('type')) {
+      const url = new URL(location.href);
+      url.searchParams.delete('type');
+      url.hash = 'quiz';
+      history.replaceState(history.state, '', url);
+    }
+    answers.length = 0;
+    question();
+    track('quiz_start');
+  }
+  back.onclick = () => {
+    answers.pop();
+    question();
+  };
+  get('#retry').onclick = start;
+  get('a').onclick = () => {
+    track('quiz_signup_click');
+  };
+  function showResult(id: TypeId, fromShare = false) {
+    const { name, tagline } = results[id][lang];
+    render(
+      fromShare
+        ? label(
+            '共有された予想結果（5問の回答に基づく予想）',
+            'Shared prediction based on 5 answers'
+          )
+        : label(
+            'うちの子の予想結果（5問の回答に基づく予想）',
+            'Your dog’s prediction based on 5 answers'
+          ),
+      name,
+      true
+    );
+    get('#retry').textContent = fromShare
+      ? label('うちの子も診断する', 'Take the quiz for my dog')
+      : label('もう一度診断する', 'Try again');
+    get('#tagline').textContent = tagline;
+    get('#share').onclick = async () => {
+      const link = new URL(location.pathname, location.origin);
+      link.searchParams.set('type', id);
+      link.hash = 'quiz';
+      const text = fromShare
+        ? label(
+            '共有されたおさんぽタイプ予想は「' + name + '」です',
+            'Shared walking type prediction: ' + name
+          )
+        : label(
+            'うちの子のおさんぽタイプ予想は「' + name + '」！',
+            'My dog’s predicted walking type is ' + name + '!'
+          );
+      track('quiz_share_click');
+      status.textContent = '';
+      if (navigator.share) {
+        try {
+          await navigator.share({ text, url: link.href });
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(text + ' ' + link.href);
+        status.textContent = label('結果とリンクをコピーしました', 'Copied result and link');
+      } catch {
+        status.textContent = text + ' ' + link.href;
+      }
+    };
+  }
+  root.hidden = false;
+  const shared = new URLSearchParams(location.search).get('type');
+  if (shared && Object.hasOwn(results, shared)) {
+    showResult(shared as TypeId, true);
+    root.scrollIntoView();
+    track('quiz_shared_view');
+  } else {
+    render(
+      label('登録不要・全5問', '5 questions · No signup'),
+      label('うちの子はどのタイプ？', 'What’s your dog’s walking type?')
+    );
+    button(label('簡易診断を始める', 'Start quiz'), start);
+  }
+</script>
+
+<style>
+  #quiz {
+    max-width: 36rem;
+    margin: 0 auto 3rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    text-align: center;
+    padding: clamp(1rem, 4vw, 2rem);
+    scroll-margin-top: 6rem;
+    overflow-wrap: anywhere;
+  }
+  #quiz [hidden] {
+    display: none;
+  }
+  h3 {
+    font-size: 1.35rem;
+    margin: 0.75rem 0;
+    scroll-margin-top: 8rem;
+  }
+  #choices {
+    display: grid;
+    gap: 0.55rem;
+  }
+  #choices :global(button) {
+    white-space: normal;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  #back {
+    margin-top: 0.75rem;
+    text-decoration: underline;
+    min-height: 44px;
+  }
+  p {
+    margin-bottom: 1rem;
+    color: var(--ink-soft);
+  }
+</style>

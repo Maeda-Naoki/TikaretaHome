@@ -6,6 +6,8 @@ import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
 import { walkingTypes } from '@data/walkingTypes';
 import { useTranslations } from '@utils/i18n';
 
+import WalkQuiz from './WalkQuiz.astro';
+
 const locale = Astro.currentLocale ?? 'ja';
 const t = useTranslations(locale);
 
@@ -44,6 +46,7 @@ const dogTypes = typeKeys.map((key) => ({
       </p>
     </div>
 
+    <WalkQuiz />
     <div class="types-grid">
       {dogTypes.map((d, i) => (
         <article class="type-card reveal" style={`transition-delay:${i * 60}ms;`}>
