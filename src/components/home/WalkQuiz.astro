@@ -39,6 +39,7 @@ const en = Astro.currentLocale === 'en';
   const lang = root.lang === 'en' ? 'en' : 'ja';
   const label = (ja: string, en: string) => (lang === 'ja' ? ja : en);
   const answers: number[] = [];
+  let inProgress = false;
   const choices = get('#choices');
   const status = get('[role=status]');
   const back = get('#back');
@@ -82,6 +83,7 @@ const en = Astro.currentLocale === 'en';
       url.hash = 'quiz';
       history.replaceState(history.state, '', url);
     }
+    inProgress = true;
     answers.length = 0;
     question();
     track('quiz_start');
@@ -95,6 +97,7 @@ const en = Astro.currentLocale === 'en';
     track('quiz_signup_click');
   };
   function showResult(id: TypeId, fromShare = false) {
+    inProgress = false;
     const { name, tagline } = results[id][lang];
     render(
       fromShare
@@ -148,10 +151,11 @@ const en = Astro.currentLocale === 'en';
   const heroQuiz = document.querySelector<HTMLButtonElement>('#hero-quiz');
   if (heroQuiz) {
     heroQuiz.onclick = () => {
-      start();
+      if (inProgress) title.focus({ preventScroll: true });
+      else start();
       root.scrollIntoView();
     };
-    heroQuiz.hidden = false;
+    heroQuiz.disabled = false;
   }
   const shared = new URLSearchParams(location.search).get('type');
   if (shared && Object.hasOwn(results, shared)) {

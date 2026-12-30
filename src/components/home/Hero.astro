@@ -60,7 +60,7 @@ const titleLines = t.hero.title.split('\n');
           id="hero-quiz"
           class="btn btn-primary btn-lg"
           aria-controls="quiz"
-          hidden
+          disabled
         >
           <span>{t.hero.quizCta}</span>
           <small>{t.hero.quizNote}</small>
@@ -216,8 +216,9 @@ const titleLines = t.hero.title.split('\n');
     min-height: 3.25rem;
     font-size: 1rem;
   }
-  #hero-quiz[hidden] {
-    display: none;
+  /* 診断の準備中も記録リンクの位置を保つ。 */
+  #hero-quiz:disabled {
+    visibility: hidden;
   }
   #hero-quiz {
     flex-direction: column;

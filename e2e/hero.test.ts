@@ -6,6 +6,24 @@ for (const [path, quizLabel, recordLabel] of [
   ['/', 'おさんぽタイプを予想する', '無料で散歩を記録する'],
   ['/en/', 'Predict My Dog’s Walking Type', 'Log Walks for Free'],
 ]) {
+  test(`record link stays in place while the quiz loads on ${path}`, async ({ page }) => {
+    const gate = Promise.withResolvers<void>();
+    await page.route('**/WalkQuiz*.js', async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: 'commit' });
+    const record = page.locator('.hero-cta a');
+    const quiz = page.locator('#hero-quiz');
+    await expect(record).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(quiz).toBeHidden();
+    const before = await record.boundingBox();
+    gate.resolve();
+    await expect(quiz).toBeVisible();
+    expect(await record.boundingBox()).toEqual(before);
+  });
+
   test(`mobile hero actions work by keyboard on ${path}`, async ({ page, context }) => {
     await context.route('https://tikareta.luckyretriever.app/**', (route) =>
       route.fulfill({ body: 'welcome' })
@@ -50,4 +68,29 @@ test('only the record link is offered when the quiz cannot initialize', async ({
   await expect(page.locator('#hero-quiz')).toBeHidden();
   await expect(page.locator('.hero-cta a')).toBeVisible();
   await page.close();
+});
+
+test('returning via the hero resumes the quiz without counting another start', async ({ page }) => {
+  await page.addInitScript(() => {
+    let starts = 0;
+    window.addEventListener('tikareta:quiz', (event) => {
+      if ((event as CustomEvent).detail === 'quiz_start') {
+        document.documentElement.dataset.starts = String(++starts);
+      }
+    });
+  });
+  await page.goto('/');
+  const heroQuiz = page.locator('#hero-quiz');
+  await heroQuiz.click();
+  await page.locator('#choices button').first().click();
+  await expect(page.locator('#step')).toHaveText('Q 2 / 5');
+  await heroQuiz.click();
+  await expect(page.locator('#step')).toHaveText('Q 2 / 5');
+  await expect(page.locator('#prompt')).toBeFocused();
+  await expect(page.locator('html')).toHaveAttribute('data-starts', '1');
+  for (let i = 0; i < 4; i++) await page.locator('#choices button').first().click();
+  await expect(page.locator('#prompt')).toHaveText('無限スタミナモンスター');
+  await heroQuiz.click();
+  await expect(page.locator('#step')).toHaveText('Q 1 / 5');
+  await expect(page.locator('html')).toHaveAttribute('data-starts', '2');
 });
