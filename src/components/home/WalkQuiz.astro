@@ -1,8 +1,6 @@
 ---
-import { welcomeUrl } from '@data/navigation';
+import { campaignWelcomeUrl } from '@data/navigation';
 const en = Astro.currentLocale === 'en';
-const signup = new URL(welcomeUrl);
-signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_quiz';
 ---
 
 <div id="quiz" lang={en ? 'en' : 'ja'} hidden>
@@ -28,7 +26,7 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
         ? 'For a diagnosis based on records, complete 7 walks and save 5 rest spots.'
         : '記録に基づく診断には、散歩を7回完了し、休憩スポットを5件保存してください。'}
     </p>
-    <a class="btn btn-primary" href={signup} rel="noreferrer">
+    <a class="btn btn-primary" href={campaignWelcomeUrl('walk_quiz')} rel="noreferrer">
       {en ? 'Sign up free' : '無料登録して記録を始める'}
     </a>
   </div>
@@ -147,6 +145,14 @@ signup.search = 'utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_q
     };
   }
   root.hidden = false;
+  const heroQuiz = document.querySelector<HTMLButtonElement>('#hero-quiz');
+  if (heroQuiz) {
+    heroQuiz.onclick = () => {
+      start();
+      root.scrollIntoView();
+    };
+    heroQuiz.hidden = false;
+  }
   const shared = new URLSearchParams(location.search).get('type');
   if (shared && Object.hasOwn(results, shared)) {
     showResult(shared as TypeId, true);
