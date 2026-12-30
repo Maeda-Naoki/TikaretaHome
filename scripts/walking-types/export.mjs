@@ -39,7 +39,8 @@ function label(y, size, value, color = ink) {
   const escaped = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   return `<text x="540" y="${y}" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="${size}" fill="${color}">${escaped}</text>`;
 }
-const options = { font: { fontBuffers: [font], loadSystemFonts: false } };
+// resvg に検証済みの TTF を渡し、計測と描画で同じフォントを使う。
+const options = { font: { fontFiles: [cache], loadSystemFonts: false } };
 function fits(text, size) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="128">${label(80, size, text)}</svg>`;
   const box = new Resvg(svg, options).getBBox();
