@@ -47,7 +47,13 @@ record.searchParams.set('utm_content', page);
     <Breadcrumbs items={crumbs} />
     <header class="mb-8">
       {guide && (
-        <img src={`/walking-types/${id}.svg`} class="w-48 max-w-full h-auto mb-4" width="400" height="320" alt="" />
+        <img
+          src={`/walking-types/${id}.svg`}
+          class="w-48 max-w-full h-auto mb-4"
+          width="400"
+          height="320"
+          alt=""
+        />
       )}
       <h1 class="font-bold text-2xl sm:text-4xl text-balance mb-3">{result?.name ?? heading}</h1>
       <p class="text-lg text-warm-gray-600">{result?.tagline ?? description}</p>

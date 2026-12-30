@@ -21,7 +21,14 @@ const Heading = home ? 'h3' : 'h2';
       <span class="arrow">
         <Ic name="arrow-up-right" size={16} />
       </span>
-      <img src={`/walking-types/${id}.svg`} class="w-48 max-w-full h-auto mb-4" width="400" height="320" alt="" loading="lazy" />
+      <img
+        src={`/walking-types/${id}.svg`}
+        class="w-48 max-w-full h-auto mb-4"
+        width="400"
+        height="320"
+        alt=""
+        loading="lazy"
+      />
       <Heading class="font-bold mb-1">{results[id][lang].name}</Heading>
       <p class="text-sm text-warm-gray-600">{results[id][lang].tagline}</p>
     </a>
