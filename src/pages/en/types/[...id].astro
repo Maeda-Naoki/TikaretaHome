@@ -1,0 +1,10 @@
+---
+import TypesPage from '@components/pages/TypesPage.astro';
+import { typeIds } from '@data/walkingTypes';
+
+export function getStaticPaths() {
+  return [undefined, ...typeIds].map((id) => ({ params: { id }, props: { id } }));
+}
+---
+
+<TypesPage id={Astro.props.id} />

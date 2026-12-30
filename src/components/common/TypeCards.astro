@@ -1,0 +1,37 @@
+---
+import { results, type TypeId } from '@data/quiz';
+import { walkingTypes } from '@data/walkingTypes';
+
+import Ic from './Ic.astro';
+
+interface Props {
+  ids: TypeId[];
+  home?: boolean;
+}
+const { ids, home } = Astro.props;
+const lang = Astro.currentLocale === 'en' ? 'en' : 'ja';
+const base = lang === 'en' ? '/en/types/' : '/types/';
+const Heading = home ? 'h3' : 'h2';
+---
+
+<div
+  class:list={['grid gap-4', home ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-2']}
+>
+  {ids.map((id) => (
+    <a class="type-card" href={base + id + '/'}>
+      <span class="arrow">
+        <Ic name="arrow-up-right" size={16} />
+      </span>
+      <div class="type-emoji">
+        <Ic name={walkingTypes[id].icon} size={24} />
+      </div>
+      <Heading class="font-bold mb-1">{results[id][lang].name}</Heading>
+      <p class="text-sm text-warm-gray-600">{results[id][lang].tagline}</p>
+    </a>
+  ))}
+</div>
+<style>
+  .type-card {
+    overflow-wrap: anywhere;
+  }
+</style>

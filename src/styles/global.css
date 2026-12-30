@@ -9,28 +9,28 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/zen-kaku-gothic-new-400.woff2') format('woff2');
+  src: url('/fonts/zen-kaku-gothic-new-400.woff2?v=164') format('woff2');
 }
 @font-face {
   font-family: 'Zen Kaku Gothic New';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/zen-kaku-gothic-new-500.woff2') format('woff2');
+  src: url('/fonts/zen-kaku-gothic-new-500.woff2?v=164') format('woff2');
 }
 @font-face {
   font-family: 'Zen Kaku Gothic New';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/zen-kaku-gothic-new-700.woff2') format('woff2');
+  src: url('/fonts/zen-kaku-gothic-new-700.woff2?v=164') format('woff2');
 }
 @font-face {
   font-family: 'Zen Kaku Gothic New';
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('/fonts/zen-kaku-gothic-new-900.woff2') format('woff2');
+  src: url('/fonts/zen-kaku-gothic-new-900.woff2?v=164') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
@@ -332,6 +332,14 @@ summary {
   font-size: 0.95rem;
   transition: all 0.2s ease;
   white-space: nowrap;
+}
+.type-actions .btn,
+#quiz .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  justify-content: center;
 }
 .btn-primary {
   background: var(--accent-deep);

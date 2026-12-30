@@ -60,7 +60,7 @@ export default defineConfig({
 |------|------|------|
 | output | `static` | ランディングページは完全静的、SSR不要 |
 | prefixDefaultLocale | `false` | 日本語がメイン。`/features`（日本語）、`/en/features`（英語） |
-| Astro Cloudflareアダプター | 不使用 | 完全静的（assets-only）のため不要。SSR/エッジ機能が必要になった時点で追加 |
+| Astro Cloudflareアダプター | 不使用 | Astro は静的出力。計測用の Worker は wrangler.toml で別途指定 |
 
 ---
 

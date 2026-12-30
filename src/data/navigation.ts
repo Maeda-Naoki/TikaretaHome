@@ -25,7 +25,7 @@ export const mainNav: NavItem[] = [
 
 export const appUrl = 'https://tikareta.luckyretriever.app';
 export const welcomeUrl = 'https://tikareta.luckyretriever.app/welcome';
-export function campaignWelcomeUrl(campaign: 'hero_record' | 'walk_quiz') {
+export function campaignWelcomeUrl(campaign: 'hero_record' | 'walk_quiz' | 'walking_types') {
   const url = new URL(welcomeUrl);
   url.search = `utm_source=tikaretahome&utm_medium=referral&utm_campaign=${campaign}`;
   return url.href;

@@ -1,0 +1,97 @@
+---
+import Breadcrumbs from '@components/common/Breadcrumbs.astro';
+import Ic from '@components/common/Ic.astro';
+import TypeCards from '@components/common/TypeCards.astro';
+import { campaignWelcomeUrl } from '@data/navigation';
+import { results, type TypeId } from '@data/quiz';
+import { typeIds, walkingTypes } from '@data/walkingTypes';
+import Layout from '@layouts/Layout.astro';
+import { useTranslations } from '@utils/i18n';
+
+interface Props {
+  id?: TypeId;
+}
+const { id } = Astro.props;
+const en = Astro.currentLocale === 'en';
+const lang = en ? 'en' : 'ja';
+const home = en ? '/en/' : '/';
+const index = home + 'types/';
+const heading = en ? 'All 14 Walking Types' : 'おさんぽタイプ一覧（全14種類）';
+const result = id && results[id][lang];
+const guide = id && walkingTypes[id];
+const title = result
+  ? en
+    ? result.name + ' | Walking Types'
+    : result.name + 'の行動例と観察ポイント | おさんぽタイプ'
+  : heading;
+const description =
+  guide && result
+    ? result.name + (en ? ' — ' : '。') + guide[lang].example
+    : en
+      ? 'Does your dog follow a scent or head for a favorite bench? Explore 14 walking types with examples and tips for your next walk.'
+      : '匂いを追いかける？ いつものベンチに直行する？ 散歩中の行動例と観察ポイントから、愛犬に近いおさんぽタイプを全14種類から探せます。';
+const crumbs = [{ name: en ? 'Types' : 'タイプ一覧', url: index }];
+if (result) crumbs.push({ name: result.name, url: index + id + '/' });
+const record = new URL(campaignWelcomeUrl('walking_types'));
+const page = lang + '_' + (id ?? 'index');
+record.searchParams.set('utm_content', page);
+---
+
+<Layout
+  title={title + ' | Tikareta'}
+  description={description}
+  ogType={id ? 'article' : 'website'}
+  ogImage={`/og/types${id ? '-' + id : ''}-${lang}.png`}
+  ogImageAlt={result?.name ?? heading}
+>
+  <div class="max-w-4xl mx-auto px-5 py-12">
+    <Breadcrumbs items={crumbs} />
+    <header class="mb-8">
+      {guide && (
+        <div class="type-emoji">
+          <Ic name={guide.icon} size={26} />
+        </div>
+      )}
+      <h1 class="font-bold text-2xl sm:text-4xl text-balance mb-3">{result?.name ?? heading}</h1>
+      <p class="text-lg text-warm-gray-600">{result?.tagline ?? description}</p>
+    </header>
+    {guide && (
+      <div class="grid sm:grid-cols-2 gap-6 mb-8">
+        <section>
+          <h2 class="text-xl font-bold mb-2">{en ? 'On a walk' : '散歩中の行動例'}</h2>
+          <p>{guide[lang].example}</p>
+        </section>
+        <section>
+          <h2 class="text-xl font-bold mb-2">{en ? 'What to watch for' : '観察ポイント'}</h2>
+          <p>{guide[lang].observation}</p>
+        </section>
+      </div>
+    )}
+    <div class="type-actions rounded-2xl bg-white p-5 mb-10 text-center">
+      <div class="flex flex-wrap justify-center gap-3">
+        <a class="btn btn-primary" data-type-page={page} href={home + '?from=' + page + '#quiz'}>
+          {en ? 'Take the 5-question quiz' : '5問の簡易診断で予想する'}
+        </a>
+        <a class="btn btn-soft" href={record.href}>
+          {en ? 'Start logging for free' : '無料で散歩の記録を始める'}
+        </a>
+      </div>
+      <p class="mt-3 text-sm text-warm-gray-600">
+        {useTranslations(lang).typeDiagnosis.requirement}
+      </p>
+    </div>
+    {guide && <h2 class="text-xl font-bold mb-4">{en ? 'Related walking types' : '関連タイプ'}</h2>}
+    <TypeCards ids={guide?.related ?? typeIds} />
+    {guide && (
+      <a class="inline-block mt-6 underline" href={index}>
+        {heading}
+      </a>
+    )}
+  </div>
+</Layout>
+
+<script>
+  import { reportTypeEvent } from '@utils/typeMetrics';
+  const page = document.querySelector<HTMLElement>('[data-type-page]')?.dataset.typePage;
+  if (page) reportTypeEvent('view', page);
+</script>

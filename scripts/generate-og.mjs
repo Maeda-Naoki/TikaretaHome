@@ -2,6 +2,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { Resvg } from '@resvg/resvg-js';
+
 // OGP画像(1200x630 PNG)を生成するスクリプト。
 // 背景クリーム + 中央に Tikareta ブランドロゴ + ワードマーク + キャッチコピー。
 // SNS(X/Facebook/LINE等)はOGPのSVGを非対応のため、PNGとして書き出す。
@@ -9,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 // 実行: pnpm og
 //
 // テキストは src/data/translations/{ja,en}.ts の site.tagline / site.description と一致させること。
-import { Resvg } from '@resvg/resvg-js';
+import { results } from '../src/data/quiz.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -115,6 +117,19 @@ const outDir = join(root, 'public/og');
 mkdirSync(outDir, { recursive: true });
 
 for (const [locale, data] of Object.entries(LOCALES)) {
+  render(`default-${locale}-v2`, data);
+  const heading = locale === 'ja' ? 'おさんぽタイプ一覧（全14種類）' : 'All 14 Walking Types';
+  render(`types-${locale}`, { tagline: [{ t: heading, c: C.ink }], subtitle: data.subtitle });
+  for (const [id, result] of Object.entries(results)) {
+    const { name, tagline } = result[locale];
+    render(`types-${id}-${locale}`, {
+      tagline: [{ t: name, c: C.ink }],
+      subtitle: [tagline],
+    });
+  }
+}
+
+function render(filename, data) {
   const svg = buildSvg(data);
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: W },
@@ -126,7 +141,7 @@ for (const [locale, data] of Object.entries(LOCALES)) {
     },
   });
   const png = resvg.render().asPng();
-  const out = join(outDir, `default-${locale}-v2.png`);
+  const out = join(outDir, `${filename}.png`);
   writeFileSync(out, png);
   console.log(`generated ${out} (${png.length} bytes)`);
 }

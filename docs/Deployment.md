@@ -12,10 +12,21 @@
 | ビルドコマンド | `pnpm build` |
 | 公開ディレクトリ | `dist` |
 
-> 完全静的サイトのため Worker スクリプト（`main`）は持たず、`dist/` を静的アセットとして
-> 配信する assets-only 構成。ヘッダー / 404 は `_headers` と `wrangler.toml` で制御する。
+Astro の HTML と画像は Static Assets から配信します。計測用の `/api/type-events` は
+`worker.ts` で処理します。ローカルで計測を確認するときは `pnpm cf:preview` を使います。
 
----
+## おさんぽタイプの集計
+
+Cloudflare Workers Logs で `metric` が `walking_types` のログを絞り込み、同一期間・環境の
+`page`（例 `ja_index`、`en_explorer`）ごとに集計します。
+
+- TikaretaHome の `view` はページ表示、`quiz_start` はそのページから遷移した後の初回診断開始です。
+  簡易診断開始率は `quiz_start` 件数を `view` 件数で割ります。再回答は同じページ読み込み中に重複計上しません。
+- Tikareta の `signup` は犬プロフィールの新規保存成功です。経路は `campaign` が
+  `walking_types` なら直接、`walk_quiz` なら診断経由です。アプリ側の対応版も必要です。
+  最初の有効な紹介を最大30分間採用します。計測拒否、通信失敗、Cookieの無効化などによる欠測があります。
+- ログは個人単位の追跡には使いません。集計はログ保持期間内に行います。
+  検索表示とクリックは Search Console のページ別レポートで確認します。
 
 ## wrangler.toml
 
@@ -23,8 +34,15 @@
 name = "tikareta-home"
 compatibility_date = "2026-06-02"
 
-# 完全静的サイト（assets-only）。Worker スクリプト（main）は持たない。
+main = "worker.ts"
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/api/type-events"]
 directory = "./dist"
 # Astro が生成する /404.html を 404 応答として自動配信
 not_found_handling = "404-page"
@@ -146,7 +164,7 @@ push / PR → CI (oxlint + type check + build)   ← GitHub Actions
 |------|------|------|
 | Production branch | `main` | 本番デプロイ対象ブランチ |
 | Build command | `pnpm build` | dist を生成 |
-| Deploy command | `wrangler deploy` | assets-only 配信 |
+| Deploy command | `wrangler deploy` | 静的アセットと計測用 Worker を配信 |
 | Preview deployments | Automatically | PR ごとにプレビュー生成 |
 
 ### カスタムドメイン設定
