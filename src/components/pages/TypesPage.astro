@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '@components/common/Breadcrumbs.astro';
 import TypeCards from '@components/common/TypeCards.astro';
+import TypeIllustration from '@components/common/TypeIllustration.astro';
 import { campaignWelcomeUrl } from '@data/navigation';
 import { results, type TypeId } from '@data/quiz';
 import { typeIds, walkingTypes } from '@data/walkingTypes';
@@ -46,15 +47,7 @@ record.searchParams.set('utm_content', page);
   <div class="max-w-4xl mx-auto px-5 py-12">
     <Breadcrumbs items={crumbs} />
     <header class="mb-8">
-      {guide && (
-        <img
-          src={`/walking-types/${id}.svg`}
-          class="w-48 max-w-full h-auto mb-4"
-          width="400"
-          height="320"
-          alt=""
-        />
-      )}
+      {id && <TypeIllustration id={id} />}
       <h1 class="font-bold text-2xl sm:text-4xl text-balance mb-3">{result?.name ?? heading}</h1>
       <p class="text-lg text-warm-gray-600">{result?.tagline ?? description}</p>
     </header>
