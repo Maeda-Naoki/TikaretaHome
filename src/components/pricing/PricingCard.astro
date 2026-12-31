@@ -1,6 +1,6 @@
 ---
 import PhraseText from '@components/common/PhraseText.astro';
-import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
+import { APP_COMING_SOON, campaignWelcomeUrl } from '@data/navigation';
 import { format, annualSavings, useTranslations } from '@utils/i18n';
 
 interface Props {
@@ -115,7 +115,7 @@ const monthlyEquivText =
     </span>
   ) : (
     <a
-      href={welcomeUrl}
+      href={campaignWelcomeUrl('pricing')}
       class:list={[
         'block text-center font-bold py-3 px-6 rounded-button transition-all duration-300',
         recommended

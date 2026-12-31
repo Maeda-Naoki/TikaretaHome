@@ -2,7 +2,7 @@
 import Ic from '@components/common/Ic.astro';
 import PhraseText from '@components/common/PhraseText.astro';
 import TypeCards from '@components/common/TypeCards.astro';
-import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
+import { APP_COMING_SOON, campaignWelcomeUrl } from '@data/navigation';
 import { useTranslations } from '@utils/i18n';
 
 import WalkQuiz from './WalkQuiz.astro';
@@ -59,7 +59,12 @@ const t = useTranslations(locale);
           {t.common.comingSoon}
         </span>
       ) : (
-        <a class="btn btn-soft" href={welcomeUrl} target="_blank" rel="noopener noreferrer">
+        <a
+          class="btn btn-soft"
+          href={campaignWelcomeUrl('type_diagnosis')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Ic name="sparkles" size={16} />
           {t.typeDiagnosis.cta}
         </a>

@@ -24,14 +24,33 @@ export const mainNav: NavItem[] = [
 ];
 
 export const appUrl = 'https://tikareta.luckyretriever.app';
-export const welcomeUrl = 'https://tikareta.luckyretriever.app/welcome';
-export function campaignWelcomeUrl(campaign: 'hero_record' | 'walk_quiz' | 'walking_types') {
-  const url = new URL(welcomeUrl);
-  url.search = `utm_source=tikaretahome&utm_medium=referral&utm_campaign=${campaign}`;
+type Campaign =
+  | 'hero_record'
+  | 'walk_quiz'
+  | 'walking_types'
+  | 'header'
+  | 'footer'
+  | 'pricing'
+  | 'pricing_summary'
+  | 'features'
+  | 'type_diagnosis'
+  | 'final_cta';
+
+function campaignUrl(path: '/welcome' | '/auth/login', campaign: Campaign | 'login') {
+  const url = new URL(path, appUrl);
+  url.search = new URLSearchParams({
+    utm_source: 'tikaretahome',
+    utm_medium: 'referral',
+    utm_campaign: campaign,
+  }).toString();
   return url.href;
 }
 
-export const loginUrl = 'https://tikareta.luckyretriever.app/auth/login';
+export function campaignWelcomeUrl(campaign: Campaign) {
+  return campaignUrl('/welcome', campaign);
+}
+
+export const loginUrl = campaignUrl('/auth/login', 'login');
 
 export const legalUrls = {
   privacy: `${appUrl}/privacy`,
