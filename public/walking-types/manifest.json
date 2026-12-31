@@ -87,14 +87,14 @@
         "filename": "evening-relaxer-feed.png",
         "width": 1080,
         "height": 1350,
-        "sha256": "89e73b5a980f6700a280f685f617713c4cb795976c3f5d5efad63c29a8043741",
+        "sha256": "a9bc4ea452bdf6800d24c69a4388be5a252459a86fa7d0521730860bc5ad3561",
         "utm_content": "evening-relaxer_feed"
       },
       "story": {
         "filename": "evening-relaxer-story.png",
         "width": 1080,
         "height": 1920,
-        "sha256": "18ff27df957de74db811017fbe9274dc27c6d765c10f441ae19982958f811c16",
+        "sha256": "d32c41d0a46f2da2efa22942efa7147f0da08922e43792d53567c6afe129ac9d",
         "utm_content": "evening-relaxer_story"
       }
     }
