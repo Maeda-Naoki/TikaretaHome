@@ -1,0 +1,28 @@
+---
+import type { TypeId } from '@data/quiz';
+
+interface Props {
+  id: TypeId;
+  loading?: 'lazy';
+}
+const { id, loading } = Astro.props;
+---
+
+<img
+  src={`/walking-types/${id}-feed.png`}
+  class="type-illustration w-48 max-w-full mb-4"
+  width="1080"
+  height="1350"
+  alt=""
+  loading={loading}
+/>
+
+<style>
+  .type-illustration {
+    /* The artwork is between y=350 and y=1070 in the 1080×1350 feed image. */
+    aspect-ratio: 1080 / 720;
+    height: auto;
+    object-fit: cover;
+    object-position: center 55.56%;
+  }
+</style>

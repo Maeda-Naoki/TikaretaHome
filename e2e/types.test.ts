@@ -20,19 +20,33 @@ for (const lang of ['ja', 'en'] as const) {
     await page.goto(home);
     await page.locator(`#types a[href="${index}"]`).click();
     for (const path of [index, ...paths]) {
-      if (path !== index) await page.goto(path);
+      const typeId = path.slice(index.length, -1);
+      if (typeId) await page.goto(path);
       const cards = page.locator('main .type-card');
       const links = await cards.evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('href'))
       );
-      if (path === index) {
+      if (!typeId) {
         expect(links).toEqual(paths);
-        for (const [i, result] of Object.values(results).entries()) {
+        for (const [i, [id, result]] of Object.entries(results).entries()) {
           await expect(cards.nth(i)).toContainText(result[lang].name);
+          await expect(cards.nth(i).locator('img')).toHaveAttribute(
+            'src',
+            `/walking-types/${id}-feed.png`
+          );
         }
       } else {
         const result = Object.values(results)[paths.indexOf(path)];
         await expect(page.locator('h1')).toHaveText(result[lang].name);
+        const image = page.locator('main header img');
+        await expect(image).toHaveAttribute('src', `/walking-types/${typeId}-feed.png`);
+        expect(
+          await image.evaluate(async (element: HTMLImageElement) => {
+            await element.decode();
+            const { width, height } = element.getBoundingClientRect();
+            return [element.naturalWidth, element.naturalHeight, width / height];
+          })
+        ).toEqual([1080, 1350, 1.5]);
         await expect(page.locator('main section p')).toHaveCount(2);
         expect(links).toHaveLength(2);
         expect(new Set(links).size).toBe(2);
@@ -54,7 +68,7 @@ for (const lang of ['ja', 'en'] as const) {
       );
       expect((await request.get(image.pathname)).headers()['content-type']).toContain('image/png');
       images.add(image.href);
-      const source = lang + '_' + (path.slice(index.length, -1) || 'index');
+      const source = lang + '_' + (typeId || 'index');
       await expect(page.locator('main a[data-type-page]')).toHaveAttribute(
         'href',
         home + '?from=' + source + '#quiz'

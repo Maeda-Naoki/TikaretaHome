@@ -9,10 +9,10 @@ import { types } from './copy.mjs';
 import { layoutQuote } from './quote.mjs';
 
 const check = process.argv.includes('--check');
+const renderPosters = process.argv.includes('--render-posters');
 const out = join(import.meta.dirname, '../../public/walking-types');
 const outputs = new Map();
 const fontDir = join(import.meta.dirname, '../.fonts');
-mkdirSync(fontDir, { recursive: true });
 const file = 'ZenKakuGothicNew-Black.ttf';
 const cache = join(fontDir, file);
 async function fontData() {
@@ -24,13 +24,18 @@ async function fontData() {
   if (!response.ok) throw Error('Font download failed: ' + response.status);
   return Buffer.from(await response.arrayBuffer());
 }
-const font = await fontData();
-if (
-  createHash('sha256').update(font).digest('hex') !==
-  '795819a979184981842994d8f4eb9e14ce443d687bd5e731d6ca67ded8f92261'
-)
-  throw Error('Check font version and license before exporting');
-if (!existsSync(cache)) writeFileSync(cache, font);
+if (renderPosters) {
+  const font = await fontData();
+  if (
+    createHash('sha256').update(font).digest('hex') !==
+    '795819a979184981842994d8f4eb9e14ce443d687bd5e731d6ca67ded8f92261'
+  )
+    throw Error('Check font version and license before exporting');
+  if (!existsSync(cache)) {
+    mkdirSync(fontDir, { recursive: true });
+    writeFileSync(cache, font);
+  }
+}
 
 const cta = 'おさんぽタイプを診断する';
 const formats = { feed: 1350, story: 1920 };
@@ -70,13 +75,22 @@ const manifest = types.map((type) => {
   const svg = illustration(id);
   const image = id + '.svg';
   outputs.set(image, svg + '\n');
-  const quoteLabels = layoutQuote(type, fits, [48]);
   const posts = {};
+  const quoteLabels = renderPosters ? layoutQuote(type, fits, [48]) : [];
   for (const [format, height] of Object.entries(formats)) {
-    const renderer = new Resvg(poster(type, height, quoteLabels), options);
     const filename = id + '-' + format + '.png';
-    const png = renderer.render().asPng();
-    outputs.set(filename, png);
+    const png = renderPosters
+      ? new Resvg(poster(type, height, quoteLabels), options).render().asPng()
+      : readFileSync(join(out, filename));
+    if (
+      png.length < 24 ||
+      png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
+      png.toString('ascii', 12, 16) !== 'IHDR' ||
+      png.readUInt32BE(16) !== 1080 ||
+      png.readUInt32BE(20) !== height
+    )
+      throw new Error(`${filename} は 1080×${height} の PNG が必要です。`);
+    if (renderPosters) outputs.set(filename, png);
     posts[format] = {
       filename,
       width: 1080,
@@ -96,7 +110,7 @@ const manifest = types.map((type) => {
 });
 outputs.set('manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 
-// 全タイプのレイアウトと描画に成功してから書き出す。
+// 全タイプの素材を検証してから書き出す。
 if (!check) mkdirSync(out, { recursive: true });
 for (const [name, data] of outputs) {
   const path = join(out, name);

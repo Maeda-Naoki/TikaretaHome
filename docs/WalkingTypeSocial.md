@@ -3,7 +3,7 @@
 [素材一覧](../public/walking-types/manifest.json) はアプリの `DogTypeId` で引く。配信先はサイトの `/walking-types/manifest.json`。画像ファイル名はこの JSON からの相対パス。アプリに取り込む場合はディレクトリごと同じ版を使う。番号や配列位置をキーにしない。
 
 1. `nameJa` または `nameEn` で探し、フィードには `posts.feed.filename`（1080×1350）、ストーリーズには `posts.story.filename`（1080×1920）を選ぶ。投稿は日本語。切り抜きや自動拡大はオフにする。
-2. 投稿の代替テキストには `postAlt` を貼る。入力欄がない場合は本文にもタイプ名・一言・診断案内を書く。イラスト単体は `image` と `alt` の組。サイトで隣の見出しと内容が重なる装飾には空の alt を使う。
+2. 投稿の代替テキストには `postAlt` を貼る。入力欄がない場合は本文にもタイプ名・一言・診断案内を書く。`image` と `alt` はイラスト単体のSVGを利用するための項目。サイトはフィード用PNGのイラスト部分を表示し、隣の見出しと内容が重なるので空の alt を使う。
 3. 投稿本文やリンクスタンプに診断先を設定する。画像下部の矢印自体は押せない。スタンプは文字やイラストに重ねず、投稿画面で確認する。
 
 ## 診断への誘導と集計
@@ -29,9 +29,10 @@ https://tikareta-home.luckyretriever.app/?utm_source=instagram&utm_medium=social
 - [copy.mjs](../scripts/walking-types/copy.mjs) に正式名、掲載順、一言を保存。アプリの [types.ts](https://github.com/Maeda-Naoki/Tikareta/blob/HEAD/src/lib/diagnosis/types.ts) の定義（確認時の Git blob `75884e927c1497e3a704a7d1d80ab40081a4f56a`）に準拠。日本語は `nameJa`、英語はサイトの簡易診断と同じ表示名（`src/data/quiz.ts`）を使用。
 - 一言は改行を含めず38文字以内で入力する。[quote.mjs](../scripts/walking-types/quote.mjs) で改行位置を選び、書き出し時に実際の描画幅を確認する。左右64pxの余白を確保し、48pxで収まらない場合は2行に分ける。2行にも収まらない場合はエラーに表示されたタイプの原稿を短くする。原稿エラー時は既存の投稿画像を上書きしない。
 - [art.mjs](../scripts/walking-types/art.mjs) の各 ID で絵の説明、背景色、シルエット、アイコンを編集する。SVG は単体でもベクター編集可能。再生成で上書きされるので変更は原画コードにも反映する。
-- [export.mjs](../scripts/walking-types/export.mjs) の `poster` が共通テンプレート。ストーリーズでは上下の操作領域を避けて見出し、イラスト、診断案内を配置する。
-- リポジトリ直下で Node.js 24 と pnpm を使用し、`pnpm install --frozen-lockfile` → `pnpm social` → `pnpm test`。初回のみ Google Fonts の固定コミットから TTF を取得して SHA-256 を照合する。プロキシが必要な場合は Node.js 24.5 以降で `NODE_USE_ENV_PROXY=1 pnpm social` を使う。オフラインでは同じファイルを `scripts/.fonts/ZenKakuGothicNew-Black.ttf` に置く。生成された SVG・PNG・一覧も一緒にコミットする。
-- `pnpm test` でファイル名と一覧の SHA-256 を照合する。`pnpm social:check` は全素材をメモリ上で再生成し、保存済みの SVG、PNG、一覧と比較する。どちらも CI で実行する。差分があるときは原稿や原画を確認し、意図した変更なら `pnpm social` で再生成する。
+- 投稿用の完成PNGを差し替えるときは、タイプIDと形式に対応する既存のファイル名で保存する。サイトではフィード用PNGの上端から350〜1070pxの範囲を表示するため、その範囲にイラストが収まることを確認する。
+- リポジトリ直下で Node.js 24 と pnpm を使用し、`pnpm install --frozen-lockfile` → `pnpm social` → `pnpm test`。`pnpm social` は完成PNGのサイズを検証し、SVGと一覧を書き出す。変更した素材と一覧を一緒にコミットする。
+- [export.mjs](../scripts/walking-types/export.mjs) の `poster` は共通テンプレート。テンプレートから書き出す場合は `pnpm social --render-posters` を実行すると、完成PNGも上書きする。その際は Google Fonts の固定コミットから TTF を取得して SHA-256 を照合する。プロキシが必要なら `NODE_USE_ENV_PROXY=1` を指定する。オフラインでは同じファイルを `scripts/.fonts/ZenKakuGothicNew-Black.ttf` に置く。
+- `pnpm test` はファイル名、寸法、一覧の SHA-256 を照合する。`pnpm social:check` は完成PNGを読み込み、SVGと一覧をメモリ上で再生成して保存済みの版と比較する。どちらも CI で実行する。
 - 確認時は各 PNG をブラウザーで幅360px、高さ自動、等倍で表示する。幅360pxでは一言は16px、診断案内は14px。実機の SNS 操作領域は媒体やバージョンで異なるため、投稿前にも確認する。
 
 ## 制作と利用範囲
