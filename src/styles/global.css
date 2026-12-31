@@ -739,16 +739,6 @@ summary {
   box-shadow: var(--shadow-2);
   border-color: var(--accent);
 }
-.type-emoji {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.875rem;
-  background: var(--accent-soft);
-  display: grid;
-  place-items: center;
-  font-size: 1.4rem;
-  margin-bottom: 1rem;
-}
 .type-card .arrow {
   position: absolute;
   top: 1rem;

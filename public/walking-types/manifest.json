@@ -1,0 +1,352 @@
+[
+  {
+    "id": "shade-hunter",
+    "nameJa": "日陰ハンター",
+    "nameEn": "Shade Hunter",
+    "quote": "日なたは小走り、木陰はのんびり。",
+    "image": "shade-hunter.svg",
+    "alt": "木のそばで前脚を伸ばしてくつろぐゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「日陰ハンター」。木のそばで前脚を伸ばしてくつろぐゴールデンレトリバーのシルエット。日なたは小走り、木陰はのんびり。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "shade-hunter-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "b958750877a064d7b8c5ebcd83bf94cc43ae444bd566849fd6627c64508bd511",
+        "utm_content": "shade-hunter_feed"
+      },
+      "story": {
+        "filename": "shade-hunter-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "b32b64c8976634568db498a27a52819548d24045266b22163cec6a432cfb7cc1",
+        "utm_content": "shade-hunter_story"
+      }
+    }
+  },
+  {
+    "id": "cold-sensitive",
+    "nameJa": "ぬくぬく布団番長",
+    "nameEn": "Warm Blanket Boss",
+    "quote": "リードを見ても、布団から鼻だけ。",
+    "image": "cold-sensitive.svg",
+    "alt": "寝息を立ててあごを床につけて眠るゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「ぬくぬく布団番長」。寝息を立ててあごを床につけて眠るゴールデンレトリバーのシルエット。リードを見ても、布団から鼻だけ。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "cold-sensitive-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "4da319ce0db565f090dca5c7db403cb36d77a5126e7bd7804415feb1c42edf3f",
+        "utm_content": "cold-sensitive_feed"
+      },
+      "story": {
+        "filename": "cold-sensitive-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "7b655eb9de9f495484f967f5fe67dcc48ce5a8bc86d171f003ebe308fc9999ed",
+        "utm_content": "cold-sensitive_story"
+      }
+    }
+  },
+  {
+    "id": "morning-enjoyer",
+    "nameJa": "朝日ダッシャー",
+    "nameEn": "Sunrise Sprinter",
+    "quote": "目覚ましより早く、玄関で待機。",
+    "image": "morning-enjoyer.svg",
+    "alt": "朝日を浴びて駆け出すゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「朝日ダッシャー」。朝日を浴びて駆け出すゴールデンレトリバーのシルエット。目覚ましより早く、玄関で待機。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "morning-enjoyer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "ab270afebbda35a622fd8399958b9c813ef9500df24d610fddb9d8e3c1fe964b",
+        "utm_content": "morning-enjoyer_feed"
+      },
+      "story": {
+        "filename": "morning-enjoyer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "a2e38ede2db6bec4e35b7c1dce8ca6f61ec25cf4497d26226c2f7ad5938418b8",
+        "utm_content": "morning-enjoyer_story"
+      }
+    }
+  },
+  {
+    "id": "evening-relaxer",
+    "nameJa": "黄昏ロマンチスト",
+    "nameEn": "Twilight Romanticist",
+    "quote": "夕焼けが消えるまで、あと少し。",
+    "image": "evening-relaxer.svg",
+    "alt": "立ち止まって月を見上げるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「黄昏ロマンチスト」。立ち止まって月を見上げるゴールデンレトリバーのシルエット。夕焼けが消えるまで、あと少し。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "evening-relaxer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "0d4c9d59954dfeac1ac2c3b1ad87a76f1b4fde9209d97afc99d8e239a30dca49",
+        "utm_content": "evening-relaxer_feed"
+      },
+      "story": {
+        "filename": "evening-relaxer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "12a9dece353b0ea6b900769901a1a93b4f159b838a46513b73306d18f293ac64",
+        "utm_content": "evening-relaxer_story"
+      }
+    }
+  },
+  {
+    "id": "toughness",
+    "nameJa": "無限スタミナモンスター",
+    "nameEn": "Infinite Stamina Monster",
+    "quote": "家が見えたら、もう一周！",
+    "image": "toughness.svg",
+    "alt": "稲妻のように全力で走るゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「無限スタミナモンスター」。稲妻のように全力で走るゴールデンレトリバーのシルエット。家が見えたら、もう一周！ おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "toughness-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "0cc21e2802e96279f64fdcb551eaa377737e8044954a1a22177acf53845c4070",
+        "utm_content": "toughness_feed"
+      },
+      "story": {
+        "filename": "toughness-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "aef4fafeea76e31293e30777509fe26d4224bfd9acefb48fbe3d356d34d829a9",
+        "utm_content": "toughness_story"
+      }
+    }
+  },
+  {
+    "id": "my-pace",
+    "nameJa": "スローライフ賢者",
+    "nameEn": "Slow Life Sage",
+    "quote": "急ぐ理由？ ぼくにはないよ。",
+    "image": "my-pace.svg",
+    "alt": "双葉のそばをゆっくり歩くゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「スローライフ賢者」。双葉のそばをゆっくり歩くゴールデンレトリバーのシルエット。急ぐ理由？ ぼくにはないよ。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "my-pace-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "87a156387b344e1c159da455eaff55c8d06178466a75d7e1351419516c03d542",
+        "utm_content": "my-pace_feed"
+      },
+      "story": {
+        "filename": "my-pace-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "b61b355ad81ca28f9e3e3a1b9704707a0a78208d505e6fd82746fe947fa741ce",
+        "utm_content": "my-pace_story"
+      }
+    }
+  },
+  {
+    "id": "explorer",
+    "nameJa": "お鼻の名探偵",
+    "nameEn": "Super Sniffer",
+    "quote": "昨日と同じ電柱、今日も念入りに。",
+    "image": "explorer.svg",
+    "alt": "虫眼鏡の横で地面のにおいをかぐゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「お鼻の名探偵」。虫眼鏡の横で地面のにおいをかぐゴールデンレトリバーのシルエット。昨日と同じ電柱、今日も念入りに。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "explorer-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "207f557f88bbd6071744d489306c04d922ff72c622d514ae750d33260ee71f43",
+        "utm_content": "explorer_feed"
+      },
+      "story": {
+        "filename": "explorer-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "0c41be24c91e38352ef4709f25664a494b4dd74d2a13da14853a8c5b4fb86338",
+        "utm_content": "explorer_story"
+      }
+    }
+  },
+  {
+    "id": "cautious",
+    "nameJa": "ビビり騎士(ナイト)",
+    "nameEn": "Timid Knight",
+    "quote": "初めての道は、半歩うしろから。",
+    "image": "cautious.svg",
+    "alt": "盾の横で片方の前脚を浮かせて身構えるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「ビビり騎士(ナイト)」。盾の横で片方の前脚を浮かせて身構えるゴールデンレトリバーのシルエット。初めての道は、半歩うしろから。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "cautious-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "68f1c889ecfd4cdb3db34118eff6b774cffabcebd26b3070a819d33cabc50334",
+        "utm_content": "cautious_feed"
+      },
+      "story": {
+        "filename": "cautious-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "1d2d791563638e034187a78616e09310e428b8649e6eb42e126d14ca38b92fa4",
+        "utm_content": "cautious_story"
+      }
+    }
+  },
+  {
+    "id": "stamina-saver",
+    "nameJa": "休憩プロフェッショナル",
+    "nameEn": "Break Pro",
+    "quote": "次のベンチも、寄っていこう。",
+    "image": "stamina-saver.svg",
+    "alt": "ベンチのそばで舌を出して座るゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「休憩プロフェッショナル」。ベンチのそばで舌を出して座るゴールデンレトリバーのシルエット。次のベンチも、寄っていこう。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "stamina-saver-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "94e3fd243630a6cd126f17140636c4d6707d5d11bc2b0621d3f8d506c67ece92",
+        "utm_content": "stamina-saver_feed"
+      },
+      "story": {
+        "filename": "stamina-saver-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "441b42622d980bda408b2c239cec4d91e1b3da4fe7fcff2f69f24928814743a3",
+        "utm_content": "stamina-saver_story"
+      }
+    }
+  },
+  {
+    "id": "marking-king",
+    "nameJa": "ご近所マーキング王",
+    "nameEn": "Neighborhood Marking King",
+    "quote": "ご近所へのお手紙、今日も配達。",
+    "image": "marking-king.svg",
+    "alt": "王冠の横で後ろ脚を上げるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「ご近所マーキング王」。王冠の横で後ろ脚を上げるゴールデンレトリバーのシルエット。ご近所へのお手紙、今日も配達。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "marking-king-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "689f817358bf90e65ca769ea8d80f00ee6d4de83ccfb194e353338c339d8d505",
+        "utm_content": "marking-king_feed"
+      },
+      "story": {
+        "filename": "marking-king-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "9b26931f1631183b09d7258c201f2a49c16eead1758ebe4e51d045d0e00f84a9",
+        "utm_content": "marking-king_story"
+      }
+    }
+  },
+  {
+    "id": "wildlife-watcher",
+    "nameJa": "動物ウォッチャー博士",
+    "nameEn": "Wildlife Watcher",
+    "quote": "鳥が飛ぶたび、散歩が止まる。",
+    "image": "wildlife-watcher.svg",
+    "alt": "空を飛ぶ鳥を見上げるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「動物ウォッチャー博士」。空を飛ぶ鳥を見上げるゴールデンレトリバーのシルエット。鳥が飛ぶたび、散歩が止まる。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "wildlife-watcher-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "b77a90ce81ee7fcc576e038ac0803cff0c0c7c3ad5e2f69673c4b7d4c75404fc",
+        "utm_content": "wildlife-watcher_feed"
+      },
+      "story": {
+        "filename": "wildlife-watcher-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "37de64efbf0bd25f52403a732105375bf230faca23b7ed6f787173c160a9611a",
+        "utm_content": "wildlife-watcher_story"
+      }
+    }
+  },
+  {
+    "id": "routine-keeper",
+    "nameJa": "いつメン愛好家",
+    "nameEn": "Usual Spot Lover",
+    "quote": "いつもの角で、あの子を待つよ。",
+    "image": "routine-keeper.svg",
+    "alt": "家のそばで立ち止まるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「いつメン愛好家」。家のそばで立ち止まるゴールデンレトリバーのシルエット。いつもの角で、あの子を待つよ。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "routine-keeper-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "7395dd7d826e1051cab3cedaea538cb58fffbe5f3f61a2b053d9fba4e8d5f9be",
+        "utm_content": "routine-keeper_feed"
+      },
+      "story": {
+        "filename": "routine-keeper-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "88a4cffdf267a82f3d688ecd763b843eb3a4fb276facb66471658e3b2189c253",
+        "utm_content": "routine-keeper_story"
+      }
+    }
+  },
+  {
+    "id": "delicate-care",
+    "nameJa": "ガラスのハート繊細さん",
+    "nameEn": "Delicate Heart",
+    "quote": "あれ？ あの植木鉢、昨日と違う。",
+    "image": "delicate-care.svg",
+    "alt": "ハートの横でそっと前脚を上げるゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「ガラスのハート繊細さん」。ハートの横でそっと前脚を上げるゴールデンレトリバーのシルエット。あれ？ あの植木鉢、昨日と違う。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "delicate-care-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "b9bf759801c5277f95e8a396f3a45d8875bda76e5e22551b2b8cfc4da426b3de",
+        "utm_content": "delicate-care_feed"
+      },
+      "story": {
+        "filename": "delicate-care-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "6407d55639fe980981dbbe1d18a643d7f1790125b9af45817c37a9db23a4f5d2",
+        "utm_content": "delicate-care_story"
+      }
+    }
+  },
+  {
+    "id": "cuddle-seeker",
+    "nameJa": "なでなでコレクター",
+    "nameEn": "Cuddle Collector",
+    "quote": "なでる手が止まると、鼻で催促。",
+    "image": "cuddle-seeker.svg",
+    "alt": "手を見上げて両前脚を差し出すゴールデンレトリバーのシルエット",
+    "postAlt": "Tikareta「なでなでコレクター」。手を見上げて両前脚を差し出すゴールデンレトリバーのシルエット。なでる手が止まると、鼻で催促。 おさんぽタイプを診断する",
+    "posts": {
+      "feed": {
+        "filename": "cuddle-seeker-feed.png",
+        "width": 1080,
+        "height": 1350,
+        "sha256": "80eea153060e40a4e107b2c9026f1702b5966033a9aca88b9f83cd6d48108aeb",
+        "utm_content": "cuddle-seeker_feed"
+      },
+      "story": {
+        "filename": "cuddle-seeker-story.png",
+        "width": 1080,
+        "height": 1920,
+        "sha256": "9bfc17ff9a9f0ffe715f69e5890908b48d19bf4e5a917b4a0ef0ba9ba57f5bca",
+        "utm_content": "cuddle-seeker_story"
+      }
+    }
+  }
+]
