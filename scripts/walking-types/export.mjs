@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { Resvg } from '@resvg/resvg-js';
 
-import { art, illustration } from './art.mjs';
+import { art, artwork, illustration } from './art.mjs';
 import { types } from './copy.mjs';
 import { layoutQuote } from './quote.mjs';
 
@@ -32,52 +32,48 @@ if (
   throw Error('Check font version and license before exporting');
 if (!existsSync(cache)) writeFileSync(cache, font);
 
-const ink = '#392937';
-const cta = 'うちの子は？ おさんぽタイプ診断へ';
+const cta = 'おさんぽタイプを診断する';
 const formats = { feed: 1350, story: 1920 };
-function label(y, size, value, color = ink) {
-  const escaped = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-  return `<text x="540" y="${y}" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="${size}" fill="${color}">${escaped}</text>`;
-}
-// resvg に検証済みの TTF を渡し、計測と描画で同じフォントを使う。
 const options = { font: { fontFiles: [cache], loadSystemFonts: false } };
-function fits(text, size) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="128">${label(80, size, text)}</svg>`;
+const family = 'Zen Kaku Gothic New';
+const text = (x, y, sz, fill, str, attrs = '') =>
+  `<text x="${x}" y="${y}" font-family="${family}" font-size="${sz}" font-weight="900" fill="${fill}" ${attrs}>${str.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text>`;
+
+function fits(value, size) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="128">${text(76, 80, size, 'black', value)}</svg>`;
   const box = new Resvg(svg, options).getBBox();
   return box && box.x >= 64 && box.x + box.width <= 1016;
 }
-function poster(type, index, svg, height, quoteLabels) {
-  // ストーリーズの上下には操作UI用の余白を確保する。
-  const top = (height - 1350) / 2;
-  const titleSize = Math.min(106, Math.floor(952 / type.nameJa.length));
-  const portrait = svg.replace(
-    'width="400" height="320"',
-    'x="140" y="164" width="800" height="640"'
-  );
+function poster({ id, nameJa }, height, lines) {
+  const { bg, ink, split } = art[id];
+  const title = split ? [nameJa.slice(0, split), nameJa.slice(split)] : [nameJa];
+  const story = height === formats.story;
+  const top = story ? 272 : 0;
+  const artY = story ? 680 : 382;
+  const quoteY = story ? 1440 : 1128;
+  const ctaY = story ? 1574 : 1248;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}">
-  <rect width="1080" height="${height}" fill="#fffbf5"/>
-  <g transform="translate(0 ${top})">
-    <path d="M84 90H206 M874 90H996" stroke="#f97316" stroke-width="7" stroke-linecap="round"/>
-    ${label(107, 46, 'Tikareta   /   おさんぽ図鑑   ' + String(index + 1).padStart(2, '0'), '#97410d')}
-    ${portrait}
-    ${label(948, titleSize, type.nameJa)}
-    ${quoteLabels}
-    <rect x="70" y="1140" width="940" height="138" rx="69" fill="#116355"/>
-    ${label(1226, 48, cta, 'white')}
-  </g></svg>`;
+    <rect width="1080" height="${height}" fill="${bg}"/>
+    ${text(76, top + 118, 42, ink, 'Tikareta', 'letter-spacing="1"')}
+    ${title.map((line, i) => text(72, top + 253 + i * 113, Math.min(112, Math.floor(920 / line.length)), ink, line, 'letter-spacing="-3"')).join('')}
+
+    ${artwork(id, artY)}
+    ${lines.map(({ text: value, size }, i) => text(76, quoteY + (i - (lines.length - 1) / 2) * 60, size, ink, value)).join('')}
+    <path d="M76 ${ctaY - 81}h928" stroke="${ink}" stroke-opacity=".35" stroke-width="2"/>
+    ${text(76, ctaY, 42, ink, cta)}
+    <path d="M937 ${ctaY - 15}h66m-27 -25 27 25-27 25" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
 }
 
-const manifest = types.map((type, index) => {
+const manifest = types.map((type) => {
   const { id, nameJa, quote } = type;
   const svg = illustration(id);
   const image = id + '.svg';
   outputs.set(image, svg + '\n');
-  const quoteLabels = layoutQuote(type, fits)
-    .map(({ y, size, text }) => label(y, size, text))
-    .join('');
+  const quoteLabels = layoutQuote(type, fits, [48]);
   const posts = {};
   for (const [format, height] of Object.entries(formats)) {
-    const renderer = new Resvg(poster(type, index, svg, height, quoteLabels), options);
+    const renderer = new Resvg(poster(type, height, quoteLabels), options);
     const filename = id + '-' + format + '.png';
     const png = renderer.render().asPng();
     outputs.set(filename, png);
@@ -89,12 +85,12 @@ const manifest = types.map((type, index) => {
       utm_content: id + '_' + format,
     };
   }
-  const alt = art[id][0];
+  const alt = art[id].alt;
   return {
     ...type,
     image,
     alt,
-    postAlt: `Tikareta おさんぽ図鑑 ${index + 1}「${nameJa}」。${alt}。${quote} ${cta}`,
+    postAlt: `Tikareta「${nameJa}」。${alt}。${quote} ${cta}`,
     posts,
   };
 });

@@ -1,8 +1,8 @@
 // 360px 表示で最小16px。句読点を行頭に残さず、なるべく文節で折り返す。
-export function layoutQuote({ id, quote }, fits) {
+export function layoutQuote({ id, quote }, fits, sizes = [52, 50, 48]) {
   const chars = Array.from(quote);
   if (quote.trim() && chars.length <= 38 && !/[\r\n]/.test(quote)) {
-    for (const size of [52, 50, 48]) {
+    for (const size of sizes) {
       if (fits(quote, size)) return [{ text: quote, size, y: 1060 }];
     }
     const middle = chars.length / 2;

@@ -28,7 +28,7 @@ describe('おさんぽ図鑑', () => {
   it.each(catalog)('$id の原画、代替テキストと投稿サイズ', (item) => {
     expect(item.image).toBe(item.id + '.svg');
     expect(asset(item.image).toString().trim()).toBe(illustration(item.id));
-    for (const text of [item.nameJa, item.alt, item.quote, '診断へ']) {
+    for (const text of [item.nameJa, item.alt, item.quote, 'おさんぽタイプを診断する']) {
       expect(text).toBeTruthy();
       expect(item.postAlt).toContain(text);
     }

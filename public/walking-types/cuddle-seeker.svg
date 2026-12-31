@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
-  <defs>
-    <clipPath id="frame"><rect x="8" y="4" width="384" height="312" rx="156"/></clipPath>
-    <linearGradient id="retriever-coat" x2="0" y2="1">
-      <stop stop-color="#ffd473"/><stop offset="1" stop-color="#ea8a35"/>
-    </linearGradient>
-    <linearGradient id="retriever-ear" x2="0" y2="1">
-      <stop stop-color="#f9b44b"/><stop offset="1" stop-color="#dc722f"/>
-    </linearGradient>
-  </defs>
-  <g clip-path="url(#frame)" stroke-linecap="round" stroke-linejoin="round">
-    <rect width="400" height="320" fill="#ffbfb3"/>
-    <g transform="translate(65 137) scale(0.8)"><path d="M0 20 C-55 -12 -14 -37 0 -15 C14 -37 55 -12 0 20" fill="#ed5a42" stroke="none" stroke-width="0"/></g><g transform="translate(320 152) scale(1)"><path d="M0 20 C-55 -12 -14 -37 0 -15 C14 -37 55 -12 0 20" fill="#ed5a42" stroke="none" stroke-width="0"/></g><g transform="translate(103 63) scale(0.5)"><path d="M0 20 C-55 -12 -14 -37 0 -15 C14 -37 55 -12 0 20" fill="#fff8e7" stroke="none" stroke-width="0"/></g>
-    <path d="M0 262 Q200 211 400 262 V320 H0Z" fill="#fff2cf" stroke="none" stroke-width="0"/>
-    <path d="M126 325 C128 251 152 203 200 203 C248 203 272 251 274 325Z" fill="url(#retriever-coat)" stroke="#481b15" stroke-width="7"/><path d="M161 325 Q160 235 200 228 Q240 235 239 325Z" fill="#ffcf70" stroke="none" stroke-width="0"/><g transform="translate(200 157) rotate(5)"><path d="M-78 10 C-85 -37 -54 -68 -13 -70 Q33 -75 57 -54 Q80 -39 78 10 C83 45 53 77 0 77 C-53 77 -83 45 -78 10Z" fill="url(#retriever-coat)" stroke="#481b15" stroke-width="7"/><path d="M-58 -57 C-79 -56 -99 -35 -106 -8 C-117 17 -112 44 -99 58 Q-90 67 -79 55 C-70 46 -66 29 -63 10 Q-59 -15 -47 -42 Q-46 -53 -58 -57Z" fill="url(#retriever-ear)" stroke="#481b15" stroke-width="6"/><path d="M-97 -14 Q-110 27 -97 50 Q-91 60 -85 54 Q-100 33 -97 -14Z" fill="#ffbd59" stroke="none" stroke-width="0"/><g transform="scale(-1 1)"><path d="M-58 -57 C-79 -56 -99 -35 -106 -8 C-117 17 -112 44 -99 58 Q-90 67 -79 55 C-70 46 -66 29 -63 10 Q-59 -15 -47 -42 Q-46 -53 -58 -57Z" fill="url(#retriever-ear)" stroke="#481b15" stroke-width="6"/><path d="M-97 -14 Q-110 27 -97 50 Q-91 60 -85 54 Q-100 33 -97 -14Z" fill="#ffbd59" stroke="none" stroke-width="0"/></g><path d="M-55 -47 Q-29 -70 20 -62 Q-24 -60 -43 -44Z" fill="#ffe08a" stroke="none" stroke-width="0"/><path d="M-44 -16 Q-34 -27 -24 -17 Q-32 -13 -44 -16 M24 -17 Q34 -27 44 -16 Q32 -13 24 -17" fill="#cc682b" stroke="none" stroke-width="0"/><path d="M-45 2 Q-35 -10 -24 -1 M24 -1 Q35 -10 45 2" fill="none" stroke="#481b15" stroke-width="6"/><path d="M-44 40 C-38 19 -22 12 0 12 C22 12 38 19 44 40 C52 62 26 75 0 75 C-26 75 -52 62 -44 40Z" fill="#ffcf70" stroke="none" stroke-width="0"/><path d="M-19 49 Q0 57 19 49 Q15 66 0 67 Q-15 66 -19 49Z" fill="#481b15" stroke="none" stroke-width="0"/><path d="M-9 62 Q0 55 9 62 Q3 68 -4 66Z" fill="#ee8461" stroke="none" stroke-width="0"/><path d="M-20 29 Q-14 20 0 20 Q14 20 20 29 C24 41 9 47 0 47 C-9 47 -24 41 -20 29Z" fill="#481b15" stroke="none" stroke-width="0"/><path d="M-13 29 Q-4 22 9 25 Q1 31 -13 33Z" fill="#884534" stroke="none" stroke-width="0"/></g><path d="M324 15 L253 50 Q180 33 133 74 Q127 94 154 88 L195 79 Q166 97 184 104 L252 92 L347 52Z" fill="#ffd1a3" stroke="#392937" stroke-width="5"/><path d="M235 62 L195 79" fill="none" stroke="#392937" stroke-width="4"/>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 1080 864"><title>手を見上げて両前脚を差し出すゴールデンレトリバーのシルエット</title><circle cx="645" cy="432" r="310" fill="#f5a8bc"/>
+    <g transform="translate(335 122)" fill="#251b17" stroke="#251b17" stroke-width="3" stroke-linejoin="round" color="#251b17"><g transform="translate(42 49) scale(1.06)"><path d="M330 359 C393 420 449 400 481 345 Q485 386 453 412 L474 402 Q449 445 390 447 L406 453 Q347 466 305 438Z" fill-rule="evenodd"/><path d="M216 188 Q191 215 163 208 L119 196 C84 186 69 228 93 237 L122 238 L170 251 L234 240Z" fill-rule="evenodd"/><path d="M94 80 Q81 53 106 47 L142 41 C173 10 233 25 251 65 Q262 86 262 121
+  Q269 152 291 173 L275 167 Q290 193 319 208 L302 205
+  C344 231 359 284 383 326 Q408 371 380 416 Q362 446 314 449
+  L228 450 Q205 449 216 432 Q222 420 250 417 L273 405
+  Q220 391 190 349 L191 365 Q166 348 165 313
+  L127 298 L100 304 Q85 327 63 315 Q47 304 63 279
+  Q77 257 108 254 L172 261 Q185 241 179 215 L168 227
+  Q163 201 176 179 L163 188 Q163 162 179 139
+  Q169 122 146 121 Q108 117 94 80Z" fill-rule="evenodd"/></g></g>
+    <g transform="translate(84.74130054235756 368.21419550221225) scale(1.0014867977038233)" fill="#592039"><path d="M154 0 110 26Q94 22 76 31L13 59Q3 63 6 71Q10 80 22 75L47 66 12 83Q4 88 8 95Q13 103 24 98L57 84 31 102Q24 107 29 114Q34 121 45 116L81 96 66 111Q61 117 67 123Q73 129 83 122L111 100Q130 93 140 71L174 49Z" fill-rule="evenodd"/></g></svg>
