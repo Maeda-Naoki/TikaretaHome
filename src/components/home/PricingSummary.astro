@@ -2,7 +2,7 @@
 import Ic from '@components/common/Ic.astro';
 import PhraseText from '@components/common/PhraseText.astro';
 import BillingToggle from '@components/pricing/BillingToggle.astro';
-import { APP_COMING_SOON, welcomeUrl } from '@data/navigation';
+import { APP_COMING_SOON, campaignWelcomeUrl } from '@data/navigation';
 import { plans } from '@data/pricing';
 import { format, planFeature, annualSavings, useTranslations } from '@utils/i18n';
 
@@ -87,7 +87,7 @@ const t = useTranslations(locale);
             ) : (
               <a
                 class={`btn ${plan.ctaStyle}`}
-                href={welcomeUrl}
+                href={campaignWelcomeUrl('pricing_summary')}
                 target="_blank"
                 rel="noopener noreferrer"
               >

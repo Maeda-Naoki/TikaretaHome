@@ -84,6 +84,9 @@ const isHome = pathname === '' || pathname === '/en';
     </main>
     <Footer />
     <script>
+      import { tagAppLinks } from '@utils/attribution';
+      tagAppLinks();
+
       // WCAG 2.3.3: prefers-reduced-motion を尊重したスクロールアニメーション
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

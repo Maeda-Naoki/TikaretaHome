@@ -51,7 +51,8 @@ const en = Astro.currentLocale === 'en';
   if (page) {
     const signup = root.querySelector<HTMLAnchorElement>('#prediction a')!;
     const url = new URL(signup.href);
-    url.searchParams.set('utm_content', page);
+    if (url.searchParams.get('utm_campaign') === 'walk_quiz')
+      url.searchParams.set('utm_content', page);
     signup.href = url.href;
   }
   const label = (ja: string, en: string) => (lang === 'ja' ? ja : en);

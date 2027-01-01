@@ -1,5 +1,5 @@
 ---
-import { APP_COMING_SOON, legalUrls, welcomeUrl } from '@data/navigation';
+import { APP_COMING_SOON, legalUrls, campaignWelcomeUrl } from '@data/navigation';
 import { useTranslations } from '@utils/i18n';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
@@ -55,7 +55,7 @@ const p = (path: string) => getRelativeLocaleUrl(locale, path);
                 {t.footer.openWebApp} — {t.common.comingSoon}
               </span>
             ) : (
-              <a href={welcomeUrl} target="_blank" rel="noopener noreferrer">
+              <a href={campaignWelcomeUrl('footer')} target="_blank" rel="noopener noreferrer">
                 {t.footer.openWebApp}
               </a>
             )}

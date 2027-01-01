@@ -248,4 +248,16 @@
 | quiz_shared_view | 有効なタイプIDから結果を直接表示 |
 | quiz_signup_click | 結果の無料登録リンクを押す |
 
-完了率は完了数を開始数で割る。共有URLの閲覧は完了数に含めない。登録リンクには固定値 `utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_quiz` を付ける。計測基盤への接続、登録完了への帰属、登録者のうち14日以内に実測診断を解放した割合の集計は Tikareta #1009・#1010 と連携が必要。
+完了率は完了数を開始数で割る。共有URLの閲覧は完了数に含めない。登録リンクには固定値 `utm_source=tikaretahome&utm_medium=referral&utm_campaign=walk_quiz` を付ける。共有や店舗QRの経路は下記の流入元ルールを適用する。登録後14日以内の実測診断到達率は Tikareta #1009 で扱う。
+
+## アプリへの流入元（Tikareta #1010）
+
+通常の登録・ログインリンクは日英共通で `tikaretahome / referral` とし、設置箇所ごとの固定キャンペーンを使う。規約・プライバシーへのリンクは対象外。タイプページの既存の `utm_content` は検証済みの言語とタイプに限り、アプリの帰属には使わない。
+
+次の経路では、そのタブで最初に認識した経路をページ遷移後も優先する。タブ内の保存は最長7日間。保存不可の場合は現在のページのみで判定する。
+
+- 簡易診断の共有リンクは有効な `type` が1個の場合に `share / social / quiz` に変換する。
+- 店舗QRには `https://tikareta-home.luckyretriever.app/?utm_source=store&utm_medium=qr&utm_campaign=store_visit` を使用する。
+- Instagram のタイプ紹介は `instagram / social / walking_types` を使用する。
+
+訪問時のクエリをコピーせず、許可した組み合わせでURLを再構築する。DNT・GPCを検出すると保存を解除し、アプリへのリンクから計測用の値を外す。JavaScript無効時は静的なCTAの値を使用する。アプリ側も拒否ヘッダーを確認する。登録と決済の集計条件は Tikareta の `docs/ATTRIBUTION.md` を参照。
