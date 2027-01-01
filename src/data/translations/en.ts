@@ -392,6 +392,26 @@ export const en: Translations = {
     plannedItems: [],
     versions: [
       {
+        version: 'v1.3.0',
+        date: 'January 1, 2027',
+        title: 'Start walks and review your records more easily',
+        items: [
+          'Start a walk from the bottom of the home screen. See today’s distance, time, and breaks alongside a day-by-day chart of this week’s distance.',
+          'Compare walking distance, rest breaks, and other weekly stats with the previous week.',
+          'Review the location, time, reasons, photos, notes, and sharing settings on one screen before saving a rest spot. Changing the location keeps your reasons and notes.',
+          'See rest reasons as tags on community posts and check how many dogs stopped for each reason in today’s trends.',
+          'Keep private notes in your dog’s profile about existing health conditions or anything to watch for.',
+          'Use the button at the bottom of your Walking Type results to share on X or LINE or save the result as an image.',
+          'Check whether community sharing and notifications are on, see your display language, and find out whether you’ve set a home location from the settings list.',
+        ],
+        paidItems: [
+          {
+            text: 'Switch to earlier weeks to review your weekly stats.',
+            plans: ['Standard', 'Pro'],
+          },
+        ],
+      },
+      {
         version: 'v1.2.3',
         date: 'December 15, 2026',
         title: 'Review the places you stopped more easily',

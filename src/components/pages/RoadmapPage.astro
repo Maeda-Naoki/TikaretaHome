@@ -95,6 +95,24 @@ const jsonLd = [webPageJsonLd, breadcrumbJsonLd];
                 <PhraseText text={item} />
               </li>
             ))}
+            {'paidItems' in version &&
+              version.paidItems?.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 w-4 h-4 shrink-0 text-secondary-500">
+                    <Check size={16} />
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap gap-1 mb-1">
+                      {item.plans.map((plan) => (
+                        <span class="inline-flex items-center rounded-soft bg-primary-700 px-2 py-0.5 text-xs font-medium text-white">
+                          {plan}
+                        </span>
+                      ))}
+                    </div>
+                    <PhraseText text={item.text} />
+                  </div>
+                </li>
+              ))}
           </ul>
         </div>
       ))}
