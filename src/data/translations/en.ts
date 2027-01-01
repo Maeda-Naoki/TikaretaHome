@@ -133,7 +133,7 @@ export const en: Translations = {
   footer: {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
-    copyright: '© 2026 Tikareta',
+    copyright: '© 2027 Tikareta',
     tagline: 'Even stopping is part of who they are. Daily walks reveal their unique personality.',
     serviceTitle: 'Services',
     appTitle: 'App',
@@ -413,7 +413,7 @@ export const en: Translations = {
       },
       {
         version: 'v1.2.3',
-        date: 'December 15, 2026',
+        date: 'December 15, 2027',
         title: 'Review the places you stopped more easily',
         items: [
           'Places where you stopped during a walk are recorded automatically for you to review afterward',
@@ -424,7 +424,7 @@ export const en: Translations = {
       },
       {
         version: 'v1.2.2',
-        date: 'December 4, 2026',
+        date: 'December 4, 2027',
         title: 'A smoother walk-recording experience',
         items: [
           'Save rest spots more smoothly',
@@ -434,7 +434,7 @@ export const en: Translations = {
       },
       {
         version: 'v1.2.1',
-        date: 'November 22, 2026',
+        date: 'November 22, 2027',
         title: "See how close you are to finding your dog's Walking Type",
         items: [
           'Check how many walks and rest spots you still need on the home screen or after a walk',
@@ -444,7 +444,7 @@ export const en: Translations = {
       },
       {
         version: 'v1.2.0',
-        date: 'November 15, 2026',
+        date: 'November 15, 2027',
         title: 'Pick up where you left off on a walk',
         items: [
           'Keep your route and continue recording if you reload the page mid-walk',
@@ -455,7 +455,7 @@ export const en: Translations = {
       },
       {
         version: 'v1.1.0',
-        date: 'September 12, 2026',
+        date: 'September 12, 2027',
         title: 'Keep the map facing the way you walk',
         items: [
           'Turn on navigation mode to keep the direction you are walking at the top of the map',
@@ -463,13 +463,13 @@ export const en: Translations = {
       },
       {
         version: 'v1.0.1',
-        date: 'August 16, 2026',
+        date: 'August 16, 2027',
         title: 'A smoother app experience',
         items: ['Fixed display issues on some screens and made the app run more smoothly'],
       },
       {
         version: 'v1.0.0',
-        date: 'July 1, 2026',
+        date: 'July 1, 2027',
         title: 'Tikareta is now available',
         items: ['Start recording walks with your dog'],
       },
