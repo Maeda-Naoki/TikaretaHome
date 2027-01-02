@@ -129,7 +129,7 @@ export const ja = {
   footer: {
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
-    copyright: '© 2026 Tikareta',
+    copyright: '© 2027 Tikareta',
     tagline: '立ち止まるのも、うちの子らしさ。毎日の記録から愛犬の個性が見えてきます。',
     serviceTitle: 'サービス',
     appTitle: 'アプリ',

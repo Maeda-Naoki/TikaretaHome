@@ -133,7 +133,7 @@ export const en: Translations = {
   footer: {
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
-    copyright: '© 2026 Tikareta',
+    copyright: '© 2027 Tikareta',
     tagline: 'Even stopping is part of who they are. Daily walks reveal their unique personality.',
     serviceTitle: 'Services',
     appTitle: 'App',
